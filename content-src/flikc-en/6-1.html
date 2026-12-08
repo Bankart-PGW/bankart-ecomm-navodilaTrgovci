@@ -180,12 +180,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <tbody>
 <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transaction ID assigned by the merchant.</td></tr>
 <tr><td><code>instructionId</code></td><td>string</td><td>The payment instruction ID within the <code>paymentIdentification</code> object; assigned by the merchant.</td></tr>
-<tr><td><code>amount</code></td><td>number</td><td>The amount. Use a decimal point, with a maximum of two decimal places.</td></tr>
-<tr><td><code>currency</code></td><td>string</td><td>The currency is always EUR.</td></tr>
+<tr><td><code>amount</code></td><td>number</td><td>The amount. Use a <strong>decimal point</strong>, with a <strong>maximum of two decimal places</strong>.</td></tr>
+<tr><td><code>currency</code></td><td>string</td><td>The currency is <strong>always EUR</strong>.</td></tr>
 <tr><td><code>purposeCode</code></td><td>string</td><td>The purpose of the payment per the ISO 20022 standard (e.g. <code>OTHR</code> for general purpose).</td></tr>
-<tr><td><code>description</code></td><td>string</td><td>The message shown to the customer in the Flik application. It is also visible as the transaction description on bank statements.</td></tr>
-<tr><td><code>alias</code></td><td>string</td><td>The payer’s contact detail. If the merchant does not send it, they receive in the response a Redirect URL to which they redirect the customer to enter their alias.</td></tr>
-<tr><td><code>customField</code></td><td>object</td><td>For standard P2eM payments this field is freely structured – if you do not need it, send an empty object <code>{ }</code>. For consents and Flik Express payments (<a data-to="9-1">chapter 9</a>), certain keys are expected within this field by agreement (<code>loyaltyId</code>, <code>consentId</code>).</td></tr>
-<tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. This data is mandatory in every call.</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>The message shown to the customer in the Flik application. It is also <strong>visible as the transaction description on bank statements</strong>.</td></tr>
+<tr><td><code>alias</code></td><td>string</td><td>The payer’s contact detail. If the merchant does not send it, they receive in the response a <strong>Redirect URL</strong> to which they redirect the customer to enter their alias.</td></tr>
+<tr><td><code>customField</code></td><td>object</td><td>For standard P2eM payments this field is freely structured – if you do not need it, <strong>send an empty object</strong> <code>{ }</code>. For consents and Flik Express payments (<a data-to="9-1">chapter 9</a>), certain keys are expected within this field by agreement (<code>loyaltyId</code>, <code>consentId</code>).</td></tr>
+<tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. <strong>This data is mandatory in every call.</strong></td></tr>
 </tbody>
 </table>

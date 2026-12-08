@@ -2,9 +2,9 @@
 <table>
   <thead><tr><th>Polje</th><th>Tip</th><th>Opis</th></tr></thead>
   <tbody>
-    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Enolični ID, ki ga transakciji določi trgovec sam, za lastno sledenje.</td></tr>
-    <tr><td><code>instructionId</code></td><td>string</td><td>ID navodila za plačilo, ki ga prav tako določi trgovec ob iniciaciji zahtevka.</td></tr>
-    <tr><td><code>endToEndId</code></td><td>string</td><td>Enolični identifikator, ki ga transakciji dodeli Flik Connect. Uporablja se za sledenje transakcije skozi vse vpletene sisteme, npr. pri sklicevanju na izvirno transakcijo za namene vračila.</td></tr>
-    <tr><td><code>customField</code></td><td>object</td><td>Pri standardnih P2eM in B2P plačilih je polje prosto oblikovano – če ga ne potrebujete, pošljite prazen objekt <code>{ }</code>. Pri soglasjih in Flik Express plačilih (<a data-to="9-1">poglavje 9</a>) so znotraj tega polja po dogovoru pričakovani določeni ključi (<code>loyaltyId</code>, <code>consentId</code>) – ni torej povsem poljubno, temveč pogojeno glede na tok plačila.</td></tr>
+    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Enolični ID, ki ga transakciji določi <strong>trgovec sam</strong>, za lastno sledenje.</td></tr>
+    <tr><td><code>instructionId</code></td><td>string</td><td>ID navodila za plačilo, ki ga prav tako določi <strong>trgovec</strong> ob iniciaciji zahtevka.</td></tr>
+    <tr><td><code>endToEndId</code></td><td>string</td><td>Enolični identifikator, ki ga transakciji dodeli <strong>Flik Connect</strong>. Uporablja se za sledenje transakcije skozi vse vpletene sisteme, npr. pri sklicevanju na izvirno transakcijo za namene vračila.</td></tr>
+    <tr><td><code>customField</code></td><td>object</td><td>Pri standardnih P2eM in B2P plačilih je polje prosto oblikovano – če ga ne potrebujete, <strong>pošljite prazen objekt</strong> <code>{ }</code>. Pri soglasjih in Flik Express plačilih (<a data-to="9-1">poglavje 9</a>) so znotraj tega polja po dogovoru pričakovani določeni ključi (<code>loyaltyId</code>, <code>consentId</code>) – ni torej povsem poljubno, temveč pogojeno glede na tok plačila.</td></tr>
   </tbody>
 </table>

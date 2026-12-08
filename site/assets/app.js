@@ -253,6 +253,7 @@ function render(){
   $('nav').innerHTML = (d?.meta?.chapters || []).map(ch => {
     const single = ch.pages.length === 1 && ch.pages[0].title === ch.title;
     const links = ch.pages.map(p => `<a href="#${state.doc}-${state.lang}-${esc(p.id)}" data-id="${esc(p.id)}"${p.id === state.page ? ' aria-current="page"' : ''}>${p.num ? `<span class="n">${esc(p.num)}</span>` : ''}<span>${esc(p.title)}</span></a>`).join('');
+    if (single && ch.num) { const p = ch.pages[0]; return `<div class="grp"><a class="gt gt-link" href="#${state.doc}-${state.lang}-${esc(p.id)}" data-id="${esc(p.id)}"${p.id === state.page ? ' aria-current="page"' : ''}>${esc(ch.num)}. ${esc(ch.title)}</a></div>`; }
     return `<div class="grp">${single ? '' : `<div class="gt">${ch.num ? esc(ch.num) + '. ' : ''}${esc(ch.title)}</div>`}${links}</div>`;
   }).join('');
 
@@ -433,7 +434,7 @@ const HOME = {
       lead: '<b>Bankart Payment Gateway</b> je platforma za trgovce s tehničnimi komponentami za integracijo v <b>spletno ali mobilno trgovino</b>, ki omogočajo izvajanje oddaljenih plačil. Kupcem omogoča <b>varno</b> (skladnost s PCI DSS, EMV 3D Secure, PSD2 RTS …) in <b>prijazno plačevanje</b> z različnimi plačilnimi instrumenti, trgovcem pa enostavno integracijo z uporabo sodobnih tehnologij in storitev.',
       cols: [
         ['Plačilni instrumenti', ['Maestro', 'Mastercard', 'Visa', 'Diners', 'Flik', 'PSD2 PISP (na zahtevo)']],
-        ['Tehnologije', ['Integracija s <b>Payment.js</b>', 'Vtičniki za <b>WooCommerce, PrestaShop, OpenCart</b> in <b>Magento</b>', '<b>Varno shranjevanje kartičnih podatkov</b> – kupec lahko kartico shrani za ponovne nakupe', 'Ponavljajoča se plačila (<i>recurring</i>) in plačila na pobudo trgovca (<i>merchant initiated</i>)']],
+        ['Tehnologije', ['Integracija s <b>Payment.js</b>', '<a data-doc="card" data-to="3-2" data-anchor="s-plugins">Vtičniki</a> za <b>WooCommerce, PrestaShop, OpenCart</b> in <b>Magento</b>', '<b>Varno shranjevanje kartičnih podatkov</b> – kupec lahko kartico shrani za ponovne nakupe', 'Ponavljajoča se plačila (<i>recurring</i>) in plačila na pobudo trgovca (<i>merchant initiated</i>)']],
         ['Varnost in standardi', ['Skladnost s <b>PSD2 RTS</b>', 'Skladnost s <b>PCI DSS</b>', 'Podpora za <b>EMV 3D Secure</b> avtentikacijo']]
       ],
       useH: 'Primeri uporabe',
@@ -483,7 +484,7 @@ const HOME = {
       lead: 'The <b>Bankart Payment Gateway</b> is a platform for merchants with technical components for integration into an <b>online or mobile store</b> that enable remote payments. It gives customers <b>secure</b> (PCI DSS, EMV 3D Secure, PSD2 RTS compliance …) and <b>user-friendly payments</b> with various payment instruments, and gives merchants simple integration using modern technologies and services.',
       cols: [
         ['Payment instruments', ['Maestro', 'Mastercard', 'Visa', 'Diners', 'Flik', 'PSD2 PISP (on request)']],
-        ['Technologies', ['Integration with <b>Payment.js</b>', 'Plugins for <b>WooCommerce, PrestaShop, OpenCart</b> and <b>Magento</b>', '<b>Secure storage of card data</b> – the customer can save the card for repeat purchases', 'Recurring payments and <i>merchant initiated</i> payments']],
+        ['Technologies', ['Integration with <b>Payment.js</b>', '<a data-doc="card" data-to="3-2" data-anchor="s-plugins">Plugins</a> for <b>WooCommerce, PrestaShop, OpenCart</b> and <b>Magento</b>', '<b>Secure storage of card data</b> – the customer can save the card for repeat purchases', 'Recurring payments and <i>merchant initiated</i> payments']],
         ['Security and standards', ['<b>PSD2 RTS</b> compliance', '<b>PCI DSS</b> compliance', 'Support for <b>EMV 3D Secure</b> authentication']]
       ],
       useH: 'Use cases',
@@ -594,6 +595,7 @@ function renderHome(){
     </div>
     <div class="band">${contactBox(L)}</div>
     <footer class="band hfoot">${esc(UI[L].foot)}</footer>`;
+  if ($('about')) wireDocLinks($('about'));
   const hq = $('hq'); let ht;
   hq.addEventListener('input', () => { clearTimeout(ht); ht = setTimeout(() => homeSearch(hq.value), 120); });
   hq.addEventListener('keydown', e => { if (e.key === 'Escape') { hq.value = ''; homeSearch(''); } if (e.key === 'Enter') { const a = $('hres').querySelector('a'); if (a) a.click(); } });

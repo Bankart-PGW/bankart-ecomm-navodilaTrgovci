@@ -153,7 +153,7 @@ var body = """
 request.Content = new StringContent(body, Encoding.UTF8, "application/json");
 var response = await http.SendAsync(request);
 var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
-<div class="callout note"><p><strong>NOTE</strong></p><p>Refund and Payout use the same endpoint. The system distinguishes between them by the content of the request: for a Refund, the <code>endToEndId</code> of the original transaction to which the refund relates must be present in <code>paymentIdentification</code>; for a Payout, this reference is not present, since it is a standalone payout unconnected to a prior purchase.</p></div>
+<div class="callout note"><p><strong>NOTE</strong></p><p>Refund and Payout use <strong>the same endpoint</strong>. The system distinguishes between them by the content of the request:</p><ul><li><strong>for a Refund</strong>, the <code>endToEndId</code> of the original transaction to which the refund relates <strong>must be present</strong> in <code>paymentIdentification</code>;</li><li><strong>for a Payout</strong>, this reference is <strong>not present</strong>, since it is a standalone payout unconnected to a prior purchase.</li></ul></div>
 
 <h2 id="s-7-1-request">Initial API call</h2>
 <p>The refund request is sent to the following endpoint:</p>
@@ -188,12 +188,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 </thead>
 <tbody>
 <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transaction ID assigned by the merchant.</td></tr>
-<tr><td><code>endToEndId</code></td><td>string</td><td>The <code>endToEndId</code> of the original transaction for which the refund is being made. Mandatory field.</td></tr>
-<tr><td><code>amount</code></td><td>number</td><td>The amount. Use a decimal point, with a maximum of two decimal places. The refund amount must not exceed the amount of the original transaction.</td></tr>
-<tr><td><code>currency</code></td><td>string</td><td>The currency is always EUR.</td></tr>
-<tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. This data is mandatory in every call.</td></tr>
+<tr><td><code>endToEndId</code></td><td>string</td><td>The <code>endToEndId</code> of the original transaction for which the refund is being made. <strong>Mandatory field.</strong></td></tr>
+<tr><td><code>amount</code></td><td>number</td><td>The amount. Use a decimal point, with a maximum of two decimal places. The refund amount <strong>must not exceed the amount of the original transaction</strong>.</td></tr>
+<tr><td><code>currency</code></td><td>string</td><td>The currency is <strong>always EUR</strong>.</td></tr>
+<tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. <strong>This data is mandatory in every call.</strong></td></tr>
 <tr><td><code>description</code></td><td>string</td><td>The message shown to the customer in the Flik application. It is also visible as the transaction description on bank statements.</td></tr>
-<tr><td><code>alias</code></td><td>string</td><td>The alias to which the refund will be made. If this field is empty, the request cannot be sent.</td></tr>
+<tr><td><code>alias</code></td><td>string</td><td>The alias to which the refund will be made. <strong>If this field is empty, the request cannot be sent.</strong></td></tr>
 </tbody>
 </table>
 
@@ -212,7 +212,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 </div>
 
 <h2 id="s-7-1-result">Request result</h2>
-<p>A response indicating whether the request was successful is received at the <code>callbackUrl</code> provided in the initial API call:</p>
+<p>A response indicating <strong>whether the request was successful</strong> is received at the <code>callbackUrl</code> provided in the initial API call:</p>
 <div class="code-sample" data-title="Refund – request result (callback)">
 <pre data-label="Callback" data-lang="json">{
   "transactionId": "546545",

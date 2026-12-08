@@ -1,12 +1,12 @@
-<p>Before moving to the production environment, check the following:</p>
+<p><strong>Before moving to the production environment</strong>, check the following:</p>
 <ol class="checklist">
-<li>The application on the Developer portal is subscribed to the production Flik Connect API (the procedure is the same as for the sandbox, <a data-to="3-3">3.3</a>).</li>
-<li>Your calls use the <code>ClientID</code> and <code>ClientSecret</code> of the application subscribed to the production API (<a data-to="3-2">3.2</a>).</li>
+<li>The application on the Developer portal is subscribed to the <strong>production</strong> Flik Connect API (the procedure is the same as for the sandbox, <a data-to="3-3">3.3</a>).</li>
+<li>Your calls use the <code>ClientID</code> and <code>ClientSecret</code> of the application <strong>subscribed to the production API</strong> (<a data-to="3-2">3.2</a>).</li>
 <li>You sign requests with the correct Hash Key (<a data-to="3-4">3.4</a>) and verify the signature of received callbacks (<a data-to="4-1">4.1</a>).</li>
-<li>You removed the test headers <code>X-State</code> and <code>X-Delay</code>, which are meant for the sandbox (<a data-to="8-1">6.1</a>).</li>
-<li>The <code>callbackUrl</code> and the <code>successUrl</code>, <code>errorUrl</code> and <code>cancelUrl</code> point to production addresses and are reachable.</li>
+<li>You <strong>removed the test headers</strong> <code>X-State</code> and <code>X-Delay</code>, which are meant for the sandbox (<a data-to="8-1">6.1</a>).</li>
+<li>The <code>callbackUrl</code> and the <code>successUrl</code>, <code>errorUrl</code> and <code>cancelUrl</code> point to <strong>production addresses</strong> and are <strong>reachable</strong>.</li>
 <li>As a fallback for callbacks that do not arrive, you have implemented the payment status check (<a data-to="6-5">4.8</a>).</li>
-<li>If you use consents and Flik Express payments, you have agreed their use with the bank (<a data-to="9-1">9</a>).</li>
+<li>If you use consents and Flik Express payments, you have <strong>agreed their use with the bank</strong> (<a data-to="9-1">9</a>).</li>
 </ol>
 <div class="callout todo"><p><strong>To be completed:</strong> The procedure for confirming the move to production (e.g. the first production payment and confirmation by Bankart) will be added.</p></div>
 <!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Agree the move to production with Bankart support (<a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>) and contract questions with your bank. All contacts: <a data-to="contacts">2.3 Contacts and support</a>.</p></div><!--/contact-->

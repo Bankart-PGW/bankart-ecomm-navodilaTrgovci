@@ -1,4 +1,4 @@
-<p>This is the default behaviour for the Out-of-Band payment type: the merchant receives the status <code>RQST</code> (Requested) in response to the initial API call, without a redirect address.</p>
+<p>This is the <strong>default behaviour for the Out-of-Band payment type</strong>: the merchant receives the status <code>RQST</code> (Requested) in response to the initial API call, <strong>without a redirect address</strong>.</p>
 <div class="code-sample" data-title="API call response – without redirect">
 <pre data-label="Response" data-lang="json">{
   "responseData": {
@@ -13,8 +13,8 @@
   }
 }</pre>
 </div>
-<p>The payment result is returned to the <code>callbackUrl</code> provided in the initial API call (see <a data-to="6-4">chapter 5.2</a>).</p>
-<p><strong>Explanation of the fields in the responses above (<a data-to="6-2">4.6</a> and 6.3):</strong></p>
+<p><strong>The payment result is returned</strong> to the <code>callbackUrl</code> provided in the initial API call (see <a data-to="6-4">chapter 5.2</a>).</p>
+<p><strong>Explanation of the fields in the responses above (<a data-to="6-2">4.6</a> and 4.7):</strong></p>
 <table>
 <thead>
 <tr><th>Field</th><th>Type</th><th>Description</th></tr>
@@ -27,6 +27,6 @@
 <tr><td><code>transactionStatus</code></td><td>string</td><td>Request status (see <a data-to="4-3">chapter 5.1</a>).</td></tr>
 <tr><td><code>flikTypeDescription</code></td><td>string</td><td>Type of Flik request (see glossary of terms, <a data-to="1-2">chapter 1.2</a>).</td></tr>
 <tr><td><code>expireDateTime</code></td><td>datetime</td><td>Time when the request expires.</td></tr>
-<tr><td><code>redirectUrl</code></td><td>string</td><td>URL to which the user needs to be redirected. Present only when the response includes a redirect (<a data-to="6-2">chapter 4.6</a>).</td></tr>
+<tr><td><code>redirectUrl</code></td><td>string</td><td>URL to which the user needs to be redirected. <strong>Present only</strong> when the response includes a redirect (<a data-to="6-2">chapter 4.6</a>).</td></tr>
 </tbody>
 </table>

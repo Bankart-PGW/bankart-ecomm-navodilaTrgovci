@@ -396,7 +396,7 @@
    "id": "q-int-plugin-versions",
    "cat": "integration",
    "q": "Where can we check the oldest plugin version that works with the Payment Gateway?",
-   "a": "<p>You can find the link to our plugins that are still supported in the instructions, <a data-doc=\"card\" data-to=\"3-2\">chapter 2.2 Technical documentation and requirements</a>.</p>",
+   "a": "<p>You can find the link to our plugins that are still supported in the instructions, <a data-doc=\"card\" data-to=\"3-2\" data-anchor=\"s-plugins\">chapter 2.2 Technical documentation and requirements</a>.</p>",
    "links": [
     {
      "doc": "card",

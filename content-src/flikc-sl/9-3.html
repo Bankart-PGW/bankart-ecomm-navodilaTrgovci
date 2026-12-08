@@ -134,9 +134,10 @@ request.Content = new StringContent(body, Encoding.UTF8, "application/json");
 var response = await http.SendAsync(request);
 var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
 <h2 id="s-9-3-1">9.3.1 Vzpostavitev povezave (soglasje)</h2>
-<p>Za uporabo transakcij z izjemami stranka pri trgovcu najprej shrani svoj alias v trgovčevi aplikaciji. Za vzpostavitev povezave se izvede klic na endpoint <code>/consents</code>, in sicer pred uporabo na blagajni, v trgovčevi aplikaciji ali na spletni strani – uporabi se API klic s preusmeritvijo.</p>
+<p>Za uporabo transakcij z izjemami stranka pri trgovcu <strong>najprej shrani svoj alias</strong> v trgovčevi aplikaciji.</p>
+<p>Za vzpostavitev povezave se izvede klic na endpoint <code>/consents</code>, in sicer <strong>pred uporabo na blagajni</strong>, v trgovčevi aplikaciji ali na spletni strani – uporabi se <strong>API klic s preusmeritvijo</strong>.</p>
 <p>Ob izvedbi klica za vzpostavitev povezave plačnik v Flik aplikaciji prejme obvestilo, da trgovec želi vzpostaviti povezavo s Flik računom; ta zahtevek lahko potrdi ali zavrne.</p>
-<p>Ob uspešno kreiranem soglasju Flik Connect v odgovoru vrne <code>endToEndId</code>. Trgovec mora to vrednost shraniti, saj se pri kasnejših Flik Express plačilih in pri ukinitvi soglasja uporablja kot vrednost polja <code>consentId</code>.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Ob uspešno kreiranem soglasju Flik Connect v odgovoru vrne <code>endToEndId</code>. Trgovec <strong>mora to vrednost shraniti</strong>, saj se pri kasnejših Flik Express plačilih in pri ukinitvi soglasja uporablja kot vrednost polja <code>consentId</code>.</p></div>
 
 <h3 id="s-9-3-1-request">Inicialni API klic</h3>
 <p>Zahtevek za vzpostavitev soglasja se pošlje na naslednji endpoint:</p>
@@ -171,8 +172,9 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   </tbody>
 </table>
 <figure><img src="img/flikc-sl/p35-1.png" alt="Sekvenčni diagram »Kreiranje izjeme – kreiranje soglasja« med Kupcem, Merchantom in Bankartom: vprašanje »Shrani Flik alias?«, odgovor Da, (1) POST /consents s client-ID, Client-Secret in APIKey, (2) interne kontrole in postopki, (3) preusmeritev na URL za nalaganje (čakanje na potrditev/zavrnitev kupca), (4) obvestilo na Callback z EndToEndID za hranjenje, (5) preusmeritev na statusni success/error URL" loading="lazy"></figure>
-<p>Trgovec ob uspešno zaključeni transakciji na svoji strani shrani unikatni ID (<code>endToEndId</code>) te transakcije, saj ga vključi pri kasnejših transakcijah (polje <code>consentId</code>), da se upošteva izjema plačil male vrednosti. Podatek trgovec dobi v odgovoru na RTP zahtevek in v callbacku na callback URL. Po uspešno shranjenem soglasju je odločitev o dovoljevanju samodejnega potrjevanja transakcij pod 50 EUR v Flik aplikaciji na strani uporabnika.</p>
-<div class="callout note"><p><strong>OPOMBA</strong></p><p>Postopek za izjemo za ponavljajoča se plačila je enak, razlikuje se le v tem, da trgovec posreduje dodaten identifikator, ki označuje, da gre za ponavljajoči se tip plačila. Točen identifikator bo posredovan, ko bo razvoj na strani Bankarta zaključen.</p></div>
+<p>Trgovec ob uspešno zaključeni transakciji na svoji strani <strong>shrani unikatni ID</strong> (<code>endToEndId</code>) te transakcije, saj ga vključi pri kasnejših transakcijah (polje <code>consentId</code>), da se upošteva izjema plačil male vrednosti. Podatek trgovec dobi v odgovoru na RTP zahtevek in v callbacku na callback URL.</p>
+<p>Po uspešno shranjenem soglasju je odločitev o dovoljevanju samodejnega potrjevanja transakcij <strong>pod 50 EUR</strong> v Flik aplikaciji <strong>na strani uporabnika</strong>.</p>
+<div class="callout note"><p><strong>OPOMBA</strong></p><p>Postopek za izjemo za ponavljajoča se plačila je enak, razlikuje se le v tem, da trgovec posreduje dodaten identifikator, ki označuje, da gre za ponavljajoči se tip plačila. <strong>Točen identifikator bo posredovan</strong>, ko bo razvoj na strani Bankarta zaključen.</p></div>
 
 <h3 id="s-9-3-1-response">Odgovor na API klic</h3>
 <div class="code-sample" data-title="Vzpostavitev soglasja – odgovor">
@@ -190,11 +192,16 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   }
 }</pre>
 </div>
-<p>Če transakcija za shranjevanje aliasa ni potrjena s strani kupca, povezava med trgovčevim sistemom zvestobe in Flik uporabnikom ni vzpostavljena. Trgovec plačniku v tem primeru ponudi druge možnosti plačila, ali pa na blagajni oziroma v lastnih sistemih prikaže masko za vnos Flik aliasa, da lahko stranka prejme zahtevek za plačilo v Flik aplikacijo.</p>
+<p>Če transakcija za shranjevanje aliasa <strong>ni potrjena s strani kupca</strong>, povezava med trgovčevim sistemom zvestobe in Flik uporabnikom <strong>ni vzpostavljena</strong>.</p>
+<p>Trgovec plačniku v tem primeru ponudi druge možnosti plačila, ali pa na blagajni oziroma v lastnih sistemih prikaže masko za vnos Flik aliasa, da lahko stranka prejme zahtevek za plačilo v Flik aplikacijo.</p>
 
 <h2 id="s-9-3-2">9.3.2 Flik Express plačilo</h2>
-<p>Po vzpostavitvi povezave trgovec ob strankini predložitvi kartice zvestobe na blagajni – na podlagi povezave ID uporabnika s Flik uporabnikom – pokliče API za proženje Flik zahtevka za plačilo. Zahtevek za plačilo pod 50 EUR je samodejno odobren. Če je znesek višji od 50 EUR, se stranki na telefonu prikaže zahtevek za plačilo, ki ga ta potrdi ali zavrne.</p>
-<p>V API klicu (debetna transakcija) je poleg aliasa potrebno poslati dodatno polje, ki označuje, da gre za transakcijo z izjemo za samodejno potrjevanje transakcije pod 50 EUR:</p>
+<p>Po vzpostavitvi povezave trgovec ob strankini predložitvi kartice zvestobe na blagajni – na podlagi povezave ID uporabnika s Flik uporabnikom – pokliče API za proženje Flik zahtevka za plačilo.</p>
+<ul>
+  <li>Zahtevek za plačilo <strong>pod 50 EUR je samodejno odobren</strong>.</li>
+  <li>Če je znesek <strong>višji od 50 EUR</strong>, se stranki na telefonu prikaže zahtevek za plačilo, ki ga ta potrdi ali zavrne.</li>
+</ul>
+<p>V API klicu (debetna transakcija) je poleg aliasa <strong>potrebno poslati dodatno polje</strong>, ki označuje, da gre za transakcijo z izjemo za samodejno potrjevanje transakcije pod 50 EUR:</p>
 <ul>
   <li><code>consentId</code> – referenca na transakcijo, pri kateri je bil shranjen alias.</li>
 </ul>
@@ -271,12 +278,13 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>redirectUrl</code></td><td>string</td><td>URL, na katerega je potrebno preusmeriti uporabnika, kadar odgovor vključuje preusmeritev.</td></tr>
   </tbody>
 </table>
-<p>Ključnega pomena za delovanje izjem je relacija <code>alias</code> – <code>consentId</code> – <code>loyaltyId</code>.</p>
+<div class="callout note"><p><strong>Nasvet:</strong> <strong>Ključnega pomena</strong> za delovanje izjem je relacija <code>alias</code> – <code>consentId</code> – <code>loyaltyId</code>.</p></div>
 <figure><img src="img/flikc-sl/p38-1.png" alt="Sekvenčni diagram »Uporaba na blagajni – klic brez preusmeritve« med Kupcem, Merchantom in Bankartom: kupec uporabi kartico zvestobe, (1) inicializacija transakcije z API klicem (alias + shranjen referenceException), (2) interne kontrole in postopki, (3) rezultat Pending, (4) obvestilo na Callback, (5) preusmeritev na statusni success/error URL" loading="lazy"></figure>
-<p>Če je bila relacija posredovana pravilno, odgovor pa vseeno javi, da par ne obstaja, je bila na strani kupca v Flik aplikaciji odstranjena izjema za tega trgovca. V tem primeru lahko trgovec kupcu ponovno posreduje Flik zahtevek za plačilo, brez navedenega <code>consentId</code>, kupec pa ga potrdi oziroma se s trgovcem uskladi glede načina plačila.</p>
+<p>Če je bila relacija posredovana pravilno, odgovor pa vseeno javi, da par ne obstaja, je bila na strani kupca v Flik aplikaciji <strong>odstranjena izjema za tega trgovca</strong>.</p>
+<p>V tem primeru lahko trgovec kupcu ponovno posreduje Flik zahtevek za plačilo, <strong>brez navedenega</strong> <code>consentId</code>, kupec pa ga potrdi oziroma se s trgovcem uskladi glede načina plačila.</p>
 
 <h2 id="s-9-3-3">9.3.3 Prekinitev povezave pri trgovcu</h2>
-<p>Za ukinitev soglasja se uporablja isti endpoint <code>/consents</code> kot pri vzpostavitvi soglasja. Sistem namen zahtevka prepozna na podlagi prisotnosti vrednosti <code>consentId</code> v polju <code>customField</code>, ki se nanaša na predhodno vzpostavljeno soglasje.</p>
+<p>Za ukinitev soglasja se uporablja <strong>isti endpoint</strong> <code>/consents</code> kot pri vzpostavitvi soglasja. Sistem namen zahtevka prepozna na podlagi <strong>prisotnosti vrednosti</strong> <code>consentId</code> v polju <code>customField</code>, ki se nanaša na predhodno vzpostavljeno soglasje.</p>
 <figure><img src="img/flikc-sl/p38-2.png" alt="Sekvenčni diagram »Brisanje izjeme – preklic soglasja« med Kupcem (brez aktivnosti), Merchantom in Bankartom: (1) POST /consents s client-ID, Client-Secret, APIKey in consentID, (2) interne kontrole in postopki, (3) 200 OK z EndToEndID" loading="lazy"></figure>
 
 <h3 id="s-9-3-3-request">Inicialni API klic</h3>

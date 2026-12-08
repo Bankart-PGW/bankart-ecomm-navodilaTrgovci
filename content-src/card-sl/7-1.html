@@ -165,8 +165,9 @@ var body = """
 request.Content = new StringContent(body, Encoding.UTF8, "application/json");
 var response = await http.SendAsync(request);
 var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
-<p>Za uspešno implementacijo storitve Pay by Link API (v nadaljevanju PBL API) na strani trgovcev je potrebno imeti osnovno znanje o uporabi Payment Gateway vmesnika, storitve Pay by Link ter razumevanje delovanja API-jev. V tem dokumentu bomo podrobno in postopno predstavili navodila za uporabo storitve PBL API.</p>
-<p>Pri iniciaciji PBL transakcije preko API klica gre za debit transakcijo, kar pomeni, da se uporablja POST klic, sproži debit transakcijo (opisano v dokumentaciji na Payment Gateway <a data-to="3-2">zgoraj</a>). Ključna razlika v API klicu je, da je vključen dodatni array <em><code>payByLink</code></em>, ki vsebuje nove parametre (v tabeli označena z modro barvo), s čimer se ta klic razlikuje od običajnega debit klica.</p>
+<p>Za uspešno implementacijo storitve Pay by Link API (v nadaljevanju PBL API) na strani trgovcev je potrebno imeti <strong>osnovno znanje o uporabi Payment Gateway vmesnika, storitve Pay by Link ter razumevanje delovanja API-jev</strong>. V tem dokumentu bomo podrobno in postopno predstavili navodila za uporabo storitve PBL API.</p>
+<p>Pri iniciaciji PBL transakcije preko API klica gre za <strong>debit transakcijo</strong>, kar pomeni, da se uporablja POST klic, sproži debit transakcijo (opisano v dokumentaciji na Payment Gateway <a data-to="3-2">zgoraj</a>).</p>
+<p><strong>Ključna razlika</strong> v API klicu je, da je vključen <strong>dodatni array</strong> <em><code>payByLink</code></em>, ki vsebuje nove parametre (v tabeli označeni krepko), s čimer se ta klic razlikuje od običajnega debit klica.</p>
 <table>
   <thead>
     <tr><th>Ime polja</th><th>Opis</th><th>Obvezen podatek</th></tr>
@@ -180,10 +181,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>callbackUrl</code></td><td>URL, kamor trgovec dobi rezultat in podatke o transakciji</td><td>DA</td></tr>
     <tr><td><strong><code>sendByEmail</code></strong></td><td>V osnovi je »false«. Več <a data-to="7-2" data-anchor="s-7-2-1">spodaj</a> v podpoglavju</td><td>DA</td></tr>
     <tr><td><code>merchantTransactionId</code></td><td>ID transakcije pri trgovcu</td><td>DA</td></tr>
-    <tr><td><code>billingAddress1</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
-    <tr><td><code>billingCity</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
-    <tr><td><code>billingPostcode</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
-    <tr><td><code>billingCountry</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
+    <tr><td><code>billingAddress1</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 4.2</td><td>DA</td></tr>
+    <tr><td><code>billingCity</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 4.2</td><td>DA</td></tr>
+    <tr><td><code>billingPostcode</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 4.2</td><td>DA</td></tr>
+    <tr><td><code>billingCountry</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 4.2</td><td>DA</td></tr>
     <tr><td><code>email</code></td><td>Email naslov kupca</td><td>DA</td></tr>
     <tr><td><code>firstName</code></td><td>Ime kupca</td><td>NE</td></tr>
     <tr><td><code>lastName</code></td><td>Priimek kupca</td><td>NE</td></tr>

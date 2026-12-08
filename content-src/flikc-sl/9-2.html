@@ -2,18 +2,23 @@
 
 <h2 id="s-9-2-1">9.2.1 Plačevanje s kartico zvestobe na fizičnem prodajnem mestu</h2>
 <p>Povezava med kartico zvestobe in Flik izjemami prinaša prednosti tako za trgovce kot za kupce. Kupec lahko ob plačilu na fizičnem ali spletnem terminalu hkrati izkoristi ugodnosti zvestobe in izvede varno plačilo prek Flik sistema, s čimer se zmanjša število korakov pri nakupu.</p>
-<p>Trgovec pri tem izkorišča tudi prednosti P2eM in P2M RTP plačil – takojšnji prenos sredstev in nižjo verjetnost zlorab ter chargebackov.</p>
+<p>Trgovec pri tem izkorišča tudi prednosti P2eM in P2M RTP plačil – <strong>takojšnji prenos sredstev</strong> in <strong>nižjo verjetnost zlorab ter chargebackov</strong>.</p>
 <p>Predvidena uporabniška izkušnja na prodajnem mestu:</p>
 <ol>
   <li>Kupec na blagajni predloži kartico zvestobe, ki jo je predhodno povezal s svojim Flik računom.</li>
   <li>Pri izbiri načina plačila izbere plačilo s kartico zvestobe, ali pa sistem samodejno prepozna, da gre za tak tip uporabnika.</li>
   <li>Na mobilni napravi plačnika se prikaže potisno sporočilo.</li>
-  <li>Ko se plačnik prijavi v aplikacijo, vidi zahtevek za plačilo, ki ga lahko v roku njegove veljavnosti (90 sekund) potrdi ali zavrne.</li>
-  <li>Če ima plačnik za tega trgovca že vzpostavljeno izjemo, se koraki 3 in 4 preskočijo in plačilo se izvede takoj; uporabnik prejme le obvestilo o izvedenem plačilu.</li>
+  <li>Ko se plačnik prijavi v aplikacijo, vidi zahtevek za plačilo, ki ga lahko v roku njegove veljavnosti (<strong>90 sekund</strong>) potrdi ali zavrne.</li>
+  <li>Če ima plačnik za tega trgovca že vzpostavljeno izjemo, se <strong>koraki 3 in 4 preskočijo</strong> in plačilo se <strong>izvede takoj</strong>; uporabnik prejme le obvestilo o izvedenem plačilu.</li>
 </ol>
 <figure><img src="img/flikc-sl/p33-1.png" alt="Trije zasloni Flik aplikacije: potisno obvestilo o prejetem zahtevku na zaklenjenem zaslonu, zaslon »Potrditev Flik plačila« z odštevalnikom in gumboma Zavrni/Potrdi ter zaslon »Plačilo izvedeno« z zeleno kljukico" loading="lazy"><figcaption>Primer potrjenega zahtevka.</figcaption></figure>
 <figure><img src="img/flikc-sl/p33-2.png" alt="Dva zaslona Flik aplikacije: »Plačilo zavrnjeno« z rdečim križcem in »Čas je potekel« s peščeno uro" loading="lazy"><figcaption>Primer zavrnjenega oz. pretečenega zahtevka.</figcaption></figure>
 
 <h2 id="s-9-2-2">9.2.2 Ponavljajoča se plačila</h2>
-<p>Ponavljajoča se plačila v povezavi s P2eM plačili prinašajo več prednosti: avtomatizacija zmanjšuje administrativno breme za stranke in trgovce, hkrati pa zagotavlja pravočasno in zanesljivo poravnavo obveznosti ter zmanjšuje možnost zamud ali neplačil. To je posebej pomembno pri storitvah, ki temeljijo na naročninah ali rednih mesečnih stroških – na primer mesečnih naročninah za telovadnice, zavarovanjih ali redni članarini.</p>
-<p>Ko kupec sklene mesečno naročnino za storitev, je seznanjen z možnostjo kreiranja ponavljajočega se Flik plačila. Če se s tem strinja, se v ozadju pošlje zahtevek za kreiranje ponavljajočega se plačila, ki ga kupec potrdi v svoji Flik aplikaciji. Pri vseh naslednjih plačilih trgovec pošlje zahtevek skupaj z identifikatorjem za izjeme in ponavljajoča se plačila ter referenco na zahtevek za kreiranje.</p>
+<p>Ponavljajoča se plačila v povezavi s P2eM plačili prinašajo več prednosti: avtomatizacija zmanjšuje administrativno breme za stranke in trgovce, hkrati pa zagotavlja pravočasno in zanesljivo poravnavo obveznosti ter zmanjšuje možnost zamud ali neplačil.</p>
+<p>To je posebej pomembno pri storitvah, ki temeljijo na naročninah ali rednih mesečnih stroških – na primer mesečnih naročninah za telovadnice, zavarovanjih ali redni članarini.</p>
+<ol>
+  <li>Ko kupec sklene mesečno naročnino za storitev, je seznanjen z možnostjo kreiranja ponavljajočega se Flik plačila.</li>
+  <li>Če se s tem strinja, se v ozadju pošlje zahtevek za kreiranje ponavljajočega se plačila, ki ga kupec <strong>potrdi v svoji Flik aplikaciji</strong>.</li>
+  <li>Pri vseh naslednjih plačilih trgovec pošlje zahtevek skupaj z <strong>identifikatorjem za izjeme in ponavljajoča se plačila</strong> ter <strong>referenco na zahtevek za kreiranje</strong>.</li>
+</ol>

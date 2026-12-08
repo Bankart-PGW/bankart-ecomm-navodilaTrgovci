@@ -1,6 +1,13 @@
-<p>In the test environment, a test merchant is defined, that is used to test the configuration and if it's backend systems for processing the Flik messages work as they should. On the debtor's side, the response will be simulated. For an example of payment confirmation on the debtor's side, the merchant selects "Successful payment" from the scenario. "Canceled payment" represents the response that the system receives in the event that the debtor rejects the purchase in their application. "Failed Payment" is a payment that has failed due to technical issues. If the merchant is granted the right by the bank to trigger "Refund" transactions (that is, the return of money to the customer's account), the additional scenarios "Successful payment for a subsequent successful refund" and "Successful payment for a subsequent unsuccessful refund" are performed, where after a successful payment the merchant subsequently initiates a refund, once with a successful outcome and the second with an unsuccessful outcome.</p>
+<p>In the test environment, a <strong>test merchant</strong> is defined, that is used to test the configuration and if it's backend systems for processing the Flik messages work as they should. On the debtor's side, the <strong>response will be simulated</strong>.</p>
+<ul>
+  <li>For an example of payment confirmation on the debtor's side, the merchant selects "Successful payment" from the scenario.</li>
+  <li>"Canceled payment" represents the response that the system receives in the event that the debtor rejects the purchase in their application.</li>
+  <li>"Failed Payment" is a payment that has failed due to technical issues.</li>
+</ul>
 
-<p>The merchant checks the operation of it's system - receiving the payment result on the <code>callbackUrl</code> via test scenarios:</p>
+<p>If the merchant <strong>is granted the right by the bank</strong> to trigger "Refund" transactions (that is, the return of money to the customer's account), the additional scenarios "Successful payment for a subsequent successful refund" and "Successful payment for a subsequent unsuccessful refund" are performed, where after a successful payment the merchant subsequently initiates a refund, once with a successful outcome and the second with an unsuccessful outcome.</p>
+
+<p>The merchant checks the operation of it's system - <strong>receiving the payment result</strong> on the <code>callbackUrl</code> via test scenarios:</p>
 <ul>
   <li><strong>Successful payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
   <li><strong>Canceled payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
@@ -31,7 +38,7 @@
     "alias": "0038670999000"
   }
 }</pre></div><!--/sample-->
-<p>In the event that the initial call to the Payment Gateway does not contain an alias value, the debtor is redirected and asked to enter contact information via the form to perform the Flik payment:</p>
+<p>In the event that the initial call to the Payment Gateway <strong>does not contain an alias value</strong>, the debtor is redirected and asked to enter contact information via the form to perform the Flik payment:</p>
 
 <figure><img src="img/flik-en/p19-2.png" alt="Simulator form for entering the Flik e-mail or phone number" loading="lazy"></figure>
 
@@ -39,7 +46,7 @@
 
 <figure><img src="img/flik-en/p19-3.png" alt="Example of a timer page asking the customer to confirm the request to pay in the Flik application" loading="lazy"></figure>
 
-<p>In test mode there is no possibilty to perform a validation in the Flik application. For testing purposes, this timer is replaced by a page with a set of test scenarios.</p>
+<div class="callout note"><p><strong>Note:</strong> In test mode there is <strong>no possibilty to perform a validation in the Flik application</strong>. For testing purposes, this timer is replaced by a <strong>page with a set of test scenarios</strong>.</p></div>
 
 <figure><img src="img/flik-en/p20-2.png" alt="Simulator page with buttons for the test scenarios" loading="lazy"></figure>
 
@@ -47,8 +54,8 @@
   <li><strong>Successful payment</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed.</li>
   <li><strong>Canceled payment</strong> – The debtor refuses the payment in their Flik application.</li>
   <li><strong>Unsuccessful payment</strong> – Unsuccessful payment due to technical problems on the system, overdue claim.</li>
-  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call with answer about the completion of the payment within two minutes.</li>
-  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response within two minutes.</li>
+  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call with answer about the completion of the payment <strong>within two minutes</strong>.</li>
+  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response <strong>within two minutes</strong>.</li>
 </ul>
 
 <h2 id="s-without-redirection">6.2.1 Testing payments without redirection</h2>
@@ -72,6 +79,6 @@
   <li><strong>Successful payment</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed.</li>
   <li><strong>Canceled payment</strong> – The debtor refuses the payment in their Flik application.</li>
   <li><strong>Unsuccessful payment</strong> – Unsuccessful payment due to technical problems on the system, overdue claim.</li>
-  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call to answer about the completion of the payment within two minutes.</li>
-  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response within two minutes.</li>
+  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call to answer about the completion of the payment <strong>within two minutes</strong>.</li>
+  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response <strong>within two minutes</strong>.</li>
 </ul>

@@ -178,12 +178,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   <tbody>
     <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unikatni ID transakcije, ki ga določi trgovec.</td></tr>
     <tr><td><code>instructionId</code></td><td>string</td><td>ID navodila za plačilo znotraj objekta <code>paymentIdentification</code>; določi ga trgovec.</td></tr>
-    <tr><td><code>amount</code></td><td>number</td><td>Znesek. Uporabite decimalno piko in največ dve decimalni mesti.</td></tr>
-    <tr><td><code>currency</code></td><td>string</td><td>Valuta je vedno EUR.</td></tr>
+    <tr><td><code>amount</code></td><td>number</td><td>Znesek. Uporabite <strong>decimalno piko in največ dve decimalni mesti</strong>.</td></tr>
+    <tr><td><code>currency</code></td><td>string</td><td>Valuta je <strong>vedno EUR</strong>.</td></tr>
     <tr><td><code>purposeCode</code></td><td>string</td><td>Namen plačila po standardu ISO 20022 (npr. <code>OTHR</code> za splošni namen).</td></tr>
     <tr><td><code>description</code></td><td>string</td><td>Sporočilo, ki se prikaže kupcu v Flik aplikaciji. Vidno je tudi kot opis transakcije v bančnih izpiskih.</td></tr>
-    <tr><td><code>alias</code></td><td>string</td><td>Plačnikov kontaktni podatek. Če ga trgovec ne pošlje, prejme v odgovoru Redirect URL, na katerega preusmeri kupca za vnos aliasa.</td></tr>
-    <tr><td><code>customField</code></td><td>object</td><td>Pri standardnih P2eM plačilih je polje prosto oblikovano – če ga ne potrebujete, pošljite prazen objekt <code>{ }</code>. Pri soglasjih in Flik Express plačilih (<a data-to="9-1">poglavje 9</a>) so znotraj tega polja po dogovoru pričakovani določeni ključi (<code>loyaltyId</code>, <code>consentId</code>).</td></tr>
-    <tr><td><code>callbackData</code></td><td>object</td><td>Naslovi, na katere se prejme rezultat plačila oz. izvede preusmeritev uporabnika. Podatek je pri vsakem klicu obvezen.</td></tr>
+    <tr><td><code>alias</code></td><td>string</td><td>Plačnikov kontaktni podatek. Če ga trgovec ne pošlje, prejme v odgovoru <strong>Redirect URL</strong>, na katerega preusmeri kupca za vnos aliasa.</td></tr>
+    <tr><td><code>customField</code></td><td>object</td><td>Pri standardnih P2eM plačilih je polje prosto oblikovano – če ga ne potrebujete, <strong>pošljite prazen objekt</strong> <code>{ }</code>. Pri soglasjih in Flik Express plačilih (<a data-to="9-1">poglavje 9</a>) so znotraj tega polja po dogovoru pričakovani določeni ključi (<code>loyaltyId</code>, <code>consentId</code>).</td></tr>
+    <tr><td><code>callbackData</code></td><td>object</td><td>Naslovi, na katere se prejme rezultat plačila oz. izvede preusmeritev uporabnika. Podatek je <strong>pri vsakem klicu obvezen</strong>.</td></tr>
   </tbody>
 </table>

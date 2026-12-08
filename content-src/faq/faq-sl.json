@@ -396,7 +396,7 @@
    "id": "q-int-plugin-versions",
    "cat": "integration",
    "q": "Kje lahko preverimo, katera je najstarejša različica vtičnika, ki deluje na Payment Gatewayu?",
-   "a": "<p>Povezavo do naših vtičnikov, ki so še podprti, najdete v navodilih, <a data-doc=\"card\" data-to=\"3-2\">poglavje 2.2 Tehnična dokumentacija in zahteve</a>.</p>",
+   "a": "<p>Povezavo do naših vtičnikov, ki so še podprti, najdete v navodilih, <a data-doc=\"card\" data-to=\"3-2\" data-anchor=\"s-plugins\">poglavje 2.2 Tehnična dokumentacija in zahteve</a>.</p>",
    "links": [
     {
      "doc": "card",

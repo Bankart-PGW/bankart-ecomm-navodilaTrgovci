@@ -134,9 +134,11 @@ request.Content = new StringContent(body, Encoding.UTF8, "application/json");
 var response = await http.SendAsync(request);
 var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
 <h2 id="s-9-3-1">9.3.1 Establishing the connection (consent)</h2>
-<p>To use transactions with exceptions, the customer first saves their alias in the merchant’s application. To establish the connection, a call is made to the <code>/consents</code> endpoint, before use at the checkout, in the merchant’s application, or on the website – an API call with redirect is used.</p>
-<p>When the call to establish the connection is made, the payer receives a notification in the Flik application that the merchant wants to establish a connection with the Flik account; they can confirm or reject this request.</p>
-<p>Once the consent has been successfully created, Flik Connect returns the <code>endToEndId</code> in the response. The merchant must save this value, since it is used as the value of the <code>consentId</code> field in subsequent Flik Express payments and when cancelling the consent.</p>
+<p>To use transactions with exceptions, the customer <strong>first saves their alias</strong> in the merchant’s application.</p>
+<p>To establish the connection, a call is made to the <code>/consents</code> endpoint, <strong>before use at the checkout</strong>, in the merchant’s application, or on the website – an <strong>API call with redirect</strong> is used.</p>
+<p>When the call to establish the connection is made, the payer receives a <strong>notification in the Flik application</strong> that the merchant wants to establish a connection with the Flik account; they can <strong>confirm or reject</strong> this request.</p>
+<p>Once the consent has been successfully created, Flik Connect returns the <code>endToEndId</code> in the response.</p>
+<div class="callout warn"><p><strong>Important:</strong> <strong>The merchant must save this value</strong>, since it is used as the value of the <code>consentId</code> field in subsequent Flik Express payments and when cancelling the consent.</p></div>
 
 <h3 id="s-9-3-1-request">Initial API call</h3>
 <p>The request to establish the consent is sent to the following endpoint:</p>
@@ -167,14 +169,16 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 </thead>
 <tbody>
 <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transaction ID assigned by the merchant.</td></tr>
-<tr><td><code>alias</code></td><td>string</td><td>The customer’s alias for which the exception will be created.</td></tr>
+<tr><td><code>alias</code></td><td>string</td><td>The customer’s alias for which the exception will be <strong>created</strong>.</td></tr>
 <tr><td><code>loyaltyId</code></td><td>string</td><td>A value within <code>customField</code>, defined by the bank, that the merchant uses to link to the loyalty card.</td></tr>
 <tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. This data is mandatory in every call.</td></tr>
 </tbody>
 </table>
 <figure><img src="img/flikc-en/p35-1.png" alt="Sequence diagram »Creating an exception – creating a consent« between Customer, Merchant and Bankart: the customer agrees to save the Flik alias, POST /consents, internal controls, redirect for customer confirmation, callback with the EndToEndID to store, and redirect to the success or error URL" loading="lazy"></figure>
-<p>Once the transaction is successfully completed, the merchant saves the unique ID (<code>endToEndId</code>) of this transaction on their side, since they include it in later transactions (the <code>consentId</code> field) so that the low-value payment exception is applied. The merchant receives this data in the response to the RTP request and in the callback to the callback URL. Once the consent has been successfully saved, the decision on whether to allow automatic confirmation of transactions under EUR 50 in the Flik application rests with the user.</p>
-<div class="callout note"><p><strong>NOTE</strong></p><p>The process for the recurring-payment exception is the same, differing only in that the merchant also sends an additional identifier indicating that this is a recurring payment type. The exact identifier will be provided once development on Bankart’s side is complete.</p></div>
+<p>Once the transaction is successfully completed, the <strong>merchant saves the unique ID</strong> (<code>endToEndId</code>) of this transaction on their side, since they include it in later transactions (the <code>consentId</code> field) so that the low-value payment exception is applied.</p>
+<p>The merchant receives this data <strong>in the response to the RTP request and in the callback</strong> to the callback URL.</p>
+<p>Once the consent has been successfully saved, the decision on whether to allow <strong>automatic confirmation of transactions under EUR 50</strong> in the Flik application <strong>rests with the user</strong>.</p>
+<div class="callout note"><p><strong>NOTE</strong></p><p>The process for the recurring-payment exception is the same, differing only in that the merchant also sends an additional identifier indicating that this is a recurring payment type. <strong>The exact identifier will be provided once development on Bankart’s side is complete.</strong></p></div>
 
 <h3 id="s-9-3-1-response">API call response</h3>
 <div class="code-sample" data-title="Establishing the consent – API call response">
@@ -192,11 +196,16 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   }
 }</pre>
 </div>
-<p>If the transaction to save the alias is not confirmed by the customer, the connection between the merchant’s loyalty system and the Flik user is not established. In this case, the merchant offers the payer other payment options or displays an entry form for the Flik alias at the checkout or in their own systems, so the customer can receive the payment request in the Flik application.</p>
+<p><strong>If the transaction to save the alias is not confirmed</strong> by the customer, the connection between the merchant’s loyalty system and the Flik user is <strong>not established</strong>.</p>
+<p>In this case, the merchant <strong>offers the payer other payment options</strong> or displays an entry form for the Flik alias at the checkout or in their own systems, so the customer can receive the payment request in the Flik application.</p>
 
 <h2 id="s-9-3-2">9.3.2 Flik Express payment</h2>
-<p>After the connection has been established, when the customer presents their loyalty card at the checkout – based on the link between the user ID and the Flik user – the merchant calls the API to trigger the Flik payment request. A payment request under EUR 50 is automatically approved. If the amount is higher than EUR 50, the customer is shown a payment request on their phone, which they confirm or reject.</p>
-<p>In the API call (debit transaction), in addition to the alias, an additional field must be sent to indicate that this is a transaction with an exception for automatic confirmation of transactions under EUR 50:</p>
+<p>After the connection has been established, when the customer presents their loyalty card at the checkout – based on the link between the user ID and the Flik user – the merchant calls the API to trigger the Flik payment request.</p>
+<ul>
+<li>A payment request <strong>under EUR 50 is automatically approved</strong>.</li>
+<li>If the amount is <strong>higher than EUR 50</strong>, the customer is shown a payment request on their phone, which they <strong>confirm or reject</strong>.</li>
+</ul>
+<p>In the API call (debit transaction), in addition to the alias, <strong>an additional field must be sent</strong> to indicate that this is a transaction with an exception for automatic confirmation of transactions under EUR 50:</p>
 <ul>
 <li><code>consentId</code> – a reference to the transaction in which the alias was saved.</li>
 </ul>
@@ -276,12 +285,14 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <tr><td><code>redirectUrl</code></td><td>string</td><td>URL to which the user needs to be redirected, when the response includes a redirect.</td></tr>
 </tbody>
 </table>
-<p>The relationship alias – <code>consentId</code> – <code>loyaltyId</code> is key to how exceptions work.</p>
+<div class="callout note"><p><strong>Note:</strong> The relationship alias – <code>consentId</code> – <code>loyaltyId</code> is <strong>key to how exceptions work</strong>.</p></div>
 <figure><img src="img/flikc-en/p38-1.png" alt="Sequence diagram »Point-of-sale use – call without redirect« between Customer, Merchant and Bankart: the customer uses the loyalty card, the merchant initiates the transaction via API call with alias and stored reference, internal controls, result Pending, callback notification and redirect to the success or error URL" loading="lazy"></figure>
-<p>If the relationship was provided correctly but the response still indicates that the pair does not exist, the exception for this merchant has been removed on the customer’s side in the Flik application. In this case, the merchant can send the customer a new Flik payment request without the given <code>consentId</code>, and the customer confirms it, or coordinates with the merchant on the payment method.</p>
+<p>If the relationship was provided correctly but the response still indicates that <strong>the pair does not exist</strong>, the exception for this merchant has been <strong>removed on the customer’s side</strong> in the Flik application.</p>
+<p>In this case, the merchant can send the customer a <strong>new Flik payment request without the given</strong> <code>consentId</code>, and the customer confirms it, or coordinates with the merchant on the payment method.</p>
 
 <h2 id="s-9-3-3">9.3.3 Disconnecting at the merchant</h2>
-<p>To cancel the consent, the same <code>/consents</code> endpoint is used as when establishing the consent. The system recognizes the purpose of the request based on the presence of the <code>consentId</code> value in the <code>customField</code> field, which refers to a previously established consent.</p>
+<p>To cancel the consent, <strong>the same</strong> <code>/consents</code> <strong>endpoint</strong> is used as when establishing the consent.</p>
+<p>The system recognizes the purpose of the request <strong>based on the presence of the</strong> <code>consentId</code> value in the <code>customField</code> field, which refers to a previously established consent.</p>
 <figure><img src="img/flikc-en/p38-2.png" alt="Sequence diagram »Deleting an exception – consent cancellation« between Customer, Merchant and Bankart: POST /consents with credentials and consentID, internal controls, and a 200 OK response with the EndToEndID" loading="lazy"></figure>
 
 <h3 id="s-9-3-3-request">Initial API call</h3>
@@ -316,7 +327,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transaction ID assigned by the merchant.</td></tr>
 <tr><td><code>consentId</code></td><td>string</td><td>The <code>endToEndId</code> of the consent that was generated for a given alias. Sent within <code>customField</code>.</td></tr>
 <tr><td><code>loyaltyId</code></td><td>string</td><td>The value defined when the consent was created.</td></tr>
-<tr><td><code>alias</code></td><td>string</td><td>The customer’s alias for which the exception will be deleted.</td></tr>
+<tr><td><code>alias</code></td><td>string</td><td>The customer’s alias for which the exception will be <strong>deleted</strong>.</td></tr>
 <tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. This data is mandatory in every call.</td></tr>
 </tbody>
 </table>

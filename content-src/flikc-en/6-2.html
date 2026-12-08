@@ -1,4 +1,4 @@
-<p>This is the default behaviour at an online point of sale: the merchant receives a redirect address for the customer in response to the initial API call.</p>
+<p>This is the <strong>default behaviour at an online point of sale</strong>: the merchant receives a <strong>redirect address</strong> for the customer in response to the initial API call.</p>
 <p>Example response when the alias is provided:</p>
 <div class="code-sample" data-title="API call response – alias provided">
 <pre data-label="Response" data-lang="json">{
@@ -16,18 +16,21 @@
     }
 }</pre>
 </div>
-<p>Redirect the customer to the received <code>redirectUrl</code> – either as a full-page redirect or within an iFrame element. Since an alias was provided, the customer is shown a countdown timer. Once the customer confirms or rejects the request, they are redirected back to the merchant’s page, to one of the addresses provided in the initial call:</p>
+<p><strong>Redirect the customer</strong> to the received <code>redirectUrl</code> – either as a <strong>full-page redirect or within an iFrame</strong> element. Since an alias was provided, the customer is shown a <strong>countdown timer</strong>.</p>
+<p>Once the customer confirms or rejects the request, they are redirected back to the merchant’s page, to one of the addresses provided in the initial call:</p>
 <ul>
-<li><code>successUrl</code> – the customer confirmed the request and the payment was successfully executed.</li>
-<li><code>cancelUrl</code> – the customer rejected the payment request.</li>
-<li><code>errorUrl</code> – an error occurred while executing the payment (technical error, insufficient funds, etc.).</li>
+<li><code>successUrl</code> – the customer <strong>confirmed</strong> the request and the payment was successfully executed.</li>
+<li><code>cancelUrl</code> – the customer <strong>rejected</strong> the payment request.</li>
+<li><code>errorUrl</code> – an <strong>error</strong> occurred while executing the payment (technical error, insufficient funds, etc.).</li>
 </ul>
-<p>If the customer does not confirm the payment, or Flik Connect does not receive the status result, Flik Connect will try again to obtain status information once the request expires; during this time, the display is refreshed for the customer with a new countdown timer. This applies only to transactions of the e-commerce type.</p>
-<p>For transactions of the in-person and out-of-band types, the countdown timer is not shown, due to the nature of the payment or the longer validity period of the request. For the out-of-band type, only a screen with the payment amount and the request’s validity deadline is shown.</p>
+<p>If the customer does not confirm the payment, or Flik Connect does not receive the status result, Flik Connect will <strong>try again to obtain status information once the request expires</strong>; during this time, the display is refreshed for the customer with a new countdown timer.</p>
+<div class="callout note"><p><strong>Note:</strong> This applies <strong>only to transactions of the e-commerce type</strong>.</p></div>
+<p>For transactions of the <strong>in-person and out-of-band types</strong>, the <strong>countdown timer is not shown</strong>, due to the nature of the payment or the longer validity period of the request.</p>
+<p>For the out-of-band type, <strong>only a screen with the payment amount and the request’s validity deadline</strong> is shown.</p>
 <figure><img src="img/flikc-en/p23-1.png" alt="Bankart countdown timer page (4:57) asking the customer, in Slovenian, to confirm the payment request in their Flik application, with the merchant’s address, amount and date" loading="lazy"></figure>
-<p>If the alias is not provided in the API call, the customer is shown an entry form prompting them to enter their alias or Flik contact detail.</p>
+<p><strong>If the alias is not provided</strong> in the API call, the customer is shown an <strong>entry form</strong> prompting them to enter their alias or Flik contact detail.</p>
 <figure><img src="img/flikc-en/p23-2.png" alt="Bankart alias entry form (in Slovenian) showing purchase details (merchant, website, amount) and a field for the Flik e-mail or phone number, with Cancel and Pay buttons" loading="lazy"></figure>
-<p>When the merchant does not provide an alias, the response received from Flik Connect also differs:</p>
+<p>When the merchant does not provide an alias, the <strong>response received from Flik Connect also differs</strong>:</p>
 <div class="code-sample" data-title="API call response – alias not provided">
 <pre data-label="Response" data-lang="json">{
   "responseData": {

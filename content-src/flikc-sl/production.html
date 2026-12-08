@@ -1,12 +1,12 @@
 <p>Pred prehodom v produkcijsko okolje preverite naslednje:</p>
 <ol class="checklist">
-<li>Aplikacija na Developer portalu je naročena na produkcijski Flik Connect API (postopek je enak kot pri sandboxu, <a data-to="3-3">3.3</a>).</li>
+<li>Aplikacija na Developer portalu je naročena na <strong>produkcijski</strong> Flik Connect API (postopek je enak kot pri sandboxu, <a data-to="3-3">3.3</a>).</li>
 <li>V klicih uporabljate <code>ClientID</code> in <code>ClientSecret</code> aplikacije, ki je naročena na produkcijski API (<a data-to="3-2">3.2</a>).</li>
 <li>Zahtevke podpisujete z ustreznim Hash Key (<a data-to="3-4">3.4</a>) in preverjate podpis prejetih callbackov (<a data-to="4-1">4.1</a>).</li>
-<li>Iz klicev ste odstranili testni glavi <code>X-State</code> in <code>X-Delay</code>, ki sta namenjeni sandbox okolju (<a data-to="8-1">6.1</a>).</li>
-<li><code>callbackUrl</code> ter <code>successUrl</code>, <code>errorUrl</code> in <code>cancelUrl</code> kažejo na produkcijske naslove in so dosegljivi.</li>
+<li>Iz klicev ste <strong>odstranili testni glavi</strong> <code>X-State</code> in <code>X-Delay</code>, ki sta namenjeni sandbox okolju (<a data-to="8-1">6.1</a>).</li>
+<li><code>callbackUrl</code> ter <code>successUrl</code>, <code>errorUrl</code> in <code>cancelUrl</code> kažejo na <strong>produkcijske naslove</strong> in so dosegljivi.</li>
 <li>Kot rezervo za neprejete callbacke imate vgrajeno preverjanje statusa plačila (<a data-to="6-5">4.8</a>).</li>
-<li>Če uporabljate soglasja in Flik Express plačila, ste njihovo uporabo uskladili z banko (<a data-to="9-1">9</a>).</li>
+<li>Če uporabljate soglasja in Flik Express plačila, ste njihovo uporabo <strong>uskladili z banko</strong> (<a data-to="9-1">9</a>).</li>
 </ol>
 <div class="callout todo"><p><strong>V dopolnitvi:</strong> Postopek potrditve prehoda v produkcijo (npr. prvo produkcijsko plačilo in potrditev s strani Bankarta) bo dodan.</p></div>
 <!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Prehod v produkcijo uskladite z Bankartovo podporo (<a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>), pogodbena vprašanja pa s svojo banko. Vsi kontakti: <a data-to="contacts">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->

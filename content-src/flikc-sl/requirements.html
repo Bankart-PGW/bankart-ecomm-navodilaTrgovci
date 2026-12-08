@@ -3,8 +3,8 @@
 <tr><td>Protokol</td><td>HTTPS</td></tr>
 <tr><td>Naslov API-ja</td><td><code>https://api.bankart.si/psd2/hub/v1/fc/…</code> (glej <a data-to="6-1">4.5 Inicialni API klic</a>)</td></tr>
 <tr><td>Glave klica</td><td><code>X-IBM-Client-Id</code> in <code>X-IBM-Client-Secret</code> (iz aplikacije na Developer portalu, <a data-to="3-2">3.2</a>), <code>X-Request-ID</code> (enoličen ID zahtevka)</td></tr>
-<tr><td>Podpisovanje</td><td>Vsak zahtevek podpišete s Hash Key; podpisani so tudi callback klici (<a data-to="4-1">4.1 Podpisovanje zahtevkov</a>).</td></tr>
+<tr><td>Podpisovanje</td><td>Vsak zahtevek <strong>podpišete s Hash Key</strong>; podpisani so tudi callback klici (<a data-to="4-1">4.1 Podpisovanje zahtevkov</a>).</td></tr>
 <tr><td>Callback endpoint</td><td>Dostopen naslov na vašem strežniku, na katerega Flik Connect pošlje rezultat plačila (<a data-to="6-4">5.2</a>).</td></tr>
-<tr><td>Znesek in valuta</td><td>Valuta je vedno EUR; znesek z decimalno piko in največ dvema decimalnima mestoma.</td></tr>
+<tr><td>Znesek in valuta</td><td>Valuta je <strong>vedno EUR</strong>; znesek z <strong>decimalno piko in največ dvema decimalnima mestoma</strong>.</td></tr>
 </tbody></table>
 <div class="callout todo"><p><strong>V dopolnitvi:</strong> Morebitne dodatne omrežne zahteve (npr. različica TLS, IP naslovi za callback) bodo dodane.</p></div>

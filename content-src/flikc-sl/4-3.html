@@ -4,10 +4,10 @@
 <table>
   <thead><tr><th>Status</th><th>Pomen</th></tr></thead>
   <tbody>
-    <tr><td><code>RQST</code></td><td>Zahtevek je bil uspešno sprejet in ustvarjen v sistemu. Pri plačilnih zahtevkih praviloma pomeni, da zahtevek čaka na nadaljnjo obdelavo oziroma potrditev plačnika.</td></tr>
-    <tr><td><code>ACCP</code></td><td>Zahtevek oziroma transakcija je bila uspešno sprejeta/potrjena. Ta status se praviloma prejme v končnem callback odgovoru.</td></tr>
-    <tr><td><code>RJCT</code></td><td>Zahtevek oziroma transakcija je bila zavrnjena s strani uporabnika.</td></tr>
-    <tr><td><code>ERRR</code></td><td>Zahtevek je bil neuspešen, saj je prišlo do napake v plačilnem sistemu.</td></tr>
-    <tr><td><code>SENT</code></td><td>Zahtevek za vračilo kupnine ali izplačilo (B2P) je bil poslan v obdelavo. Končni status prejmete na <code>callbackUrl</code> (glej <a data-to="7-1" data-anchor="s-7-1-result">rezultat zahtevka</a>).</td></tr>
+    <tr><td><code>RQST</code></td><td>Zahtevek je bil uspešno sprejet in ustvarjen v sistemu. Pri plačilnih zahtevkih praviloma pomeni, da zahtevek čaka na nadaljnjo obdelavo oziroma <strong>potrditev plačnika</strong>.</td></tr>
+    <tr><td><code>ACCP</code></td><td>Zahtevek oziroma transakcija je bila uspešno sprejeta/potrjena. Ta status se praviloma prejme <strong>v končnem callback odgovoru</strong>.</td></tr>
+    <tr><td><code>RJCT</code></td><td>Zahtevek oziroma transakcija je bila zavrnjena <strong>s strani uporabnika</strong>.</td></tr>
+    <tr><td><code>ERRR</code></td><td>Zahtevek je bil neuspešen, saj je prišlo do <strong>napake v plačilnem sistemu</strong>.</td></tr>
+    <tr><td><code>SENT</code></td><td>Zahtevek za vračilo kupnine ali izplačilo (B2P) je bil poslan v obdelavo. <strong>Končni status</strong> prejmete na <code>callbackUrl</code> (glej <a data-to="7-1" data-anchor="s-7-1-result">rezultat zahtevka</a>).</td></tr>
   </tbody>
 </table>

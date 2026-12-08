@@ -1,5 +1,11 @@
-<p>V testnem okolju je definiran testni trgovec, s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo odziv simuliran. Za primer potrditve plačila na strani plačnika trgovec iz scenarija izbere »<strong>Uspešno plačilo</strong>«. »<strong>Preklicano plačilo</strong>« predstavlja odgovor, ki ga sistem prejme v primeru, ko plačnik v svoji aplikaciji nakup zavrne. »<strong>Neuspešno plačilo</strong>« je neuspešno plačilo zaradi tehničnih težav. Če ima trgovec s strani banke dodeljeno pravico do proženja »Refund« transakcij (to je vračilo denarja na strankin račun), se izvede še dodatna scenarija »<strong>Uspešno plačilo za naknadno uspešno vračilo</strong>« in »<strong>Uspešno plačilo za naknadno neuspešno vračilo</strong>« kjer po uspešnem plačilu trgovec naknadno sproži še vračilo denarja enkrat z uspešnim drugič z neuspešnim izzidom.</p>
-<p>Trgovec preveri delivanje svojega sistema – prejemanje rezultata plačil na <em>callbackUrl</em> preko testnih scenarijev:</p>
+<p>V testnem okolju je definiran <strong>testni trgovec</strong>, s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo <strong>odziv simuliran</strong>.</p>
+<ul>
+<li>Za primer potrditve plačila na strani plačnika trgovec iz scenarija izbere »<strong>Uspešno plačilo</strong>«.</li>
+<li>»<strong>Preklicano plačilo</strong>« predstavlja odgovor, ki ga sistem prejme v primeru, ko plačnik v svoji aplikaciji nakup zavrne.</li>
+<li>»<strong>Neuspešno plačilo</strong>« je neuspešno plačilo zaradi tehničnih težav.</li>
+</ul>
+<p>Če ima trgovec s strani banke dodeljeno pravico do proženja »Refund« transakcij (to je vračilo denarja na strankin račun), se izvede še dodatna scenarija »<strong>Uspešno plačilo za naknadno uspešno vračilo</strong>« in »<strong>Uspešno plačilo za naknadno neuspešno vračilo</strong>« kjer po uspešnem plačilu trgovec naknadno sproži še vračilo denarja enkrat z uspešnim drugič z neuspešnim izzidom.</p>
+<p>Trgovec preveri delovanje svojega sistema – <strong>prejemanje rezultata plačil</strong> na <em>callbackUrl</em> preko testnih scenarijev:</p>
 <ul>
   <li><strong>Uspešno plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
   <li><strong>Preklicano plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
@@ -32,7 +38,7 @@
 <figure><img src="img/flik-sl/p19-2.png" alt="Simulator: vnosna maska za Flik e-mail ali telefonsko številko" loading="lazy"></figure>
 <p>Po vnosu aliasa in potrditvi bo v produkcijskem okolju plačnik v svojo Flik aplikacijo prejel potisno sporočilo za potrditev spletnega nakupa (RTP). Spodnja slika prikazuje primer strani z odštevalnikom časa.</p>
 <figure><img src="img/flik-sl/p19-3.png" alt="Stran z odštevalnikom časa za potrditev zahtevka za plačilo" loading="lazy"></figure>
-<p>Za potrebe testiranja se ta odštevalnik nadomesti s stranjo z naborom testnih scenarijev, saj v testnem načinu ni možnega potrjevanja v aplikaciji.</p>
+<p>Za potrebe testiranja se ta odštevalnik nadomesti s stranjo z naborom testnih scenarijev, saj <strong>v testnem načinu ni možnega potrjevanja v aplikaciji</strong>.</p>
 <figure><img src="img/flik-sl/p20-2.png" alt="Simulator: stran z gumbi za izbiro testnega scenarija" loading="lazy"></figure>
 <ul>
   <li><strong>Uspešno plačilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede.</li>

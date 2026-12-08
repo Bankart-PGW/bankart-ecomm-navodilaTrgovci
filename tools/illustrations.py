@@ -255,22 +255,22 @@ ILL[('card', '7-3')] = {
      + chips([('If the customer has already opened the link, they may still complete the payment', 'warn')]),
      'The lifetime of a Pay by Link link.'))}
 ILL[('card', '7-5')] = {
- 'sl': ('top', fig('codes', tiles([('check','<code>success_url</code>','Plačilo uspešno – prikažite uspešno statusno stran.','ok'),
+ 'sl': ('top', fig('codes', tiles([('check','<code>successUrl</code>','Plačilo uspešno – prikažite uspešno statusno stran.','ok'),
      ('x','<code>errorUrl</code>','Tehnična napaka – prikažite neuspešno statusno stran.','bad'),
-     ('undo','<code>cancel_url</code>','Kupec je preklical – prikažite stran za preklic.','mid')], 'c3')
+     ('undo','<code>cancelUrl</code>','Kupec je preklical – prikažite stran za preklic.','mid')], 'c3')
      + chips(['Brez jezika ali nepodprt jezik → angleščina']),
      'Kam Payment Gateway preusmeri kupca glede na izid plačila.')),
- 'en': ('top', fig('codes', tiles([('check','<code>success_url</code>','Payment successful – show the success status page.','ok'),
+ 'en': ('top', fig('codes', tiles([('check','<code>successUrl</code>','Payment successful – show the success status page.','ok'),
      ('x','<code>errorUrl</code>','Technical error – show the failure status page.','bad'),
-     ('undo','<code>cancel_url</code>','The customer cancelled – show the cancellation page.','mid')], 'c3')
+     ('undo','<code>cancelUrl</code>','The customer cancelled – show the cancellation page.','mid')], 'c3')
      + chips(['No language or unsupported language → English']),
      'Where the Payment Gateway redirects the customer depending on the payment outcome.'))}
 ILL[('card', '7-6')] = {
  'sl': ('top', fig('seq', seq(('screen','Bankart Payment Gateway'), ('store','Vaš strežnik'),
-     [('obvestilo o statusu na <code>callback_url</code>', False), ('posodobite status naročila', True)]),
+     [('obvestilo o statusu na <code>callbackUrl</code>', False), ('posodobite status naročila', True)]),
      'Status plačila (uspešno, neuspešno …) prejmete na naslov, ki ga pošljete v API klicu.')),
  'en': ('top', fig('seq', seq(('screen','Bankart Payment Gateway'), ('store','Your server'),
-     [('status notification to <code>callback_url</code>', False), ('you update the order status', True)]),
+     [('status notification to <code>callbackUrl</code>', False), ('you update the order status', True)]),
      'You receive the payment status (successful, failed …) at the address you send in the API call.'))}
 
 # Flik: what is Flik
@@ -404,6 +404,42 @@ ILL[('flikc', '9-1')] = {
      + tiles([('coins','Low-value exceptions','single payment up to EUR 30 or 50; in total up to EUR 100 or 150 or at most 5 consecutive payments'),
               ('cal','Recurring payments','the customer authenticates the first payment and accepts the terms; then no upper amount limit')], 'c2'),
      'Exceptions at a glance: after a one-time consent, payments are made automatically until the consent is terminated.'))}
+
+def seq3(parties, msgs):
+    """Diagram poteka s tremi udeleženci. msgs: (od, do, besedilo) – od == do pomeni dejanje udeleženca."""
+    head = ''.join(f'<div class="n p{i}">{ic(icn)}<b>{t}</b></div>' for i, (icn, t) in enumerate(parties))
+    rows = []
+    for k, (a, b, t) in enumerate(msgs, 1):
+        num = f'<i class="no">{k}</i>'
+        if a == b:
+            rows.append(f'<div class="m self" style="grid-row:{k};grid-column:{2*a+1}/{2*a+3}">{num}<span>{t}</span></div>')
+        else:
+            lo, hi = sorted((a, b))
+            rows.append(f'<div class="m{" back" if b < a else ""}" style="grid-row:{k};grid-column:{2*lo+2}/{2*hi+2}">{num}<span>{t}</span></div>')
+    return f'<div class="seq3"><div class="sh">{head}</div><div class="sb">{"".join(rows)}</div></div>'
+
+ILL[('flik', 'basic-info')] = {
+ 'sl': ('before:<!--flikseq-->', fig('seq3', seq3([('user','Kupec'), ('store','Trgovec'), ('screen','Bankart Payment Gateway')], [
+     (0, 1, 'Nakup – na blagajni izbere <b>Flik</b>'),
+     (1, 2, 'Proženje transakcije – <b>API klic</b> z aliasom'),
+     (2, 1, 'Odgovor z <code>redirectUrl</code> nalagalne strani'),
+     (0, 2, 'Preusmeritev na <b>čakalno stran</b> s časovnikom'),
+     (0, 0, 'Potrdi plačilo v <b>Flik aplikaciji</b>'),
+     (2, 1, '<b>Postback</b> – rezultat na <code>callbackUrl</code>'),
+     (1, 2, 'OK – potrditev prejema'),
+     (2, 0, 'Preusmeritev nazaj na <b>success / error URL</b>')]),
+     'Potek Flik P2eM transakcije. Transakcija je asinhrona: med korakoma 4 in 6 se čaka na potrditev kupca (dokler RTP velja).')),
+ 'en': ('before:<!--flikseq-->', fig('seq3', seq3([('user','Customer'), ('store','Merchant'), ('screen','Bankart Payment Gateway')], [
+     (0, 1, 'Purchase – chooses <b>Flik</b> at checkout'),
+     (1, 2, 'Transaction initiation – <b>API call</b> with alias'),
+     (2, 1, 'Response with the loading page <code>redirectUrl</code>'),
+     (0, 2, 'Redirect to the <b>waiting page</b> with timer'),
+     (0, 0, 'Confirms the payment in the <b>Flik app</b>'),
+     (2, 1, '<b>Postback</b> – result to <code>callbackUrl</code>'),
+     (1, 2, 'OK – receipt confirmed'),
+     (2, 0, 'Redirect back to the <b>success / error URL</b>')]),
+     'Flik P2eM transaction flow. The transaction is asynchronous: between steps 4 and 6 the system waits for the customer to confirm (while the RTP is valid).'))}
+
 n = 0
 for (doc, page), langs in ILL.items():
     for L, (pos, html) in langs.items():

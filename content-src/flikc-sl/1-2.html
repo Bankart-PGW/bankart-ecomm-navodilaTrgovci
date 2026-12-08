@@ -4,10 +4,10 @@
     <tr><td><code>P2eM</code></td><td>Flik plačilo, ki ga fizična oseba izvede pri spletnem ali fizičnem trgovcu.</td></tr>
     <tr><td><code>B2P</code></td><td>Flik plačilo, ki ga trgovec izvede fizični osebi, npr. vračilo kupnine ali izplačilo.</td></tr>
     <tr><td><code>Flik aplikacija</code></td><td>Aplikacija posamezne banke, ki komitentu omogoča plačevanje s Flikom. Več na <a href="https://flik.si" target="_blank" rel="noopener">https://flik.si</a>.</td></tr>
-    <tr><td><code>Aplikacija (na Developer portalu)</code></td><td>Zapis API klienta na Bankartovem Developer portalu, preko katerega se pridobi dostop do API-ja (<code>ClientID</code> in <code>ClientSecret</code>). Ne gre za trgovčevo lastno programsko opremo, temveč za registracijski vnos.</td></tr>
+    <tr><td><code>Aplikacija (na Developer portalu)</code></td><td>Zapis API klienta na Bankartovem Developer portalu, preko katerega se pridobi dostop do API-ja (<code>ClientID</code> in <code>ClientSecret</code>). <strong>Ne gre za trgovčevo lastno programsko opremo</strong>, temveč za registracijski vnos.</td></tr>
     <tr><td><code>Alias</code></td><td>Kontaktni podatek (telefonska številka ali e-poštni naslov), s katerim se uporabnik registrira pri Fliku in prek katerega izvaja Flik plačila.</td></tr>
     <tr><td><code>RTP</code></td><td>Request To Pay – zahtevek za plačilo, ki ga pri P2eM plačilih trgovec pošlje na plačnikov alias.</td></tr>
-    <tr><td><code>consentId</code></td><td>Identifikator predhodno vzpostavljenega soglasja (enak vrednosti <code>endToEndId</code> iz odgovora na klic za vzpostavitev soglasja); uporablja se pri Flik Express plačilih in pri ukinitvi soglasja.</td></tr>
+    <tr><td><code>consentId</code></td><td>Identifikator predhodno vzpostavljenega soglasja (<strong>enak vrednosti</strong> <code>endToEndId</code> iz odgovora na klic za vzpostavitev soglasja); uporablja se pri Flik Express plačilih in pri ukinitvi soglasja.</td></tr>
     <tr><td><code>flikTypeDescription</code></td><td>Vrednost v odgovoru API klica, ki opredeljuje tip Flik transakcije: <code>Ecommerce</code> ali <code>Outofbounds</code> za P2eM tipe (glede na prodajno mesto), <code>Refund</code> ali <code>Payout</code> za B2P tipe, <code>AliasConsent</code> za vzpostavitev ali ukinitev soglasja pri izjemah.</td></tr>
   </tbody>
 </table>

@@ -7,9 +7,9 @@
 </thead>
 <tbody>
 <tr><td><code>RQST</code></td><td>The request was successfully accepted and created in the system. For payment requests, this generally means the request is awaiting further processing or confirmation by the payer.</td></tr>
-<tr><td><code>ACCP</code></td><td>The request or transaction has been successfully accepted/confirmed. This status is generally received in the final callback response.</td></tr>
-<tr><td><code>RJCT</code></td><td>The request or transaction was rejected by the user.</td></tr>
-<tr><td><code>ERRR</code></td><td>The request was unsuccessful because an error occurred in the payment system.</td></tr>
-<tr><td><code>SENT</code></td><td>The refund or payout request (B2P) has been sent for processing. You receive the final status at the <code>callbackUrl</code> (see <a data-to="7-1" data-anchor="s-7-1-result">request result</a>).</td></tr>
+<tr><td><code>ACCP</code></td><td>The request or transaction has been successfully accepted/confirmed. This status is generally received in the <strong>final callback response</strong>.</td></tr>
+<tr><td><code>RJCT</code></td><td>The request or transaction was <strong>rejected by the user</strong>.</td></tr>
+<tr><td><code>ERRR</code></td><td>The request was unsuccessful because an <strong>error occurred in the payment system</strong>.</td></tr>
+<tr><td><code>SENT</code></td><td>The refund or payout request (B2P) has been sent for processing. <strong>You receive the final status</strong> at the <code>callbackUrl</code> (see <a data-to="7-1" data-anchor="s-7-1-result">request result</a>).</td></tr>
 </tbody>
 </table>

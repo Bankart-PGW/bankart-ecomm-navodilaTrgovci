@@ -1,40 +1,40 @@
 <p>Po vnosu podatkov in vpisu, se odpre domača stran oz. dashboard portala.</p>
-<p>Na levi strani v temno sivem delu so na voljo različni zavihki, kjer je možnost izbire prikaza želenih podrobnosti.<br>
-Zgoraj, v predelu, ki je označen z rumeno, je podan časovni pas (ustrezen je Europe/Ljubljana), ki je pomemben za ustrzen prikaz transakcij.<br>
-Najbolj pomembna zavihka sta Dashboard &amp; Summary in Transactions.</p>
+<p>Na levi strani v temno sivem delu so na voljo različni zavihki, kjer je možnost izbire prikaza želenih podrobnosti.</p>
+<p>Zgoraj, v predelu, ki je označen z rumeno, je podan <strong>časovni pas</strong> (ustrezen je <strong>Europe/Ljubljana</strong>), ki je pomemben za ustrezen prikaz transakcij.</p>
+<p>Najbolj pomembna zavihka sta <strong>Dashboard &amp; Summary</strong> in <strong>Transactions</strong>.</p>
 <figure><img src="img/flik-sl/p26-3.png" alt="Dashboard portala z označenim časovnim pasom, filtri in levim menijem" loading="lazy"></figure>
-<p>Privzeto je odprt zavihek Dashboard &amp; Summary.<br>
-V podzavihku Dashboard je prikazana grafična in numerična statistika transakcij za določeno obdobje. Prikaz se lahko priredi z različnimi filtri v zgornji vrstici (označeni z rdečo), ki jih uporabnik lahko tudi personalizira. Na desni strani ob tipki »Refresh« je možnost izbire časovnega intervala v katerem se podatki osvežujejo.</p>
-<p>V zavihku Connectors so vidne vse prodajne enote posameznih trgovcev (recimo za lažji prevzem ali dostavo), če jih ima nek trgovec več. Če ima trgovec le eno spletno trgovino/prodajno enoto preko katere se prožijo vse transakcije, bo konektor tu le en.<br>
-Podatki za posamezen konektor/prodajno mesto so vnešeni s strani Bankarta in poslani trgovcu kot je opisano v zgornjih poglavjih. Za definicijo konektorja so potrebni: ime trgovca, metoda plačila, ime API klica, status in datum vpisa.</p>
+<p>Privzeto je odprt zavihek Dashboard &amp; Summary.</p>
+<p>V podzavihku Dashboard je prikazana grafična in numerična statistika transakcij za določeno obdobje. Prikaz se lahko priredi z različnimi filtri v zgornji vrstici (označeni z rdečo), ki jih uporabnik lahko tudi personalizira. Na desni strani ob tipki »Refresh« je možnost izbire časovnega intervala v katerem se podatki osvežujejo.</p>
+<p>V zavihku <strong>Connectors</strong> so vidne vse prodajne enote posameznih trgovcev (recimo za lažji prevzem ali dostavo), če jih ima nek trgovec več. Če ima trgovec le eno spletno trgovino/prodajno enoto preko katere se prožijo vse transakcije, bo konektor tu le en.</p>
+<p>Podatki za posamezen konektor/prodajno mesto so <strong>vnešeni s strani Bankarta</strong> in poslani trgovcu kot je opisano v zgornjih poglavjih. Za definicijo konektorja so potrebni: ime trgovca, metoda plačila, ime API klica, status in datum vpisa.</p>
 <figure><img src="img/flik-sl/p27-2.png" alt="Seznam konektorjev v zavihku Connectors" loading="lazy"></figure>
 <p>Po kliku na opcijo »Show« (moder gumb na desni) se prikažejo osnovne informacije o posameznem konektorju/prodajni enoti, kot so ime, način v katerem deluje (test oz. produkcija), metoda plačila (Flik ali kartica), ime API ključa in gesla za povezavo.</p>
 <figure><img src="img/flik-sl/p27-3.png" alt="Osnovne informacije o konektorju" loading="lazy"></figure>
 
 <h2 id="s-transaction-logs">8.1.1 Pregled podrobnosti (logov) transakcij</h2>
-<p>V zavihku Transactions je v podzavihku All prikazana zgodovina vseh proženih transakcij v spletni trgovini.</p>
+<p>V zavihku <strong>Transactions</strong> je v podzavihku <strong>All</strong> prikazana zgodovina vseh proženih transakcij v spletni trgovini.</p>
 <figure><img src="img/flik-sl/p27-4.png" alt="Zavihek Transactions s filtri Transaction Data (rdeče) in Customer Data (rumeno)" loading="lazy"></figure>
 <p>V zgornjem delu so filtri za poenostavljeno iskanje želenih transakcij. V razdelku »Transaction Data« (označeno rdečo) so polja za omejitev nabora iskanih transakcij.</p>
-<p>V razdelku »Customer Data« (označeno rumeno) lahko transakcije filtrirate glede na podatke o plačniku. Polja iz obeh razdelkov so lahko izpolnjena naenkrat.<br>
-Filtre aktivirate s pritiskom na gumb »Apply«.</p>
+<p>V razdelku »Customer Data« (označeno rumeno) lahko transakcije filtrirate glede na podatke o plačniku. Polja iz obeh razdelkov so lahko izpolnjena naenkrat.</p>
+<p>Filtre aktivirate s pritiskom na gumb <strong>»Apply«</strong>.</p>
 <p>V spodnjem delu, v razdelku »Transactions« so prikazane vse prožene transakcije.</p>
 <figure><img src="img/flik-sl/p28-2.png" alt="Seznam proženih transakcij" loading="lazy"></figure>
 <p>Pomembnejša polja na seznamu transakcij so:</p>
 <ul>
-  <li><strong>Transaction ID:</strong> identifikator transakcije, ki ga določi trgovec. Transaction ID mora biti unikaten za vsako transakcijo.</li>
+  <li><strong>Transaction ID:</strong> identifikator transakcije, ki ga določi trgovec. Transaction ID <strong>mora biti unikaten</strong> za vsako transakcijo.</li>
   <li><strong>Purchase ID/UUID:</strong> UUID je unikaten ID transakcije, ki ga nastavi sam payment gateway.</li>
-  <li><strong>Type:</strong> Tip transakcije. Debit pomeni spletni nakup, Refund pa pomeni vračilo denarja vezano na posamezno transakcjo.</li>
+  <li><strong>Type:</strong> Tip transakcije. Debit pomeni spletni nakup, Refund pa pomeni vračilo denarja vezano na posamezno transakcijo.</li>
   <li><strong>Status:</strong> uspešnost transakcije</li>
   <li><strong>Amount:</strong> znesek transakcije</li>
 </ul>
-<p>Ob kliku na številko v polju UUID se odpre podrobnejši pogled za posamezno transakcijo, kjer je prikazanih tudi nekaj sporočil, ki se izmenjujejo med trgovcem in Payment Gatewayem (razdelek Logs) – prikaz na naslednji strani.</p>
+<p><strong>Ob kliku na številko v polju UUID</strong> se odpre podrobnejši pogled za posamezno transakcijo, kjer je prikazanih tudi nekaj sporočil, ki se izmenjujejo med trgovcem in Payment Gatewayem (razdelek Logs) – prikaz na naslednji strani.</p>
 
 <h2 id="s-refund">8.1.2 Povračilo zneska transakcij (refund)</h2>
-<p>Trgovci, ki imajo omogočeno možnost povračilo zneska za opravljene nakupe (refund) lahko te prožijo preko uporabniškega vmesnika s tipko, ki se nahaja zgoraj desno (označena z zeleno).</p>
+<p><strong>Trgovci, ki imajo omogočeno možnost povračilo zneska</strong> za opravljene nakupe (refund) lahko te prožijo preko uporabniškega vmesnika s <strong>tipko, ki se nahaja zgoraj desno</strong> (označena z zeleno).</p>
 <figure><img src="img/flik-sl/p29-2.png" alt="Podrobnosti transakcije z razdelki Transaction Data, Status History in Logs" loading="lazy"></figure>
 <figure><img src="img/flik-sl/p29-3.png" alt="Gumb Refund Transaction zgoraj desno (označen z zeleno)" loading="lazy"></figure>
 <p>Ob proženju refunda preko uporabniškega vmesnika, se odpre pop-up, ki ponudi dve opciji: »Refund without Postback« in »Refund with Postback«.</p>
-<p>Opcija »with Postback« pošlje nov status transakcije na trgovčev Callback URL. Če ta možnost ni izbrana trgovec ob izvedbi refunda preko uporabniškega vmesnika Payment gatewaya NE dobi spremembe statusa transakcije.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Opcija <strong>»with Postback«</strong> pošlje nov status transakcije na trgovčev Callback URL. Če ta možnost ni izbrana trgovec ob izvedbi refunda preko uporabniškega vmesnika Payment gatewaya <strong>NE dobi spremembe statusa transakcije</strong>.</p></div>
 <figure><img src="img/flik-sl/p30-2.png" alt="Pojavno okno Refund z gumboma Refund without Postback in Refund with Postback" loading="lazy"></figure>
-<p>Če je bilo za posamezno transackijo refund oz. vračilo zneska že izvedeno, je to prikazano v razdelku »Transaction status«, kjer je tudi povezava na refundirano transakcijo.</p>
+<p>Če je bilo za posamezno transakcijo refund oz. vračilo zneska že izvedeno, je to prikazano v razdelku »Transaction status«, kjer je tudi povezava na refundirano transakcijo.</p>
 <figure><img src="img/flik-sl/p30-3.png" alt="Status transakcije Refunded s povezavo na refundirano transakcijo" loading="lazy"></figure>

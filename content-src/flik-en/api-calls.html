@@ -132,13 +132,13 @@ var response = await http.SendAsync(request);
 var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
 <p>The following pages show some API messages that outline the operation of the system and contain guidelines for the technical connection to the Bankart Payment Gateway. In general, we distinguish between two basic courses:</p>
 <ul>
-  <li>If the merchant has the debtor's alias, the API call is made without redirection. Immediately after making the call, the debtor will receive a Request to pay in the Flik application.</li>
-  <li>If the merchant does not have the debtor's contact information or alias, an API call is made with redirection. After making the call, the customer will be redirected to a page where he would enter his contact information or alias, after which he will receive a Request to pay in his Flik application. The merchant can also implement the page for entering contact information in his website.</li>
+  <li>If the merchant <strong>has the debtor's alias</strong>, the API call is made <strong>without redirection</strong>. Immediately after making the call, the debtor will receive a Request to pay in the Flik application.</li>
+  <li>If the merchant <strong>does not have the debtor's contact information or alias</strong>, an API call is made <strong>with redirection</strong>. After making the call, the customer will be redirected to a page where he would enter his contact information or alias, after which he will receive a Request to pay in his Flik application. The merchant can also implement the page for entering contact information in his website.</li>
 </ul>
 
 <h2 id="s-initial-api-call">4.1.1 Initial API call</h2>
 
-<p>The Flik request to pay uses an API call for a DEBIT transaction, which must be sent to the correct address: <code>https://gateway.bankart.si/api/v3/transaction/<strong>api-key</strong>/debit</code> (<em>You can get the API Key as part of the access data for connecting to Bankart Payment Gateway</em>)</p>
+<p>The Flik request to pay uses an API call for a <strong>DEBIT transaction</strong>, which must be sent to the correct address: <code>https://gateway.bankart.si/api/v3/transaction/<strong>api-key</strong>/debit</code> (<em>You can get the API Key as part of the access data for connecting to Bankart Payment Gateway</em>)</p>
 
 <p>Example of the content of the call to the gateway:</p>
 
@@ -170,34 +170,34 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><th>Field name</th><th>Description</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>merchantTransactionId</code></td><td>Unique transaction ID assigned by merchant.<br>If the transaction ID is not unique, the gateway will reject the transaction.</td></tr>
-    <tr><td><code>amount</code></td><td>In the amount use a decimal point and a maximum of two decimal places.</td></tr>
+    <tr><td><code>merchantTransactionId</code></td><td>Unique transaction ID assigned by merchant.<br>If the transaction ID is not unique, the gateway <strong>will reject the transaction</strong>.</td></tr>
+    <tr><td><code>amount</code></td><td>In the amount use a <strong>decimal point</strong> and a <strong>maximum of two decimal places</strong>.</td></tr>
     <tr><td><code>currency</code></td><td><strong>The currency should always be EUR!</strong></td></tr>
     <tr><td><code>Success/error/cancelUrl</code></td><td>URL Addresses for redirecting the customer back to your online store after the purchase on Bankart's site ends.</td></tr>
     <tr><td><code>callbackUrl</code></td><td>You receive the result of the payment to this address.</td></tr>
-    <tr><td><code>description</code></td><td>In this field, you write a message that will be displayed to the customer in the Flik payment application. This message will also be visible as a transaction description in bank statements.</td></tr>
+    <tr><td><code>description</code></td><td>In this field, you write a message that will be displayed to the customer in the Flik payment application. This message will also be <strong>visible as a transaction description in bank statements</strong>.</td></tr>
     <tr><td><code>extradata: alias</code></td><td>In the extraData element, add the user's contact information (alias) for Flik (GSM or e-mail). <strong>If the data is not sent by the merchant when initiating the transaction, the Payment Gateway retrieves it by displaying a dynamic entry page to the customer - a common approach.</strong></td></tr>
-    <tr><td><code>customer: ipAddress</code></td><td>In this field the IP address of the user who confirmed the purchase must be provided.<br>The data is used for security purposes to prevent froud.</td></tr>
+    <tr><td><code>customer: ipAddress</code></td><td>In this field the <strong>IP address of the user</strong> who confirmed the purchase <strong>must be provided</strong>.<br>The data is used for security purposes to prevent fraud.</td></tr>
     <tr><td><code>Language</code></td><td>Value: <code>sl</code> (static)</td></tr>
   </tbody>
 </table>
 
 <p>For URL addresses, <em>query strings</em> can also be used. Example:</p>
 <ul>
-  <li>succesUrl: <code>https://merchants.address.si/redirect?status=success&amp;transactionId=1234</code></li>
+  <li>successUrl: <code>https://merchants.address.si/redirect?status=success&amp;transactionId=1234</code></li>
   <li>errorUrl: <code>https://merchants.address.si/redirect?status=error&amp;transactionId=1234</code></li>
   <li>cancelUrl: <code>https://merchants.address.si/redirect?status=cancel&amp;transactionId=1234</code></li>
   <li>CallbackUrl: <code>https://merchants.address.si/callback?transactionId=1234</code></li>
 </ul>
 
-<p>Depending on the agreement between the merchant and the bank, Bankart can enable sending of the following additional parameters in the <code>extraData</code> set:</p>
+<p><strong>Depending on the agreement between the merchant and the bank</strong>, Bankart can enable sending of the following additional parameters in the <code>extraData</code> set:</p>
 
 <table>
   <thead>
     <tr><th>Title</th><th>Description</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>enableWaitingScreen</code></td><td>Value: yes/no determines the mode of operation, with or without redirection.<br>Redirection of the customer is the default mode of operation only for e-commerce transactions.</td></tr>
+    <tr><td><code>enableWaitingScreen</code></td><td>Value: yes/no determines the mode of operation, with or without redirection.<br>Redirection of the customer is the default mode of operation <strong>only for e-commerce transactions</strong>.</td></tr>
     <tr><td><code>merchantMID</code></td><td>Merchants with multiple branches/stores or pick-up locations can set the same code as they use for card payments.</td></tr>
     <tr><td><code>merchantTerminalId</code></td><td>Merchants who will be using the in-person mode can set up a terminal ID to make it easier to pair a payment with a specific registry.</td></tr>
     <tr><td><code>ultimateCreditorName</code></td><td>The name of the point of sale, which is displayed to the customer in the application.</td></tr>
@@ -206,7 +206,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <h2 id="s-redirect-response">4.1.2 API call response – customer redirection</h2>
 
-<p>This is the default way the online store works - the merchant receives an URL address as an answer to the initial API call to where he redirects customer.</p>
+<p>This is the <strong>default way the online store works</strong> - the merchant receives an URL address as an answer to the initial API call to where he redirects customer.</p>
 
 <p>An example of a customer redirect response to the initial merchant API call:</p>
 
@@ -227,7 +227,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <p>An explanation of the meaning of individual fields is given in the table, which is located after both examples of results.</p>
 
-<p>Redirection of the customer to the provided <code>redirectUrl</code> can be done as a full page redirect or you can display the page in an iFrame element. If the alias is not provided in the API call, the customer will be shown an input mask where he will be asked to enter the alias or contact information for Flik as shown in the image below.</p>
+<p>Redirection of the customer to the provided <code>redirectUrl</code> can be done as a <strong>full page redirect</strong> or you can display the page in an <strong>iFrame element</strong>. If the alias is not provided in the API call, the customer will be shown an input mask where he will be asked to enter the alias or contact information for Flik as shown in the image below.</p>
 
 <figure><img src="img/flik-en/p10-2.png" alt="Bankart Payment Gateway input mask for entering the Flik e-mail or phone number" loading="lazy"><figcaption>Picture 1: An example of a mask for entering contact data</figcaption></figure>
 
@@ -235,7 +235,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <figure><img src="img/flik-en/p10-3.png" alt="Payment Gateway information page with a countdown timer asking the customer to confirm the request to pay in the Flik application" loading="lazy"></figure>
 
-<p>Once the customer confirms or declines the request to pay, they will be redirected back to the merchant's site. The URL addresses for redirection aredefined in the initial API call:</p>
+<p>Once the customer confirms or declines the request to pay, they will be redirected back to the merchant's site. The URL addresses for redirection are defined in the initial API call:</p>
 <ul>
   <li><code>successUrl</code> – the customer confirmed the request to pay and the payment was successfully made</li>
   <li><code>cancelUrl</code> – the customer rejected the request to pay</li>
@@ -244,13 +244,15 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <figure><img src="img/flik-en/p11-2.png" alt="Expired countdown timer: the time for confirmation has expired and the system is checking the payment status" loading="lazy"></figure>
 
-<p>In the event that the customer does not confirm the payment, or the Payment Gateway does not receive a result on the payment status, the Payment Gateway will try to obtain the information again after the expiration of the validity of the request to pay and send the request again after at least 45 seconds have passed. During this time, the customer's display is refreshed with a new countdown timer. This applies only in the case of <em>e-commerce</em> transaction type.</p>
+<p>In the event that the customer does not confirm the payment, or the Payment Gateway does not receive a result on the payment status, the Payment Gateway will try to obtain the information again after the expiration of the validity of the request to pay and send the request again after <strong>at least 45 seconds</strong> have passed. During this time, the customer's display is refreshed with a new countdown timer.</p>
 
-<p>In the case of in-person and oob transactions, the countdown timer is not displayed due to the payment method or due to the long validity period of the request. At the last one, only a screen is displayed where you can see the payment amount and until when the request is valid.</p>
+<div class="callout note"><p><strong>Note:</strong> This applies <strong>only in the case of <em>e-commerce</em> transaction type</strong>.</p></div>
+
+<p>In the case of in-person and oob transactions, the <strong>countdown timer is not displayed</strong> due to the payment method or due to the long validity period of the request. At the last one, only a screen is displayed where you can see the payment amount and until when the request is valid.</p>
 
 <h2 id="s-no-redirect-response">4.1.3 API call response - without redirection</h2>
 
-<p>This is the default mode of operation of the In-Person and Out-of-Band (oob) point of sale - the merchant receives status "PENDING" on the initial API call.</p>
+<p>This is the default mode of operation of the <strong>In-Person and Out-of-Band (oob)</strong> point of sale - the merchant receives <strong>status "PENDING"</strong> on the initial API call.</p>
 
 <p>Example of a response to the merchant's initial API call:</p>
 
@@ -308,7 +310,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 }</pre>
 </div>
 
-<p>The Gateway will make the first attempt to send a response to the callback address before redirecting the customer to the merchant's page (success/error/cancelUrl). In case of unsuccessful confirmation of the result, the Gateway will periodically resend the payment status to the callback address.</p>
+<p>The Gateway will make the first attempt to send a response to the callback address <strong>before redirecting the customer</strong> to the merchant's page (success/error/cancelUrl). In case of unsuccessful confirmation of the result, the Gateway will <strong>periodically resend the payment status</strong> to the callback address.</p>
 
 <p>The response can be combined with the request based on:</p>
 <ul>
@@ -324,14 +326,14 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <div class="callout note">
   <p><em>NOTE</em></p>
   <p><strong>Tips for integrating the countdown timer:</strong> The countdown timer can be displayed in a modal window, and the redirect address simply returns a page with javascript code that will forward the result to the main page: <a href="https://javascript.info/cross-window-communication" target="_blank" rel="noopener">https://javascript.info/cross-window-communication</a></p>
-  <p>It is also possible to display an intermediate page in the success/cancel/errorUrl addresses passed for redirection, which redirects the entire page to the actual success/cancel/error display: <code>windop.top.location.href = "https://address.merchant.si/success/cancel/error"</code>.</p>
+  <p>It is also possible to display an intermediate page in the success/cancel/errorUrl addresses passed for redirection, which redirects the entire page to the actual success/cancel/error display: <code>window.top.location.href = "https://address.merchant.si/success/cancel/error"</code>.</p>
 </div>
 
 <h2 id="s-payment-reference">4.1.5 Structured and unstructured payment reference</h2>
 
 <p>Flik payments enable two types of references, that provide the buyer with information on what the individual transaction is related to.</p>
 
-<p><strong>unstructured reference:</strong> is sent in the "description" field (marked below in blue), and this field can be filled with any description of the purpose of the transaction. In this case, it is not necessary to send additional indicators. Example of the initial API call:</p>
+<p><strong>unstructured reference:</strong> is sent in the "description" field (marked below in blue), and this field can be filled with any description of the purpose of the transaction. In this case, it is <strong>not necessary to send additional indicators</strong>. Example of the initial API call:</p>
 <div class="code-sample" data-title="Unstructured payment reference – initial API call">
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
@@ -352,7 +354,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 }</pre>
 </div>
 
-<p><strong>structured reference:</strong> also a description of the purpose of the transaction is sent in the "description" field. Since this is a structured reference, it is necessary to send two additional indicators in the "extraData" array. The first is "referenceType" (marked below in red), which is filled with the value "structured" and thus the message is changed to the desired type, taking the value from the field "description" (marked below in red) as a reference. If desired, a field indicating the purpose of the payment "purposeCode" (marked below in red) can be added, which is filled with the four-digit purpose code "XXXX", as when filling out a UPN order (e.g. WEBI). This changes the payment intent from “OTHR” which is set by default to desired. Example of the initial API call:</p>
+<p><strong>structured reference:</strong> also a description of the purpose of the transaction is sent in the "description" field. Since this is a structured reference, it is <strong>necessary to send two additional indicators in the "extraData" array</strong>:</p>
+<ul>
+  <li>The first is "referenceType" (marked below in red), which is filled with the value <strong>"structured"</strong> and thus the message is changed to the desired type, taking the value from the field "description" (marked below in red) as a reference.</li>
+  <li><strong>If desired</strong>, a field indicating the purpose of the payment "purposeCode" (marked below in red) can be added, which is filled with the <strong>four-digit purpose code</strong> "XXXX", as when filling out a UPN order (e.g. WEBI). This changes the payment intent from “OTHR” which is set by default to desired.</li>
+</ul>
+<p>Example of the initial API call:</p>
 <div class="code-sample" data-title="Structured payment reference – initial API call">
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",

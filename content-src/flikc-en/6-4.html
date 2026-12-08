@@ -6,5 +6,7 @@
   "statusTimestamp": "2025-11-06T13:30:21.124+01:00"
 }</pre>
 </div>
-<p>Flik Connect makes its first attempt to deliver the response to the callback address before redirecting the customer to the merchant’s page (<code>success/error/cancelUrl</code>). If confirmation of the result is unsuccessful, Flik Connect periodically resends the payment status to the callback address.</p>
-<p>The response can be matched to the original request based on the values of <code>transactionId</code> and <code>merchantTransactionId</code>, which the merchant received in the response to the initial call. The received callback also includes an <code>X-Signature</code> header, which can be used to verify that the call actually comes from Flik Connect.</p>
+<p>Flik Connect makes its first attempt to deliver the response to the callback address <strong>before redirecting the customer</strong> to the merchant’s page (<code>success/error/cancelUrl</code>).</p>
+<p>If confirmation of the result is unsuccessful, Flik Connect <strong>periodically resends the payment status</strong> to the callback address.</p>
+<p>The response can be <strong>matched to the original request</strong> based on the values of <code>transactionId</code> and <code>merchantTransactionId</code>, which the merchant received in the response to the initial call.</p>
+<div class="callout note"><p><strong>Tip:</strong> The received callback also includes an <code>X-Signature</code> header, which can be used to <strong>verify that the call actually comes from Flik Connect</strong>.</p></div>

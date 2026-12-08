@@ -1,6 +1,6 @@
 <p><em>(instructions for developers)</em></p>
 
-<p>For the successful integration of Flik remote payments, it is necessary to implement appropriate API calls to Bankart's Payment Gateway on the merchant's side. Bankart's Payment Gateway supports both card and Flik payments, both of which use the same API interface. The content is in JSON format, and an OpenApi v3 scheme is also available.</p>
+<p>For the successful integration of Flik remote payments, it is necessary to implement appropriate API calls to Bankart's Payment Gateway on the merchant's side. Bankart's Payment Gateway supports both card and Flik payments, both of which use <strong>the same API interface</strong>. The content is in <strong>JSON format</strong>, and an OpenApi v3 scheme is also available.</p>
 <ul>
   <li><strong>Basic documentation</strong><br><a href="https://gateway.bankart.si/documentation/apiv3" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3</a></li>
   <li><strong>General API specification</strong><br><a href="https://gateway.bankart.si/documentation/gateway" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/gateway</a></li>
@@ -13,20 +13,39 @@
 <pre data-label="Example" data-lang="json">"extraData":{"alias":"my@mail.si"}</pre>
 </div>
 
-<p>All API calls must contain a signature that is generated based on the sent content and the shared secret. Callbacks are also signed, so you can check the authenticity of the received content yourself. It is necessary to emphasize that when initiating a transaction with an API call in JSON, the merchant must not forget to send the <code>callbackURL</code> field, because the result of the transaction will be sent to this URL address when it is completed.</p>
+<p><strong>All API calls must contain a signature</strong> that is generated based on the sent content and the shared secret. Callbacks are also signed, so you can check the authenticity of the received content yourself.</p>
+
+<div class="callout warn"><p><strong>Important:</strong> It is necessary to emphasize that when initiating a transaction with an API call in JSON, the merchant <strong>must not forget to send the <code>callbackURL</code> field</strong>, because the result of the transaction will be sent to this URL address when it is completed.</p></div>
+<h3 id="s-plugins">Plugins and sample code</h3>
+<div class="plugins"><p>For faster integration, <strong>plugins</strong> for the most common web-shop platforms and <strong>sample code</strong> in <strong>PHP, Java and C# (.NET Framework)</strong> are available. The plugins support the <strong>latest versions</strong> of the platforms:</p>
+<table><thead><tr><th>Platform</th><th>Supported versions</th><th>Note</th></tr></thead><tbody><tr><td><strong>WooCommerce / WordPress</strong></td><td>v4 and v5</td><td>–</td></tr><tr><td><strong>PrestaShop</strong></td><td>v1.7</td><td>earlier versions are not supported</td></tr><tr><td><strong>Magento</strong></td><td>v2</td><td>–</td></tr><tr><td><strong>OpenCart</strong></td><td>v3</td><td>v2 is not supported</td></tr></tbody></table>
+<p class="plg-dl"><a class="plg-btn" href="https://bankart-my.sharepoint.com/:f:/g/personal/plugins_bankart_eu/EjAk0UiTXt5CkYYVcSSXT10Bueaxc1PeL44tgDNmtKlMOg?e=h1IyqJ" target="_blank" rel="noopener">⬇ Download plugins and sample code</a></p>
+<p class="plg-note">If you do not use a plugin, connect directly with API calls as described in the documentation above.</p></div>
 
 <h2 id="s-message-flow">2.2.1 Flow of message exchange between the merchant's system and the Bankart Payment Gateway</h2>
 
-<p>The customer fills the shopping cart in the online store. Select the Flik payment method at the checkout. The merchant initiates a Request To Pay (RTP) by executing an API call. The Payment Gateway redirects the customer to the information screen, where he is asked to confirm the request in the Flik application.</p>
+<ol>
+<li>The customer fills the shopping cart in the online store.</li>
+<li>Select the Flik payment method at the checkout.</li>
+<li>The merchant initiates a <strong>Request To Pay (RTP)</strong> by executing an API call.</li>
+<li>The Payment Gateway redirects the customer to the information screen, where he is asked to <strong>confirm the request in the Flik application</strong>.</li>
+</ol>
 
 <figure><img src="img/flik-en/p06-2.png" alt="Flik application on the phone: push notification, confirmation of the Flik payment with countdown timer, and payment executed screen" loading="lazy"></figure>
 
-<p>The customer then confirms the request (he also has the option of rejecting it). The merchant's system receives the transaction result at the given callback URL. The customer is redirected to the appropriate merchant's site.</p>
+<ol start="5">
+<li>The customer then confirms the request (he also has the option of rejecting it).</li>
+<li>The merchant's system receives the <strong>transaction result at the given callback URL</strong>.</li>
+<li>The customer is redirected to the appropriate merchant's site.</li>
+</ol>
 
-<p>In case the customer is not shown the information page, instead of being redirected, the merchant only receives the Pending status, which means that the transaction is in progress.</p>
+<p>In case the customer is not shown the information page, instead of being redirected, the merchant only receives the <strong>Pending status</strong>, which means that the transaction is in progress.</p>
 
-<p>For easier representation, the graphic below shows the entire Flik P2eM transaction process. It is an asynchronous transaction, as the response (confirmation by the customer) can take a long time (depending on the validity period of the RTP).</p>
+<p>For easier representation, the graphic below shows the entire Flik P2eM transaction process. It is an <strong>asynchronous transaction</strong>, as the response (confirmation by the customer) can take a long time (depending on the validity period of the RTP).</p>
 
-<figure><img src="img/flik-en/p07-2.png" alt="Sequence diagram of the Flik P2eM transaction process between customer, merchant and Payment Gateway" loading="lazy"><figcaption>Flik P2eM transaction process</figcaption></figure>
+<!--illo--><figure class="illo illo-seq3"><div class="seq3"><div class="sh"><div class="n p0"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Customer</b></div><div class="n p1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Merchant</b></div><div class="n p2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Bankart Payment Gateway</b></div></div><div class="sb"><div class="m" style="grid-row:1;grid-column:2/4"><i class="no">1</i><span>Purchase – chooses <b>Flik</b> at checkout</span></div><div class="m" style="grid-row:2;grid-column:4/6"><i class="no">2</i><span>Transaction initiation – <b>API call</b> with alias</span></div><div class="m back" style="grid-row:3;grid-column:4/6"><i class="no">3</i><span>Response with the loading page <code>redirectUrl</code></span></div><div class="m" style="grid-row:4;grid-column:2/6"><i class="no">4</i><span>Redirect to the <b>waiting page</b> with timer</span></div><div class="m self" style="grid-row:5;grid-column:1/3"><i class="no">5</i><span>Confirms the payment in the <b>Flik app</b></span></div><div class="m back" style="grid-row:6;grid-column:4/6"><i class="no">6</i><span><b>Postback</b> – result to <code>callbackUrl</code></span></div><div class="m" style="grid-row:7;grid-column:4/6"><i class="no">7</i><span>OK – receipt confirmed</span></div><div class="m back" style="grid-row:8;grid-column:2/6"><i class="no">8</i><span>Redirect back to the <b>success / error URL</b></span></div></div></div><figcaption>Flik P2eM transaction flow. The transaction is asynchronous: between steps 4 and 6 the system waits for the customer to confirm (while the RTP is valid).</figcaption></figure><!--/illo-->
+<!--flikseq-->
 
-<p>The merchant can initiate transactions via the Payment Gateway only for the online store or the URL address that was provided during onboarding with the bank. The bank registers this URL address in Bankart's system, then the URL appears on the input mask for Flik alias at the time of purchase, and in the Flik application for confirming payments. Therefore, if a company has several online stores with different URL addresses, it is necessary to register a new merchant with the bank for each URL address.</p>
+<p>The merchant can initiate transactions via the Payment Gateway <strong>only for the online store or the URL address that was provided during onboarding with the bank</strong>. The bank registers this URL address in Bankart's system, then the URL appears on the input mask for Flik alias at the time of purchase, and in the Flik application for confirming payments.</p>
+
+<div class="callout warn"><p><strong>Important:</strong> Therefore, if a company has several online stores with different URL addresses, it is necessary to <strong>register a new merchant with the bank for each URL address</strong>.</p></div>

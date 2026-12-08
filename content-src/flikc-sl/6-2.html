@@ -16,16 +16,18 @@
     }
 }</pre>
 </div>
-<p>Kupca preusmerite na prejeti <code>redirectUrl</code> – bodisi kot celostransko preusmeritev, bodisi v elementu iFrame. Ker je alias posredovan, se kupcu prikaže odštevalnik časa. Ko kupec zahtevek potrdi ali zavrne, je preusmerjen nazaj na trgovčevo stran, na enega od naslovov, posredovanih v inicialnem klicu:</p>
+<p>Kupca preusmerite na prejeti <code>redirectUrl</code> – bodisi kot <strong>celostransko preusmeritev</strong>, bodisi <strong>v elementu iFrame</strong>.</p>
+<p>Ker je alias posredovan, se kupcu prikaže <strong>odštevalnik časa</strong>. Ko kupec zahtevek potrdi ali zavrne, je preusmerjen nazaj na trgovčevo stran, na enega od naslovov, posredovanih v inicialnem klicu:</p>
 <ul>
   <li><code>successUrl</code> – kupec je potrdil zahtevek in plačilo je bilo uspešno izvedeno.</li>
   <li><code>cancelUrl</code> – kupec je zahtevek za plačilo zavrnil.</li>
   <li><code>errorUrl</code> – pri izvedbi plačila je prišlo do napake (tehnična napaka, premalo sredstev ipd.).</li>
 </ul>
-<p>Če kupec plačila ne potrdi oziroma Flik Connect ne prejme rezultata o statusu, bo Flik Connect po izteku veljavnosti zahtevka ponovno poskušal pridobiti informacijo o statusu; kupcu se v tem času osveži prikaz z novim odštevalnikom. To velja le za transakcije tipa e-commerce.</p>
-<p>Pri transakcijah tipa in-person in out-of-band se zaradi narave plačila oziroma daljšega časa veljavnosti zahtevka odštevalnik ne prikaže. Pri tipu out-of-band se prikaže le zaslon z zneskom plačila in rokom veljavnosti zahtevka.</p>
+<p>Če kupec plačila ne potrdi oziroma Flik Connect ne prejme rezultata o statusu, bo Flik Connect po izteku veljavnosti zahtevka <strong>ponovno poskušal pridobiti informacijo o statusu</strong>; kupcu se v tem času osveži prikaz z novim odštevalnikom. To velja <strong>le za transakcije tipa e-commerce</strong>.</p>
+<p>Pri transakcijah tipa in-person in out-of-band se zaradi narave plačila oziroma daljšega časa veljavnosti zahtevka <strong>odštevalnik ne prikaže</strong>.</p>
+<p>Pri tipu out-of-band se prikaže le <strong>zaslon z zneskom plačila in rokom veljavnosti zahtevka</strong>.</p>
 <figure><img src="img/flikc-sl/p23-1.png" alt="Bankartova stran z odštevalnikom časa (4:57) in navodilom »V svoji aplikaciji za Flik plačila potrdi zahtevek za plačilo.« ter podatki o trgovcu, znesku in času" loading="lazy"></figure>
-<p>Če alias ni posredovan v API klicu, se kupcu prikaže vnosna maska, kjer je pozvan k vnosu aliasa oziroma kontaktnega podatka za Flik.</p>
+<p><strong>Če alias ni posredovan</strong> v API klicu, se kupcu prikaže <strong>vnosna maska</strong>, kjer je pozvan k vnosu aliasa oziroma kontaktnega podatka za Flik.</p>
 <figure><img src="img/flikc-sl/p23-2.png" alt="Bankartova vnosna maska s podatki o nakupu (trgovec, spletna stran, znesek) in poljem »Flik email ali Flik telefonska številka« ter gumboma Prekliči in Plačaj" loading="lazy"></figure>
 <p>V primeru, ko trgovec ne posreduje aliasa, se razlikuje tudi odgovor, ki ga prejme od Flik Connecta:</p>
 <div class="code-sample" data-title="Odgovor – alias ni posredovan">

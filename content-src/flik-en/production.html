@@ -1,15 +1,14 @@
 <!--ck--><div class="ckbox"><p class="api-h">Checklist</p><ol class="checklist"><li>The simulator tests cover purchase, refund, the countdown page and receiving the result – <a data-to="test-scenarios">6.3</a>.</li><li>The alias input checks the format – <a data-to="production" data-anchor="s-alias-validation">7.1</a>.</li><li>A decline because of a non-existent alias is handled – <a data-to="production" data-anchor="s-declined-alias">7.2</a>.</li><li>The result on the <code>callbackUrl</code> is processed – <a data-to="statuses">5.1</a>.</li><li>You informed Bankart about the successful tests.</li><li>You entered the production Flik connector data in your system.</li></ol></div><!--/ck-->
-<ul>
-  <li><strong>Bankart's customer support checks the integration status via the logs on the Payment gateway:</strong> Before we grant production access, our customer support checks the payment gateway logs if the payment flows are executed correctly on the simulation adapter. If everything is fine or if the transactions are correctly executed and marked, Bankart's customer support team will manually enable the ability to use the production terminal.</li>
-  <li><strong>Technical support during business hours only:</strong> Technical support is only available during business hours (8:00-15:00) on business days.</li>
-  <li>Merchants should <strong>NOT</strong> test in a production environment!<br>If the merchant makes any significant changes to the settings in the production environment, especially outside of business hours, we cannot provide you with immediate technical support. All possible problems in the execution of the transactions that are consequence of such changes are merchant's responsibility and will be dealt with during business hours.</li>
-</ul>
+<div class="prod-grid"><div class=""><span class="pg-ic">1</span><b>Bankart checks your tests</b><p>Before granting production access, customer support <strong>checks the Payment Gateway logs</strong> – whether the payment flows on the simulation adapter were executed and marked correctly.</p><p>If everything is fine, the Bankart team <strong>manually enables the production terminal</strong>.</p></div><div class=""><span class="pg-ic">2</span><b>Support on business days, 8:00–15:00</b><p>Technical support is available <strong>only during business hours</strong>. Keep this in mind if your developers work in the evening or at weekends.</p></div><div class="bad"><span class="pg-ic">!</span><b>Do not test in production</b><p><strong>Do not make changes</strong> to your production setup without testing them first.</p></div></div>
+<div class="callout warn"><p><strong>Important:</strong> If you make significant changes to the production settings, especially outside business hours, we <strong>cannot provide immediate technical support</strong>. Problems in executing transactions caused by such changes are the <strong>merchant's responsibility</strong> and are dealt with during business hours.</p></div>
 
 <h2 id="s-alias-validation">7.1 Validation of the alias input format</h2>
 
-<p>To avoid errors that would result from an incorrectly entered alias in the case of using the integrated field for entering the alias in the online store itself, we recommend validating the input format.</p>
+<p>To avoid errors that would result from an incorrectly entered alias in the case of using the integrated field for entering the alias in the online store itself, we <strong>recommend validating the input format</strong>.</p>
 
-<p>All phone numbers in the Flik scheme are registered with the format <code>00386********</code>, so it is necessary to ensure that the information is forwarded in this format. In the case when Bankart's input mask is in use, this validation is not required.</p>
+<div class="callout warn"><p><strong>Important:</strong> All phone numbers in the Flik scheme are registered with the format <code>00386********</code>, so it is <strong>necessary to ensure that the information is forwarded in this format</strong>.</p></div>
+
+<p>In the case when <strong>Bankart's input mask</strong> is in use, this validation is <strong>not required</strong>.</p>
 
 <p>Example of the code, which can be helpful when performing alias validation when using integrated field for entering alias is provided below:.</p>
 
@@ -65,7 +64,7 @@ function checkAndFormatNumber(phoneNumber) {
 
 <h2 id="s-declined-alias">7.2 Declined transaction due to non-existent alias</h2>
 
-<p>If the customer who wants to make a payment via Flik does not have his alias registered (he is not yet a Flik user) or if he made a typo when entering the alias, the merchant receives the following error in the transaction result at the <code>callbackURL</code>:</p>
+<p>If the customer who wants to make a payment via Flik does not have his alias registered (<strong>he is not yet a Flik user</strong>) or if he <strong>made a typo</strong> when entering the alias, the merchant receives the following error in the transaction result at the <code>callbackURL</code>:</p>
 
 <div class="code-sample" data-title="Error: alias does not exist">
 <pre data-label="Callback error" data-lang="xml">&lt;errors&gt;
@@ -78,7 +77,7 @@ function checkAndFormatNumber(phoneNumber) {
 &lt;/errors&gt;</pre>
 </div>
 
-<p>In the case of receiving the mentioned error, it is recommended that the merchant informs the debtor about the reason for the error and directs him to the page with information about the registration process. The example of the text that could be shown to the customer on the errorURL page that merchant sent in the initial call is shown below:</p>
+<p>In the case of receiving the mentioned error, it is recommended that the merchant <strong>informs the debtor about the reason for the error</strong> and <strong>directs him to the page with information about the registration process</strong>. The example of the text that could be shown to the customer on the errorURL page that merchant sent in the initial call is shown below:</p>
 
 <blockquote>
   <p>You have entered the wrong contact information (alias). You can check your alias in the settings in the Flik Payments app. This is usually a phone number or e-mail.</p>

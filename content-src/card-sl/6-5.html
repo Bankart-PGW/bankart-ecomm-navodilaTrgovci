@@ -1,30 +1,40 @@
-<p>Tu so opisani vsi razdelki, ki so relevantni za proženje Pay by Link transakcije. Če razdelek ni opisan, potem polj, ki jih vsebuje ni potreno polniti, saj le ti niso relevantni za proženje transakcije.</p>
+<p>Tu so opisani vsi razdelki, ki so relevantni za proženje Pay by Link transakcije. Če razdelek ni opisan, potem polj, ki jih vsebuje <strong>ni potreno polniti</strong>, saj le ti niso relevantni za proženje transakcije.</p>
 
 <h2 id="s-6-5-1">9.5.1 Razdelek Transakcija (angl. Transaction)</h2>
-<p>V tem razdelku je potrebno obvezno izpolniti že zgoraj omenjena polja. Najprej mora trgovec določiti enega izmed Tipov transakcij (Transaction Type*), ki so iz strani banke dovoljeni trgovcu.</p>
-<p>Obvezno je potrebno določiti tudi Znesek (Amount) za plačilo in Valuto (Currency) države trgovca (EUR, MKD, BAM). V primeru, da se izbere tip transakcije ali valuta, ki ni podprta, se temu primerno izpiše pojavno okno z opozorilom. Dodatno polje Opis (Description), kjer se poljubno vnese podatke za trgovčevo evidenco, kot je recimo ime produkta ali storitve, ki jo trgovec prodaja.</p>
-<p>Prav tako je možno določiti, da se ID transakcije samodejno ustvari, če je le to označeno s kljukico (na sliki označeno z rdečo barvo). V primeru, da se trgovec ne odloči za avtomatsko generiran ID nakupa, ga lahko sam določi. <em>Primer: Trgovec ustvari avtomatsko generirano transakcijo na datum 20.09.2023 ob 8:45:18 uri, ki jo sistem poimenuje »VT-23092084518«. V primeru, da je trgovec pozabil zaračunati dodatno storitev in jo želi dodatno kasneje zaračunati ter želi imeti boljšo evidenco »povezanih« transakcij, lahko na koncu doda »-01« in tako dodatno transakcijo poimenuje »VT-23092084518-01«, ki bo poimenovana skoraj enako kot prvotna transakcija. Trgovec pa lahko le-to določi tudi po nekem svojem ključu, ki ga uporablja za tak ID.</em></p>
-<figure><img src="img/card-sl/p52-1.png" alt="Razdelek Transakcija s polji Tip transakcije, Znesek, Valuta, Opis in kljukico za samodejni ID transakcije" loading="lazy"><figcaption>Slika 39: Razdelek Transakcija po poljih</figcaption></figure>
+<p>V tem razdelku je potrebno <strong>obvezno izpolniti</strong> že zgoraj omenjena polja:</p>
+<ul>
+  <li>Najprej mora trgovec določiti enega izmed <strong>Tipov transakcij (Transaction Type*)</strong>, ki so iz strani banke dovoljeni trgovcu.</li>
+  <li>Obvezno je potrebno določiti tudi <strong>Znesek (Amount)</strong> za plačilo in <strong>Valuto (Currency)</strong> države trgovca (EUR, MKD, BAM).</li>
+</ul>
+<p>V primeru, da se izbere tip transakcije ali valuta, ki ni podprta, se temu primerno izpiše pojavno okno z opozorilom. Dodatno polje Opis (Description), kjer se poljubno vnese podatke za trgovčevo evidenco, kot je recimo ime produkta ali storitve, ki jo trgovec prodaja.</p>
+<p>Prav tako je možno določiti, da se <strong>ID transakcije samodejno ustvari</strong>, če je le to označeno s kljukico (na sliki označeno z rdečo barvo). V primeru, da se trgovec ne odloči za avtomatsko generiran ID nakupa, ga lahko sam določi.</p>
+<p><em>Primer: Trgovec ustvari avtomatsko generirano transakcijo na datum 20.09.2023 ob 8:45:18 uri, ki jo sistem poimenuje »VT-23092084518«. V primeru, da je trgovec pozabil zaračunati dodatno storitev in jo želi dodatno kasneje zaračunati ter želi imeti boljšo evidenco »povezanih« transakcij, lahko na koncu doda »-01« in tako dodatno transakcijo poimenuje »VT-23092084518-01«, ki bo poimenovana skoraj enako kot prvotna transakcija. Trgovec pa lahko le-to določi tudi po nekem svojem ključu, ki ga uporablja za tak ID.</em></p>
+<figure><img src="img/card-sl/p52-1.png" alt="Razdelek Transakcija s polji Tip transakcije, Znesek, Valuta, Opis in kljukico za samodejni ID transakcije" loading="lazy"><figcaption>Slika 55: Razdelek Transakcija po poljih</figcaption></figure>
 
 <h2 id="s-6-5-2">9.5.2 Razdelek Dodatni podatki o transakciji (angl. Additional Transaction Data)</h2>
-<p>V tem razdelku ni obveznih polj, so pa vseeno polja, ki lahko vplivajo na transakcijo. Eno izmed takih polj je izbira jezika (Language) v katerem se vnosna maska za vnos kartičnih podatkov naloži na strani kupca. Ta maska je podprta v več kot 15 različnih jezikih.</p>
-<p>Ostala polja so manj pomembna in jih za potrebe proženja transakcij ni obvezno izpolniti in zaenkrat tudi ni predvideno, da se polnijo. Izjema je zadnje polje »Expiration in Minute«.</p>
-<p>V primeru, da trgovec želi časovno omejiti čas dostopnosti do kreirane povezave je pomembno, da v polju »Expiration in Minutes« omeji dostopnost povezave z željenim omejenim številom minut. Trgovec vpiše krajši ali enak čas trajanja kot je nastavljen v osnovi: 4320 minut (oz. 72 ur/3 dni). V primeru, da je to polje prazno, bo po privzeto določenem času povezava veljala 72 ur.</p>
+<p>V tem razdelku <strong>ni obveznih polj</strong>, so pa vseeno polja, ki lahko vplivajo na transakcijo. Eno izmed takih polj je <strong>izbira jezika (Language)</strong> v katerem se vnosna maska za vnos kartičnih podatkov naloži na strani kupca. Ta maska je podprta v 19 jezikih.</p>
+<p>Ostala polja so manj pomembna in jih za potrebe proženja transakcij ni obvezno izpolniti in zaenkrat tudi ni predvideno, da se polnijo. <strong>Izjema je zadnje polje »Expiration in Minutes«.</strong></p>
+<p>V primeru, da trgovec želi časovno omejiti čas dostopnosti do kreirane povezave je pomembno, da v polju <strong>»Expiration in Minutes«</strong> omeji dostopnost povezave z željenim omejenim številom minut.</p>
+<ul>
+  <li>Trgovec vpiše <strong>krajši ali enak čas trajanja</strong> kot je nastavljen v osnovi: <strong>4320 minut (oz. 72 ur/3 dni)</strong>.</li>
+  <li>V primeru, da je to polje prazno, bo po privzeto določenem času povezava veljala <strong>72 ur</strong>.</li>
+</ul>
 <p><em>Primer: če bo trgovec vpisal v to polje »60« bo le ta veljal 60 minut in ne 4320 minut (oz. 72 ur).</em></p>
-<figure><img src="img/card-sl/p53-1.png" alt="Razdelek Dodatni podatki o transakciji s polji Jezik, Dodatni ID, Meta podatki in Poteklo bo v toliko minutah" loading="lazy"><figcaption>Slika 40: Razdelek Dodatni podatki o transakciji po poljih</figcaption></figure>
+<figure><img src="img/card-sl/p53-1.png" alt="Razdelek Dodatni podatki o transakciji s polji Jezik, Dodatni ID, Meta podatki in Poteklo bo v toliko minutah" loading="lazy"><figcaption>Slika 56: Razdelek Dodatni podatki o transakciji po poljih</figcaption></figure>
 
 <h2 id="s-6-5-3">9.5.3 Razdelek Stranka (angl. Customer)</h2>
-<p>V tem razdelku trgovec vpiše podatke za identifikacijo kupca. Ime (First name) in priimek (Last name) nista obvezna polja. Obvezno polje je identifikacija kupca (Identification), ali pa z drugo besedo rečeno tudi referenčna oznaka kupca. V tem polju se lahko vnesejo črke, številke in simboli. V primeru, da trgovec ne uporablja Pay by Link API rešitve in te vrednosti ne potrebuje za svojo interno uporabo, vnese poljubno vrednost.</p>
-<p>Obvezno je tudi polje za vnos elektronskega naslova (Email). To polje se uporablja tudi za avtomatsko pošilanje povezave do transakcije, prav tako pa se uporabi za pravilno procesiranje transakcije pri kartičnih shemah.</p>
-<figure><img src="img/card-sl/p53-2.png" alt="Razdelek Stranka s polji Ime, Priimek, Identifikacija in E-pošta" loading="lazy"><figcaption>Slika 41: Razdelek Stranka po poljih</figcaption></figure>
+<p>V tem razdelku trgovec vpiše podatke za identifikacijo kupca. Ime (First name) in priimek (Last name) <strong>nista obvezna</strong> polja. <strong>Obvezno polje je identifikacija kupca (Identification)</strong>, ali pa z drugo besedo rečeno tudi referenčna oznaka kupca. V tem polju se lahko vnesejo črke, številke in simboli. V primeru, da trgovec ne uporablja Pay by Link API rešitve in te vrednosti ne potrebuje za svojo interno uporabo, vnese poljubno vrednost.</p>
+<p><strong>Obvezno je tudi polje za vnos elektronskega naslova (Email).</strong> To polje se uporablja tudi za avtomatsko pošilanje povezave do transakcije, prav tako pa se uporabi za pravilno procesiranje transakcije pri kartičnih shemah.</p>
+<figure><img src="img/card-sl/p53-2.png" alt="Razdelek Stranka s polji Ime, Priimek, Identifikacija in E-pošta" loading="lazy"><figcaption>Slika 57: Razdelek Stranka po poljih</figcaption></figure>
 
 <h2 id="s-6-5-4">9.5.4 Razdelek Dodatni podatki o stranki (angl. Customer Billing Data)</h2>
-<p>Podatki v tem razdelku so neobvezni. Razdelek omogoča trgovcu vnos podatkov o stranki v primeru, da trgovec želi evidentirati oz. povezati določeno transakcijo s stranko. Ti podatki so vidni v pregledu podrobnosti (logov) posamezne transakcije (točka <a data-to="5-2" data-anchor="s-5-2-1">8.1.1.</a>) v razdelku »Podatki o stranki«.</p>
-<figure><img src="img/card-sl/p54-1.png" alt="Razdelek Dodatni podatki o stranki s polji Datum rojstva, Spol, Podjetje in Identifikacija osebnega dokumenta" loading="lazy"><figcaption>Slika 42: Razdelek Stranka po poljih</figcaption></figure>
+<p>Podatki v tem razdelku so <strong>neobvezni</strong>. Razdelek omogoča trgovcu vnos podatkov o stranki v primeru, da trgovec želi evidentirati oz. povezati določeno transakcijo s stranko. Ti podatki so vidni v pregledu podrobnosti (logov) posamezne transakcije (točka <a data-to="5-2" data-anchor="s-5-2-1">8.1.1.</a>) v razdelku »Podatki o stranki«.</p>
+<figure><img src="img/card-sl/p54-1.png" alt="Razdelek Dodatni podatki o stranki s polji Datum rojstva, Spol, Podjetje in Identifikacija osebnega dokumenta" loading="lazy"><figcaption>Slika 58: Razdelek Stranka po poljih</figcaption></figure>
 
 <h2 id="s-6-5-5">9.5.5 Razdelek Naslov za račun (angl. Customer Billing Data)</h2>
-<p>Tu je potrebno izpolnit polja, ki določajo prebivališče kupca. Znotraj tega razdelka so določena polja obvezna, čeprav niso označena z »*«, saj so to podatki, ki so pomembni za pravilno procesiranje transakcij pri kartičnih shemah in se razlikuejo med regijami.</p>
-<p>Obvezna polja, ki jih je potrebno vnesti v Sloveniji za uspešno procesiranje transakcije so:</p>
+<p>Tu je potrebno izpolnit polja, ki določajo prebivališče kupca.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Znotraj tega razdelka so <strong>določena polja obvezna, čeprav niso označena z »*«</strong>, saj so to podatki, ki so pomembni za pravilno procesiranje transakcij pri kartičnih shemah in se razlikuejo med regijami.</p></div>
+<p><strong>Obvezna polja</strong>, ki jih je potrebno vnesti v Sloveniji za uspešno procesiranje transakcije so:</p>
 <ul>
   <li>naslov kupca (Address 1),</li>
   <li>mesto (City),</li>
@@ -32,14 +42,14 @@
   <li>država (Country).</li>
 </ul>
 <p>Prav tako lahko trgovec (neobvezno) vpiše telefonsko številko kupca (Phone).</p>
-<figure><img src="img/card-sl/p54-2.png" alt="Razdelek Naslov za račun s polji za naslov, mesto, poštno številko, državo in telefon" loading="lazy"><figcaption>Slika 43: Razdelek Naslov za račun po poljih</figcaption></figure>
+<figure><img src="img/card-sl/p54-2.png" alt="Razdelek Naslov za račun s polji za naslov, mesto, poštno številko, državo in telefon" loading="lazy"><figcaption>Slika 59: Razdelek Naslov za račun po poljih</figcaption></figure>
 
 <h2 id="s-6-5-6">9.5.6 Razdelek Naslov za pošiljanje (angl. Customer Shipping Data)</h2>
-<p>Vsa polja v tem razdelku so neobvezna. Ti se izpolnijo v primeru, da je dostava naslovljena na drugo osebo ali pa na podjetje, kot na podatke, ki so bili podani v razdelku »Naslov za račun«.</p>
-<figure><img src="img/card-sl/p55-1.png" alt="Razdelek Naslov za pošiljanje s polji za ime, podjetje, naslov in telefon" loading="lazy"><figcaption>Slika 44: Razdelek Naslov za pošiljanja po poljih</figcaption></figure>
+<p>Vsa polja v tem razdelku so <strong>neobvezna</strong>. Ti se izpolnijo v primeru, da je dostava naslovljena na drugo osebo ali pa na podjetje, kot na podatke, ki so bili podani v razdelku »Naslov za račun«.</p>
+<figure><img src="img/card-sl/p55-1.png" alt="Razdelek Naslov za pošiljanje s polji za ime, podjetje, naslov in telefon" loading="lazy"><figcaption>Slika 60: Razdelek Naslov za pošiljanja po poljih</figcaption></figure>
 
 <h2 id="s-6-5-7">9.5.7 Razdelek Izdelki (angl. Items)</h2>
-<p>Tudi v tem razdelku so vsa polja neobvezna. V tem razdelku je možno dodati nekaj osnovnih podatkov o prodanih izdelkih/storitvah. Vnese se lahko ID številko izdelka (Item Identification), naziv izdelka (Item name), opis izdelka (Item description), količino (Item Quantity) za vsak posamezen kupljen izdelek, ceno izdelka (Item Price) in ponovno tudi valuto (Item Currency). S klikom na gumb »<em>Add Item</em>« je možno dodati več dodatnih izdelkov.</p>
-<p>Vnešeni podatki v tem razdelku se kupcu trenutno ne bodo nikjer prikazali in so prikazani le trgovcu znotraj uporabniškega vmesnika na strani pregleda transakcije, kasneje, ko bo podprto, pa bodo prikazani v avtomatsko generiranem emailu ob kreiranju plačilne povezave.</p>
-<figure><img src="img/card-sl/p55-2.png" alt="Razdelek Izdelki s polji za identifikacijo, ime, opis, število, ceno in valuto izdelka" loading="lazy"><figcaption>Slika 45: Razdelek Izdelki po poljih</figcaption></figure>
+<p>Tudi v tem razdelku so vsa polja <strong>neobvezna</strong>. V tem razdelku je možno dodati nekaj osnovnih podatkov o prodanih izdelkih/storitvah. Vnese se lahko ID številko izdelka (Item Identification), naziv izdelka (Item name), opis izdelka (Item description), količino (Item Quantity) za vsak posamezen kupljen izdelek, ceno izdelka (Item Price) in ponovno tudi valuto (Item Currency). S klikom na gumb »<em>Add Item</em>« je možno dodati več dodatnih izdelkov.</p>
+<p>Vnešeni podatki v tem razdelku se <strong>kupcu trenutno ne bodo nikjer prikazali</strong> in so prikazani le trgovcu znotraj uporabniškega vmesnika na strani pregleda transakcije, kasneje, ko bo podprto, pa bodo prikazani v avtomatsko generiranem emailu ob kreiranju plačilne povezave.</p>
+<figure><img src="img/card-sl/p55-2.png" alt="Razdelek Izdelki s polji za identifikacijo, ime, opis, število, ceno in valuto izdelka" loading="lazy"><figcaption>Slika 61: Razdelek Izdelki po poljih</figcaption></figure>
 <!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Omogočanje storitve Pay by Link uredite s svojo banko, tehnična vprašanja naslovite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. Vsi kontakti: <a data-to="contacts">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->

@@ -1,7 +1,8 @@
-<p>Kupec napolni košarico v spletni trgovini in na blagajni izbere plačilno metodo Flik. Trgovec inicira zahtevek za plačilo (Request To Pay – RTP) z API klicem. Nadaljnji potek je odvisen od tega, ali trgovec razpolaga s plačnikovim aliasom:</p>
+<p>Kupec napolni košarico v spletni trgovini in na blagajni izbere plačilno metodo Flik. Trgovec inicira zahtevek za plačilo (Request To Pay – RTP) z API klicem.</p>
+<p>Nadaljnji potek je odvisen od tega, ali trgovec <strong>razpolaga s plačnikovim aliasom</strong>:</p>
 <ul>
-  <li>Če trgovec razpolaga s plačnikovim aliasom, se izvede API klic brez preusmeritve. Plačnik takoj po klicu prejme zahtevek za plačilo v Flik aplikacijo.</li>
-  <li>Če trgovec ne razpolaga s plačnikovim aliasom, se izvede API klic, trgovec pa v odgovoru prejme Redirect URL, na katerega preusmeri kupca. Stran za vnos kontaktnega podatka lahko trgovec vgradi tudi v lastno spletno stran.</li>
+  <li>Če trgovec razpolaga s plačnikovim aliasom, se izvede API klic <strong>brez preusmeritve</strong>. Plačnik takoj po klicu prejme zahtevek za plačilo v Flik aplikacijo.</li>
+  <li>Če trgovec ne razpolaga s plačnikovim aliasom, se izvede API klic, trgovec pa v odgovoru prejme <strong>Redirect URL</strong>, na katerega <strong>preusmeri kupca</strong>. Stran za vnos kontaktnega podatka lahko trgovec vgradi tudi v lastno spletno stran.</li>
 </ul>
-<p>V obeh primerih kupec zahtevek nato potrdi ali zavrne v Flik aplikaciji. Trgovčev sistem prejme rezultat transakcije na podani callback URL, kupec pa je preusmerjen na ustrezno trgovčevo stran.</p>
+<p>V obeh primerih kupec zahtevek nato potrdi ali zavrne v Flik aplikaciji. Trgovčev sistem prejme rezultat transakcije <strong>na podani callback URL</strong>, kupec pa je preusmerjen na ustrezno trgovčevo stran.</p>
 <figure><img src="img/flikc-sl/p19-1.png" alt="Sekvenčni diagram »Kreiranje aliasa (RTP)« med Merchant, FlikConnect, Webpage in BIPS: POST /RTP, SCA redirect link, vnos aliasa na spletni strani, kreiranje plačila, potrditev SCA ter preverjanje statusa po potrditvi ali po poteku časovnika s posredovanjem statusa na callback URL" loading="lazy"><figcaption>Potek sporočil, ko trgovec ne razpolaga s plačnikovim aliasom.</figcaption></figure>
