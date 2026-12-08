@@ -419,7 +419,7 @@ const HOME = {
     steps: [
       ['Izbira navodil', 'Na vrhu strani preklopite med navodili za <b>Kartična plačila</b> in <b>Flik</b> (izbira med Flik P2eM na Payment Gatewayu in Flik Connect) ter razdelkom <b>Pogosta vprašanja</b> z odgovori Bankartove podpore.'],
       ['Jezik', 'Desno zgoraj izberete <b>SL</b> ali <b>EN</b>. Ob menjavi jezika ostanete na istem poglavju.'],
-      ['Poglavja in iskanje', 'Levi meni je kazalo, oštevilčeno enako kot v PDF dokumentih. Nad njim je <b>iskalnik</b> po celotnih navodilih (bližnjica: tipka <kbd>/</kbd>); zadetki so na strani označeni.'],
+      ['Poglavja in iskanje', 'Levi meni je kazalo poglavij. Nad njim je <b>iskalnik</b> po celotnih navodilih (bližnjica: tipka <kbd>/</kbd>); zadetki so na strani označeni.'],
       ['Vsebina', 'Na sredini je besedilo poglavja s tabelami in slikami zaslonov. Klik na sliko jo poveča. Na dnu strani gumba <b>Nazaj</b> in <b>Naprej</b> vodita do sosednjih poglavij.'],
       ['Primeri kode', 'Desno so <b>API klici in primeri sporočil</b> (zahteve, odgovori), ki sodijo k poglavju, z zavihki in gumbom <b>Kopiraj</b>. Nad njimi je seznam »Na tej strani«. Na telefonu so primeri prikazani kar v besedilu.']
     ],
@@ -427,7 +427,33 @@ const HOME = {
     back: 'Domov',
     faqH: 'Pogosta vprašanja', faqD: 'Odgovori Bankartove podpore na najpogostejša vprašanja trgovcev: dostop do portala, testiranje, prehod v produkcijo, zajem in vračila, napake, postback, Flik in Pay by Link.', faqBtn: 'Odpri pogosta vprašanja',
     sLabel: 'Iskanje po vseh navodilih', sPh: 'npr. Apple Pay, testne kartice, alias, refund', more: n => `Prikaži še ${n} zadetkov`,
-    mock: ['Kartična plačila', 'Flik']
+    mock: ['Kartična plačila', 'Flik'],
+    about: {
+      h: 'O Bankart Payment Gatewayu',
+      lead: '<b>Bankart Payment Gateway</b> je platforma za trgovce s tehničnimi komponentami za integracijo v <b>spletno ali mobilno trgovino</b>, ki omogočajo izvajanje oddaljenih plačil. Kupcem omogoča <b>varno</b> (skladnost s PCI DSS, EMV 3D Secure, PSD2 RTS …) in <b>prijazno plačevanje</b> z različnimi plačilnimi instrumenti, trgovcem pa enostavno integracijo z uporabo sodobnih tehnologij in storitev.',
+      cols: [
+        ['Plačilni instrumenti', ['Maestro', 'Mastercard', 'Visa', 'Diners', 'Flik', 'PSD2 PISP (na zahtevo)']],
+        ['Tehnologije', ['Integracija s <b>Payment.js</b>', 'Vtičniki za <b>WooCommerce, PrestaShop, OpenCart</b> in <b>Magento</b>', '<b>Varno shranjevanje kartičnih podatkov</b> – kupec lahko kartico shrani za ponovne nakupe', 'Ponavljajoča se plačila (<i>recurring</i>) in plačila na pobudo trgovca (<i>merchant initiated</i>)']],
+        ['Varnost in standardi', ['Skladnost s <b>PSD2 RTS</b>', 'Skladnost s <b>PCI DSS</b>', 'Podpora za <b>EMV 3D Secure</b> avtentikacijo']]
+      ],
+      useH: 'Primeri uporabe',
+      uses: [
+        ['Spletna trgovina', 'V korak <i>checkout</i> se na enem mestu vključi plačevanje z <b>Mastercard, Visa, Diners</b> in <b>Flik</b>.'],
+        ['Mobilna trgovina', 'Vnos kartičnih podatkov in 3D Secure avtentikacija v mobilni aplikaciji nista prijazna. S <b>Flikom</b> ali s shranjeno kartico (<i>card on file</i>) lahko uvedete nakup z enim klikom (<i>one click shopping</i>).'],
+        ['Plačilo s kartico zvestobe', 'Programi zvestobe so pogosto ločeni od plačila. S platformo lahko <b>plačilo vključite v sam program zvestobe</b>.'],
+        ['Polnjenje denarnice (top-up)', 'Namesto izpolnjevanja UPN ali vnašanja kartičnih podatkov lahko denarnica <b>sama sproži plačilo</b>, ko je to potrebno.']
+      ],
+      startH: 'Kako začeti?',
+      start: [
+        ['Pogodba z banko', 'Bankart platformo zagotavlja bankam, <b>storitev sprejema plačil pa trgovcem ponujajo banke</b>. Najprej z eno od bank sklenete pogodbo o sprejemu plačil.'],
+        ['Navodila in integracija', 'Po podpisu pogodbe vam Bankart posreduje <b>podatke in dokumentacijo</b> za integracijo. Vsa navodila so na tej strani.'],
+        ['Testiranje in produkcija', 'Po uspešnem <b>testiranju</b> vam omogočimo sprejem plačil v <b>produkcijskem okolju</b>.']
+      ],
+      banksH: 'Banke, ki ponujajo Bankart Payment Gateway',
+      banks: ['NLB Ljubljana', 'OTP banka d.d.', 'Delavska hranilnica', 'Deželna banka Slovenije', 'Gorenjska banka', 'Hranilnica Lon', 'Primorska hranilnica Vipava', 'NLB Banja Luka', 'NLB Sarajevo', 'NLB Skopje', 'NLB Podgorica', 'NLB Priština', 'Sparkasse Pay'],
+      contactsH: 'Kontakti bank za sklenitev pogodbe o sprejemu plačil',
+      docs: 'Splošna tehnična dokumentacija platforme:'
+    }
   },
   en: {
     hello: 'Welcome, dear merchants!',
@@ -443,7 +469,7 @@ const HOME = {
     steps: [
       ['Choosing the instructions', 'At the top of the page, switch between the <b>Card payments</b> and <b>Flik</b> instructions (choice between Flik P2eM on the Payment Gateway and Flik Connect) and the <b>FAQ</b> section with answers from Bankart support.'],
       ['Language', 'At the top right, choose <b>SL</b> or <b>EN</b>. When you switch language you stay in the same chapter.'],
-      ['Chapters and search', 'The left menu is the table of contents, numbered as in the PDF documents. Above it is a <b>search</b> across all the instructions (shortcut: the <kbd>/</kbd> key); matches are highlighted on the page.'],
+      ['Chapters and search', 'The left menu is the table of contents. Above it is a <b>search</b> across all the instructions (shortcut: the <kbd>/</kbd> key); matches are highlighted on the page.'],
       ['Content', 'The middle column holds the chapter text with tables and screenshots. Click an image to enlarge it. The <b>Previous</b> and <b>Next</b> buttons at the bottom lead to the neighbouring chapters.'],
       ['Code examples', 'On the right are the <b>API calls and message examples</b> (requests, responses) belonging to the chapter, with tabs and a <b>Copy</b> button. Above them is the “On this page” list. On a phone the examples are shown within the text.']
     ],
@@ -451,9 +477,54 @@ const HOME = {
     back: 'Home',
     faqH: 'Frequently asked questions', faqD: 'Bankart support answers to the most common merchant questions: portal access, testing, going live, captures and refunds, errors, postback, Flik and Pay by Link.', faqBtn: 'Open the FAQ',
     sLabel: 'Search all instructions', sPh: 'e.g. Apple Pay, test cards, alias, refund', more: n => `Show ${n} more results`,
-    mock: ['Card payments', 'Flik']
+    mock: ['Card payments', 'Flik'],
+    about: {
+      h: 'About the Bankart Payment Gateway',
+      lead: 'The <b>Bankart Payment Gateway</b> is a platform for merchants with technical components for integration into an <b>online or mobile store</b> that enable remote payments. It gives customers <b>secure</b> (PCI DSS, EMV 3D Secure, PSD2 RTS compliance …) and <b>user-friendly payments</b> with various payment instruments, and gives merchants simple integration using modern technologies and services.',
+      cols: [
+        ['Payment instruments', ['Maestro', 'Mastercard', 'Visa', 'Diners', 'Flik', 'PSD2 PISP (on request)']],
+        ['Technologies', ['Integration with <b>Payment.js</b>', 'Plugins for <b>WooCommerce, PrestaShop, OpenCart</b> and <b>Magento</b>', '<b>Secure storage of card data</b> – the customer can save the card for repeat purchases', 'Recurring payments and <i>merchant initiated</i> payments']],
+        ['Security and standards', ['<b>PSD2 RTS</b> compliance', '<b>PCI DSS</b> compliance', 'Support for <b>EMV 3D Secure</b> authentication']]
+      ],
+      useH: 'Use cases',
+      uses: [
+        ['Online store', 'Payments with <b>Mastercard, Visa, Diners</b> and <b>Flik</b> are integrated in one place in the <i>checkout</i> step.'],
+        ['Mobile store', 'Entering card data and 3D Secure authentication in a mobile app are not user-friendly. With <b>Flik</b> or a stored card (<i>card on file</i>) you can introduce <i>one click shopping</i>.'],
+        ['Payment with a loyalty card', 'Loyalty programmes are often separate from payment. With the platform you can <b>integrate payment into the loyalty programme itself</b>.'],
+        ['Wallet top-up', 'Instead of filling in a payment order or entering card data, the wallet can <b>trigger the payment itself</b> when needed.']
+      ],
+      startH: 'How to get started?',
+      start: [
+        ['Contract with a bank', 'Bankart provides the platform to banks, and <b>the banks offer the payment acceptance service to merchants</b>. First, sign a payment acceptance contract with one of the banks.'],
+        ['Instructions and integration', 'After the contract is signed, Bankart sends you the <b>data and documentation</b> for the integration. All the instructions are on this site.'],
+        ['Testing and production', 'After successful <b>testing</b> we enable you to accept payments in the <b>production environment</b>.']
+      ],
+      banksH: 'Banks offering the Bankart Payment Gateway',
+      banks: ['NLB Ljubljana', 'OTP banka d.d.', 'Delavska hranilnica', 'Deželna banka Slovenije', 'Gorenjska banka', 'Hranilnica Lon', 'Primorska hranilnica Vipava', 'NLB Banja Luka', 'NLB Sarajevo', 'NLB Skopje', 'NLB Podgorica', 'NLB Priština', 'Sparkasse Pay'],
+      contactsH: 'Bank contacts for a payment acceptance contract',
+      docs: 'General technical documentation of the platform:'
+    }
   }
 };
+/* bank contacts for a payment acceptance contract (also on the contacts pages in content-src/<doc>-<lang>/contacts.html) */
+const BANK_CONTACTS = [['NLB Ljubljana', 'prodajna.mesta@nlb.si'], ['OTP banka d.d.', 'obracunski.center@otpbanka.si'], ['Sparkasse Pay', 'prodajna.mesta@sparkassepay.si'], ['Delavska hranilnica', 'flik-ecomm@dh.si'], ['Primorska hranilnica Vipava', 'info@phv.si'], ['Deželna banka Slovenije', 'flikpos@dbs.si'], ['Gorenjska banka', 'flik@gbkr.si'], ['Intesa Sanpaolo', 'info@intesasanpaolobank.si']];
+function aboutBand(L){
+  const A = HOME[L].about, mail = m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`;
+  return `<div class="band about" id="about">
+      <h2 class="sec-h">${esc(A.h)}</h2>
+      <p class="ab-lead">${A.lead}</p>
+      <div class="ab-cols">${A.cols.map(([h, items], i) => `<section class="ab-col"><h3>${esc(h)}</h3>${i === 0 ? `<div class="ab-chips">${items.map(x => `<span>${x}</span>`).join('')}</div>` : `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>`}</section>`).join('')}</div>
+      <h3 class="ab-h">${esc(A.useH)}</h3>
+      <div class="ab-uses">${A.uses.map(([h, d]) => `<div><b>${esc(h)}</b><p>${d}</p></div>`).join('')}</div>
+      <h3 class="ab-h">${esc(A.startH)}</h3>
+      <ol class="ab-start">${A.start.map(([h, d]) => `<li><b>${esc(h)}</b><p>${d}</p></li>`).join('')}</ol>
+      <div class="ab-banks">
+        <section><h3>${esc(A.banksH)}</h3><div class="ab-chips plain">${A.banks.map(b => `<span>${esc(b)}</span>`).join('')}</div></section>
+        <section><h3>${esc(A.contactsH)}</h3><ul class="ab-contacts">${BANK_CONTACTS.map(([n, m]) => `<li><span>${esc(n)}</span>${mail(m)}</li>`).join('')}</ul></section>
+      </div>
+      <p class="ab-docs">${esc(A.docs)} <a href="https://gateway.bankart.si/documentation" target="_blank" rel="noopener">gateway.bankart.si/documentation</a></p>
+    </div>`;
+}
 const QUICK = { card: ['quickstart', '3-1', '3-5', '3-6', '4-3', '4-6', '6-4'], flik: ['quickstart', 'what-is-flik', 'main-steps', 'api-calls', 'test-simulator', 'production', 'ui-overview'], flikc: ['quickstart', '1-1', '2', '3-2', '5-1', '6-1', '7-1', '8-1', '9-1'] };
 function renderHome(){
   const L = state.lang, T = HOME[L];
@@ -504,6 +575,7 @@ function renderHome(){
       <a class="hfaq" href="#faq-${L}"><span class="hc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.6v.1"/></svg></span>
         <span class="hf-t"><b>${esc(T.faqH)} <em>${(window.BKFAQ?.[L]?.items || []).length}</em></b><span>${esc(T.faqD)}</span></span><span class="hf-go">${esc(T.faqBtn)} →</span></a>
     </div>
+    ${aboutBand(L)}
     <div class="band how">
       <h2 class="sec-h">${esc(T.howH)}</h2>
       <p class="sec-lead">${esc(T.howLead)}</p>
