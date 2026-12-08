@@ -69,6 +69,18 @@ Stran na GitHub Pages je javna – vidi jo vsak s povezavo (tudi če je repozito
 GitHub Enterprise Cloud z možnostjo »private Pages«. Obiskovalci vsebine ne morejo spreminjati.
 Zunanjim izvajalcem, ki potrebujejo dostop do repozitorija, v organizaciji dodelite vlogo **Read**.
 
+## Objava z enim klikom (Windows)
+
+Ko končate urejanje, dvokliknite **`Objavi.bat`** v korenski mapi repozitorija. Skripta (`tools/objavi.ps1`):
+
+1. pokaže spremenjene datoteke in vpraša za kratek opis ter potrditev (D/N),
+2. spremembe shrani (commit), prevzame novosti z GitHuba (pull) in jih pošlje na GitHub (push) – GitHub nato stran sam zgradi in objavi,
+3. naredi varnostno kopijo mape (zip z datumom) v OneDrive oziroma v Dokumente, mapa »Bankart navodila - varnostne kopije« (hrani zadnjih 30),
+4. odpre zavihek Actions, kjer vidite potek objave.
+
+Za samodejno pošiljanje (push) mora biti nameščen [Git for Windows](https://git-scm.com/download/win); če ga ni, ga skripta ob zagonu ponudi namestiti (prek programa winget). Ob prvem pošiljanju se enkrat prijavite v GitHub.
+Če ga ni, skripta spremembe shrani, za pošiljanje pa v GitHub Desktop kliknete **Push origin**. Ob sporu ali napaki se skripta ustavi in izpiše, kaj narediti – ničesar ne izbriše.
+
 ## Kdaj se stran zgradi in objavi
 
 GitHub Actions (`.github/workflows/pages.yml`) se zažene:
