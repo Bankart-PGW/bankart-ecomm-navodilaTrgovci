@@ -1,0 +1,162 @@
+<!--api--><div class="apicard"><p class="api-desc">Payment with the customer redirected to Bankart’s payment page. Other transaction types use the same endpoint pattern (see <a data-to="3-5">4.3</a>).</p><div class="ep"><span class="m post">POST</span><code>https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</code><button type="button" class="cp" data-copy="https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit">Copy</button></div><div class="facts"><span>Authentication: <b>API username and password (Basic)</b></span><span>Signature: <b>Shared Secret</b></span><span>Format: <b>JSON</b></span><span>Environment: <b>simulation and production connector</b></span></div><p class="api-h">Responses and result</p><div class="resp"><div><span class="code c2">REDIRECT</span><span>Redirect the customer to the received <code>redirectUrl</code>, where they enter the card data – <a data-to="3-4" data-anchor="s-3-4-1">4.2.1</a></span></div><div><span class="code c2">callback</span><span>You receive the final result on the <code>callbackUrl</code> – <a data-to="statuses">5.1</a></span></div><div><span class="code c4">success: false</span><span>Error in the request or declined transaction – <a data-to="4-7">5.2</a></span></div></div><div class="code-sample" data-title="Example call: debit"><pre data-label="cURL" data-lang="bash"># Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+const body = {
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+String body = """
+  {
+    "merchantTransactionId": "test-0001",
+    "amount": "9.99",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "customer": {
+      "firstName": "Janez",
+      "lastName": "Novak",
+      "billingAddress1": "Testni naslov 1",
+      "billingCity": "Ljubljana",
+      "billingPostcode": "1000",
+      "billingCountry": "SI",
+      "email": "janez.novak@kupec.si",
+      "ipAddress": "98.765.432.10"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<!--illo--><figure class="illo illo-seq"><div class="seq"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Your store</b></div><div class="msgs"><div class="msg"><span>API call in JSON + signature (Shared Secret)</span></div><div class="msg back"><span>result to <code>callbackURL</code> – also signed</span></div></div><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Bankart Payment Gateway</b></div></div><div class="chips"><span class="chip">Verify the signature of the callback too</span><span class="chip">Optional fields may change</span><span class="chip">Sample code: PHP, Java, C#</span><span class="chip">Plugins: WooCommerce, PrestaShop, Magento, OpenCart</span></div><figcaption>Every API call and every callback is signed with the shared secret, so both sides can verify that the content is authentic.</figcaption></figure><!--/illo-->
+<p>General Payment Gateway documentation is available on the website: <a href="https://gateway.bankart.si/documentation/gateway" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/gateway</a></p>
+
+<p>API documentation for connecting and integration is available on the website: <a href="https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v3-0" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v3-0</a> (JSON)</p>
+<p>All API calls must contain a signature generated based on the content sent and a shared secret. Callback calls are likewise signed, so you can verify the authenticity of the content received yourself. API calls may change on the Payment Gateway side with respect to optional fields. Support on the merchant's side must be built so that such changes do not affect operation. It is essential to emphasise here that when initiating a transaction via an API call in JSON, the merchant must not forget to send the <code>callbackURL</code> field, since the transaction result is delivered to that URL once the transaction is completed.</p>
+<!--sample--><div class="code-sample" data-title="Initiating a transaction – address and callbackUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Request excerpt" data-lang="json">{
+  "merchantTransactionId": "20250425123456",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/en/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/en/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/en/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/en/finalize/postback"
+}</pre></div><!--/sample-->
+<p>Sample code in the programming languages PHP, Java, C# (.NET Framework), and plugins for the latest versions of the platforms WooCommerce or Wordpress (v4 and v5), Prestashop (v1.7 – earlier versions are not supported), Magento (v2), and Opencart (v3 – v2 is not supported) is available on the website: <a href="https://bankart-my.sharepoint.com/:f:/g/personal/plugins_bankart_eu/EjAk0UiTXt5CkYYVcSSXT10Bueaxc1PeL44tgDNmtKlMOg?e=h1IyqJ" target="_blank" rel="noopener">link</a>.</p>

@@ -1,0 +1,28 @@
+<!--illo--><figure class="illo illo-cards"><div class="ccards"><div class="cc vi"><span class="res">Uspešno</span><span class="emv" aria-hidden="true"></span><span class="num">4111 1111 1111 1111</span><span class="row"><span>CVC ***<br>MM/YY</span><img class="sl" src="assets/brands/visa-white.png" alt="Visa" width="62" height="20"></span></div><div class="cc vi"><span class="res no">Zavrnjeno</span><span class="emv" aria-hidden="true"></span><span class="num">4242 4242 4242 4242</span><span class="row"><span>CVC ***<br>MM/YY</span><img class="sl" src="assets/brands/visa-white.png" alt="Visa" width="62" height="20"></span></div><div class="cc mc"><span class="res">Uspešno</span><span class="emv" aria-hidden="true"></span><span class="num">5555 5555 5555 4444</span><span class="row"><span>CVC ***<br>MM/YY</span><img class="sl" src="assets/brands/mastercard-mark.png" alt="Mastercard" width="45" height="28"></span></div><div class="cc mc"><span class="res no">Zavrnjeno</span><span class="emv" aria-hidden="true"></span><span class="num">5105 1051 0510 5100</span><span class="row"><span>CVC ***<br>MM/YY</span><img class="sl" src="assets/brands/mastercard-mark.png" alt="Mastercard" width="45" height="28"></span></div><div class="cc dn"><span class="res">Uspešno</span><span class="emv" aria-hidden="true"></span><span class="num">3800 0000 0000 06</span><span class="row"><span>CVC ***<br>MM/YY</span><img class="sl" src="assets/brands/diners-white.png" alt="Diners Club International" width="104" height="27"></span></div><div class="cc dn"><span class="res no">Zavrnjeno</span><span class="emv" aria-hidden="true"></span><span class="num">3614 8900 6479 13</span><span class="row"><span>CVC ***<br>MM/YY</span><img class="sl" src="assets/brands/diners-white.png" alt="Diners Club International" width="104" height="27"></span></div></div><div class="chips"><span class="chip">CVC: poljubne 3 številke</span><span class="chip">Datum: poljuben veljaven</span><span class="chip warn">Nikoli v produkciji</span></div><figcaption>Testne kartice za Visa, Mastercard in Diners; izid je odvisen od izbrane številke kartice.</figcaption></figure><!--/illo-->
+<p><strong><u>Za testiranje je potrebno uporabiti testne kartice</u>, ki so navedene na desni.</strong> V primeru nepričakovanih odgovorov se obrnite na kontaktni e-mail naslov <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>.</p>
+<p>Prilagamo še podatke o karticah, ki se lahko uporabijo za testiranje pravilnega delovanja transakcij za posamezno kartično shemo.</p>
+<p>Najprej <strong><u>številke testnih kartic za VISO in Mastercard</u></strong> (slika na desni). Glede na željen rezultat (ki je zapisan o številki kartice), izberite eno izmed številk kartic. V polje kjer se preverja CVC koda, lahko vpišete katerokoli tri mestno kombinacijo, enako pa velja za datum veljavnosti, kjer se lahko vpiše katerikoli (veljaven) datum.</p>
+<table>
+  <caption>Slika 31: Testne VISA in Mastercard kartice</caption><colgroup><col style="width:26%"><col style="width:46%"><col style="width:28%"></colgroup>
+  <thead>
+    <tr><th>Brand</th><th>Number</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Visa</td><td><code>4111 1111 1111 1111</code></td><td>Success</td></tr>
+    <tr><td>Visa</td><td><code>4242 4242 4242 4242</code></td><td>Failure</td></tr>
+    <tr><td>Mastercard</td><td><code>5555 5555 5555 4444</code></td><td>Success</td></tr>
+    <tr><td>Mastercard</td><td><code>5105 1051 0510 5100</code></td><td>Failure</td></tr>
+  </tbody>
+</table>
+<p>Spodaj so številke <strong><u>Diners testnih kartic</u></strong>, v primeru, da imate sklenjeno pogodbo z Diners oziroma Sparkasse Pay Slovenija:</p>
+<table>
+<caption>Testne Diners kartice</caption><colgroup><col style="width:26%"><col style="width:46%"><col style="width:28%"></colgroup>
+<thead><tr><th>Brand</th><th>Number</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Diners</td><td><code>3800 0000 0000 06</code></td><td>Success</td></tr>
+<tr><td>Diners</td><td><code>3614 8900 6479 13</code></td><td>Failure</td></tr>
+</tbody>
+</table>
+<p>Kot zgoraj, glede na željen rezultat, ob pravilni integraciji izberite eno izmed številk kartic. V polje, kjer se preverja CVC koda, lahko vpišete katerokoli tri mestno kombinacijo, enako pa velja za datum veljavnosti, kjer se lahko vpiše katerikoli (veljaven) datum.</p>
+<div class="callout warn"><p><strong><u>Testne kartice so namenjene zgolj za testiranje in jih NI dovoljeno uporabljati v produkciji.</u></strong></p>
+<p>Pri testiranju v testnem sistemu se <strong><u>NE</u></strong> uporabljajo produkcijske kartice, izdane s strani bank, temveč samo testne kartice dogovorjene z Bankartom.</p></div>

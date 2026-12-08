@@ -1,0 +1,274 @@
+{
+ "title": "Flik Connect – tehnična dokumentacija za integracijo spletnih Flik plačil",
+ "short": "Flik Connect",
+ "chapters": [
+  {
+   "num": "",
+   "title": "Hiter začetek",
+   "pages": [
+    {
+     "id": "quickstart",
+     "num": "",
+     "title": "Hiter začetek",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "1",
+   "title": "Pregled",
+   "pages": [
+    {
+     "id": "1-1",
+     "num": "1.1",
+     "title": "Flik na spletu prek Flik Connect vmesnika",
+     "aud": "all"
+    },
+    {
+     "id": "1-2",
+     "num": "1.2",
+     "title": "Slovar pojmov",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "Preden začnete",
+   "pages": [
+    {
+     "id": "2",
+     "num": "2.1",
+     "title": "Kaj potrebujete",
+     "aud": "all"
+    },
+    {
+     "id": "requirements",
+     "num": "2.2",
+     "title": "Tehnične zahteve",
+     "aud": "all"
+    },
+    {
+     "id": "contacts",
+     "num": "2.3",
+     "title": "Kontakti in podpora",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Dostop in podatki za povezavo",
+   "pages": [
+    {
+     "id": "3-1",
+     "num": "3.1",
+     "title": "Kreiranje računa",
+     "aud": "dev"
+    },
+    {
+     "id": "3-2",
+     "num": "3.2",
+     "title": "Kreiranje aplikacije",
+     "aud": "dev"
+    },
+    {
+     "id": "3-3",
+     "num": "3.3",
+     "title": "Naročanje na API",
+     "aud": "dev"
+    },
+    {
+     "id": "3-4",
+     "num": "3.4",
+     "title": "Generiranje Hash Key-a",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Tehnična integracija",
+   "pages": [
+    {
+     "id": "4-1",
+     "num": "4.1",
+     "title": "Podpisovanje zahtevkov",
+     "aud": "dev"
+    },
+    {
+     "id": "4-2",
+     "num": "4.2",
+     "title": "Identifikatorji",
+     "aud": "dev"
+    },
+    {
+     "id": "5-1",
+     "num": "4.3",
+     "title": "Potek plačila – brez razpoložljivega aliasa (s preusmeritvijo)",
+     "aud": "dev"
+    },
+    {
+     "id": "5-2",
+     "num": "4.4",
+     "title": "Potek plačila – z razpoložljivim aliasom (brez preusmeritve)",
+     "aud": "dev"
+    },
+    {
+     "id": "6-1",
+     "num": "4.5",
+     "title": "Inicialni API klic",
+     "aud": "dev"
+    },
+    {
+     "id": "6-2",
+     "num": "4.6",
+     "title": "Odgovor na API klic – s preusmeritvijo kupca",
+     "aud": "dev"
+    },
+    {
+     "id": "6-3",
+     "num": "4.7",
+     "title": "Odgovor na API klic – brez preusmeritve",
+     "aud": "dev"
+    },
+    {
+     "id": "6-5",
+     "num": "4.8",
+     "title": "Preverjanje statusa plačila",
+     "aud": "dev"
+    },
+    {
+     "id": "5-3",
+     "num": "4.9",
+     "title": "Potek vračil in izplačil (Refund / Payout)",
+     "aud": "dev"
+    },
+    {
+     "id": "7-1",
+     "num": "4.10",
+     "title": "Vračilo kupnine (Refund)",
+     "aud": "dev"
+    },
+    {
+     "id": "7-2",
+     "num": "4.11",
+     "title": "Izplačilo (Payout)",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Statusi, napake in obvestila",
+   "pages": [
+    {
+     "id": "4-3",
+     "num": "5.1",
+     "title": "Statusi zahtevkov",
+     "aud": "dev"
+    },
+    {
+     "id": "6-4",
+     "num": "5.2",
+     "title": "Rezultat plačila (callback)",
+     "aud": "dev"
+    },
+    {
+     "id": "errors",
+     "num": "5.3",
+     "title": "Napake in ukrepanje",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Testiranje",
+   "pages": [
+    {
+     "id": "8-1",
+     "num": "6.1",
+     "title": "Testni klic",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "8-2",
+     "num": "6.2",
+     "title": "Podpisovanje testnih zahtevkov",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "test-scenarios",
+     "num": "6.3",
+     "title": "Testni scenariji",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Prehod v produkcijsko okolje",
+   "pages": [
+    {
+     "id": "production",
+     "num": "7",
+     "title": "Prehod v produkcijsko okolje",
+     "aud": "all",
+     "env": "prod"
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Spremljanje transakcij",
+   "pages": [
+    {
+     "id": "monitoring",
+     "num": "8",
+     "title": "Spremljanje transakcij",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Izjeme (soglasja za samodejna plačila)",
+   "pages": [
+    {
+     "id": "9-1",
+     "num": "9.1",
+     "title": "Pregled funkcionalnosti",
+     "aud": "all"
+    },
+    {
+     "id": "9-2",
+     "num": "9.2",
+     "title": "Uporabniška izkušnja",
+     "aud": "all"
+    },
+    {
+     "id": "9-3",
+     "num": "9.3",
+     "title": "Tehnična integracija izjem",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "",
+   "title": "Vodenje sprememb v navodilih (changelog)",
+   "pages": [
+    {
+     "id": "changelog",
+     "num": "",
+     "title": "Vodenje sprememb v navodilih (changelog)"
+    }
+   ]
+  }
+ ]
+}

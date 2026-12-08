@@ -1,0 +1,288 @@
+{
+ "title": "Use of the Bankart Payment Gateway – instructions for merchants",
+ "short": "Card payments",
+ "chapters": [
+  {
+   "num": "",
+   "title": "Quick start",
+   "pages": [
+    {
+     "id": "quickstart",
+     "num": "",
+     "title": "Quick start",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "1",
+   "title": "Overview",
+   "pages": [
+    {
+     "id": "2-1",
+     "num": "1.1",
+     "title": "Online transaction flow",
+     "aud": "all"
+    },
+    {
+     "id": "1",
+     "num": "1.2",
+     "title": "Glossary",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "Before you start",
+   "pages": [
+    {
+     "id": "3-1",
+     "num": "2.1",
+     "title": "Main steps for introducing support",
+     "aud": "all"
+    },
+    {
+     "id": "3-2",
+     "num": "2.2",
+     "title": "Technical documentation and requirements",
+     "aud": "all"
+    },
+    {
+     "id": "contacts",
+     "num": "2.3",
+     "title": "Contacts and support",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Access and connection data",
+   "pages": [
+    {
+     "id": "5-1",
+     "num": "3.1",
+     "title": "Portal access",
+     "aud": "all"
+    },
+    {
+     "id": "4-2",
+     "num": "3.2",
+     "title": "Obtaining data for connecting to the Payment Gateway",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Technical integration",
+   "pages": [
+    {
+     "id": "3-3",
+     "num": "4.1",
+     "title": "Transaction processing support on the merchant's side",
+     "aud": "dev"
+    },
+    {
+     "id": "3-4",
+     "num": "4.2",
+     "title": "Obtaining card data from the customer",
+     "aud": "dev"
+    },
+    {
+     "id": "3-5",
+     "num": "4.3",
+     "title": "Types of supported transactions on the Payment Gateway",
+     "aud": "dev"
+    },
+    {
+     "id": "3-6",
+     "num": "4.4",
+     "title": "Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)",
+     "aud": "dev"
+    },
+    {
+     "id": "3-7",
+     "num": "4.5",
+     "title": "Support for online instalment payments",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Statuses, errors and notifications",
+   "pages": [
+    {
+     "id": "statuses",
+     "num": "5.1",
+     "title": "Transaction statuses and notifications (callback)",
+     "aud": "dev"
+    },
+    {
+     "id": "4-7",
+     "num": "5.2",
+     "title": "Procedure for handling transactions declined for a specific reason",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Testing",
+   "pages": [
+    {
+     "id": "4-1",
+     "num": "6.1",
+     "title": "Basic information",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "4-3",
+     "num": "6.2",
+     "title": "Test cards",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "4-4",
+     "num": "6.3",
+     "title": "Testing with the simulation connector",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "4-5",
+     "num": "6.4",
+     "title": "Testing xPays payment methods",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "test-scenarios",
+     "num": "6.5",
+     "title": "Test scenarios",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Transition to the production environment",
+   "pages": [
+    {
+     "id": "4-6",
+     "num": "7",
+     "title": "Transition to the production environment",
+     "aud": "all",
+     "env": "prod"
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Monitoring transactions",
+   "pages": [
+    {
+     "id": "5-2",
+     "num": "8.1",
+     "title": "Graphical interface overview",
+     "aud": "biz"
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Pay by Link via the user interface",
+   "pages": [
+    {
+     "id": "6-1",
+     "num": "9.1",
+     "title": "Description of the Pay by Link service",
+     "aud": "biz"
+    },
+    {
+     "id": "6-2",
+     "num": "9.2",
+     "title": "Advantage of the Pay by Link service",
+     "aud": "biz"
+    },
+    {
+     "id": "6-3",
+     "num": "9.3",
+     "title": "Diagram of the Pay by Link service flow",
+     "aud": "biz"
+    },
+    {
+     "id": "6-4",
+     "num": "9.4",
+     "title": "Executing a Pay by Link transaction via the Bankart Payment Gateway portal",
+     "aud": "biz"
+    },
+    {
+     "id": "6-5",
+     "num": "9.5",
+     "title": "Detailed description of the data entry sections in the Pay by Link mask",
+     "aud": "biz"
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Pay by Link via API call",
+   "pages": [
+    {
+     "id": "7-1",
+     "num": "10.1",
+     "title": "Required and optional parameters in the PBL API call",
+     "aud": "dev"
+    },
+    {
+     "id": "7-2",
+     "num": "10.2",
+     "title": "Additional parameters in the PBL API call (payByLink array) – transaction initiation",
+     "aud": "dev"
+    },
+    {
+     "id": "7-3",
+     "num": "10.3",
+     "title": "Additional parameters in the PBL API (payByLinkData array) – transaction response",
+     "aud": "dev"
+    },
+    {
+     "id": "7-4",
+     "num": "10.4",
+     "title": "Sending the link to the customer",
+     "aud": "dev"
+    },
+    {
+     "id": "7-5",
+     "num": "10.5",
+     "title": "Status of successful, unsuccessful, and cancelled transactions",
+     "aud": "dev"
+    },
+    {
+     "id": "7-6",
+     "num": "10.6",
+     "title": "Monitoring payment status via the Callback URL",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "",
+   "title": "Change log",
+   "pages": [
+    {
+     "id": "8",
+     "num": "",
+     "title": "Change log"
+    }
+   ]
+  }
+ ]
+}

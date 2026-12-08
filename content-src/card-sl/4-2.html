@@ -1,0 +1,35 @@
+<p>Podatke za vstop do Payment Gateway portala pošljemo po dveh kanalih:</p>
+<ul>
+  <li><strong>e-mail naslov</strong>, ki je podan ob prijavi trgovca. Prek tega kanala bodo poslana navodila za integracijo ter geslo za dostop do portala, ki ga je potrebno zamenjati takoj ob prijavi.</li>
+  <li><strong>SMS sporočilo</strong> na številko, ki je podana ob prijavi trgovca. Prek tega kanala bo poslano uporabniško ime za dostop do portala.</li>
+</ul>
+<p>Ko prejmete podatke za vpis na portal je potrebno tam pobrati še podatke za povezavo/integracijo terminalov, kar je po korakih prikazano spodaj:</p>
+<ol>
+  <li><p><strong>korak:</strong> Po vpisu na Payment Gateway portal na levi strani izberete zavihek »Connectors« (<em>označeno z zeleno</em>).</p>
+    <figure><img src="img/card-sl/p33-1.png" alt="Payment Gateway portal z označenim zavihkom Connectors v levem meniju" loading="lazy"><figcaption>Slika 25: Izbor zavihka "Connectors" v Payment Gatewayu</figcaption></figure>
+  </li>
+  <li><p><strong>korak:</strong> Prikaže se seznam vseh terminalov oziroma konektorjev. Pri vsakem od konektorjev s klikom na gumb »Show« na desni strani pridete do podatkov, ki so pomembni za integracijo oz. povezavo na Payment Gateway (v naslednjem koraku). Konektorji, ki imajo na koncu »Sim«, so simulacijski konektorji in se uporabljajo za testiranje integracije preden gre trgovec v produkcijo.</p>
+    <p>Več o samem testiranju s simulacijskimi konektorji je napisano nižje v dokumentu.</p>
+    <figure><img src="img/card-sl/p34-1.png" alt="Seznam konektorjev v Payment Gatewayu" loading="lazy"><figcaption>Slika 26: Prikaz konektorjev v Payment Gatewayu</figcaption></figure>
+  </li>
+  <li><p><strong>korak:</strong> S klikom na gumb »Show« si lahko ogledate podrobnejše informacije o konektorju. Podatki, ki jih trgovec potrebuje za povezavo na Gateway, so:</p>
+    <ol type="a">
+      <li>API Key</li>
+      <li>Shared Secret (s klikom na »show« se prikaže podatek)</li>
+      <li>Public Integration Key (Potrebujete v primeru <em>payment.js</em> integracije pri kartičnih plačilih – če trgovec ne želi preusmeritve na Bankartovo vnosno masko, ampak želi implementacijo na svoji strani, da izgleda, kot da stranka nikoli ne zapusti spletne strani/trgovine.)</li>
+    </ol>
+    <figure><img src="img/card-sl/p34-2.png" alt="Podrobnosti konektorja: API Key, Shared Secret in Public Integration Key" loading="lazy"><figcaption>Slika 27: Prikaz podatkov o konektorju, ki jih je potrebno prekopirat v trgovčeve sisteme</figcaption></figure>
+  </li>
+  <li><p><strong>korak:</strong> Po tem, ko so podatki za vsakega izmed željenih konektorjev kopirani v trgovčev sistem, na levi strani v meniju izberete zavihek »Users« (<em>označeno z zeleno</em>).</p>
+    <figure><img src="img/card-sl/p34-3.png" alt="Payment Gateway portal z označenim zavihkom Users v levem meniju" loading="lazy"><figcaption>Slika 28: Prikaz izbire zavihka "Users" v Payment Gatewayu</figcaption></figure>
+  </li>
+  <li><p><strong>korak:</strong> Prikaže se seznam vseh trgovčevih uporabnikov. Uporabnikov tipa WEB je lahko več, saj so to uporabniki, za katere trgovec omogoči dostop do Payment Gateway portala in pregleda transakcij (predlagamo do največ 3, ki jih kreira Bankart). Uporabnik tipa API je navadno samo eden, saj je preko le-tega omogočena povezava do Payment Gateway-a.</p>
+    <p>Podatki za glavnega WEB uporabnika so bili trgovcu že poslani. Prav tako je trgovec že prevzel podatke o konektorju. Za konec pa je potrebno prevzeti še podatke o API uporabniku. Za ta del mora trgovec k sebi v sistem prekopirati še API uporabniško ime (<em>označeno z zeleno</em>), in pri tem istem API uporabniku je potrebno v Payment Gatewayu na desni strani strani treba klikniti na gumb »Reset Password« (<em>označeno z rdečo</em>).</p>
+    <figure><img src="img/card-sl/p35-1.png" alt="Seznam uporabnikov v Payment Gatewayu z označenim API uporabnikom in gumbom Reset Password" loading="lazy"><figcaption>Slika 29: Prikaz uporabnikov v Payment Gatewayu s poudarkom na API uporabnikov</figcaption></figure>
+  </li>
+  <li><p><strong>korak:</strong> Prikaže se meni za generiranje API gesla. S klikom na opcijo »Generate« (<em>označeno z zeleno</em>) pod poljem Password se generira geslo. To geslo <strong>skopirate v trgovčeve sisteme</strong>, nato pa na desni strani spodaj kliknete gumb »Reset Password« (<em>označeno z rumeno</em>). S tem se geslo shrani v Payment Gateway sistem.</p>
+    <figure><img src="img/card-sl/p35-2.png" alt="Zaslon Reset Password za API uporabnika z možnostjo Generate" loading="lazy"><figcaption>Slika 30: Prikaz spremembe gesla pri API uporabniku</figcaption></figure>
+  </li>
+</ol>
+<div class="callout warn"><p><strong>POMEMBNO:</strong> Generiranje API gesla naj se naredi <strong>samo enkrat oz. ob prvi prijavi</strong>. Preden se dokonča postopek za generiranje gesla ga je potrebno shraniti in kopirati v trgovčeve zaledne sisteme, da se trgovec lahko poveže s Payment Gateway-om. Če se API geslo spreminja po tem, ko je trgovec že dlje časa v produkciji, in uporablja API geslo, generirano ob prvotni prijavi, se povezava po naknadni spremembi gesla med trgovcem in Payment Gateway-om <strong>PREKINE</strong>, prav tako pa se transakcije <strong>NE morejo</strong> pravilno prožiti in izvajati.</p></div>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Težave s prijavo v portal ali s prejetimi podatki za povezavo: Bankartova podpora, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. Vsi kontakti: <a data-to="contacts">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->

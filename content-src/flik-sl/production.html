@@ -1,0 +1,88 @@
+<!--ck--><div class="ckbox"><p class="api-h">Kontrolni seznam</p><ol class="checklist"><li>Testi na simulatorju pokrivajo nakup, vračilo, prikaz odštevalnika in prejem rezultata – <a data-to="test-scenarios">6.3</a>.</li><li>Vnos aliasa preverja format – <a data-to="production" data-anchor="s-alias-validation">7.1</a>.</li><li>Zavrnitev zaradi neobstoječega aliasa je obravnavana – <a data-to="production" data-anchor="s-declined-alias">7.2</a>.</li><li>Rezultat na <code>callbackUrl</code> se obdela – <a data-to="statuses">5.1</a>.</li><li>Bankart ste obvestili o uspešno izvedenih testih.</li><li>V sistem ste vnesli podatke produkcijskega Flik konektorja.</li></ol></div><!--/ck-->
+<ul>
+  <li><p><strong>Bankartov customer support preveri status integracije preko logov na Payment gatewayu:</strong></p>
+    <p>Preden odobrimo produkcijski dostop, naša podpora za stranke preveri loge payment gatewaya, če so na simulacijskem adapterju poteki plačil pravilno izvedeni. Če je vse v redu oz. so transakcije pravilno izvedene in označene, bo Bankartova ekipa za pomoč uporabnikom ročno vklopila možnost uporabe produkcijskega terminala. <strong>Če se trgovec odloči za uporabo transakcije tipa Payout, naj se pred tem uskladi s celotno ekipo Bankarta.</strong></p></li>
+  <li><p><strong>Tehnična podpora samo v delovnem času:</strong></p>
+    <p>Pomembna opozorilo, ki ga vedno pošljemo v e-poštnih sporočilih za onboarding trgovcev, je ta, da je tehnična podpora samo v delovnem času (8:00-15:00) med delovnim dnem, saj lahko samostojni razvijalci delajo tudi izven rednih delovnih ur ali med vikendom.</p></li>
+  <li><p><strong>Trgovci naj NE testirajo v produkcijskem okolju!</strong></p>
+    <p>Pomembno opozorilo, ki ga ne moremo dovolj poudariti. Na žalost mnogi trgovci vodijo samo en primerek svoje trgovine (po navadi pri WooCommerce) in tako izvajajo spremembe na produkcijski instanci svoje trgovine. Zaradi tega smo strogi, ko gre za potrditev izvedbe testnih transakcij pred dostopom do produkcije. To pomeni, da ko je trgovec dobil produkcijski dostop od nas je njihova integracija delovala kot mora. Poudariti pa je potrebno, da če naknadno pride do sprememb v produkcijskem okolju BREZ dodantnega testiranja, se odgovornost za morebitne težave pri izvedbi transakcije prevali na trgovca.</p>
+    <p>Če trgovec naredi kakršne koli pomembne spremembe v nastavitvah v produkcijskem okolju, zlasti izven delovnega časa, vam takojšnje tehnične pomoči ne moremo zagotoviti.</p></li>
+</ul>
+
+<h2 id="s-alias-validation">7.1 Validacija formata vnosa aliasa</h2>
+<p>Ker je Flik najnovejši tip plačila na spletu, smo opazili, da se lahko na strani stranke, pri vnosu aliasa lahko hitro zgodi napaka pri formatu vnosa le tega. Da bi se izognili tej težavi, že vnaprej svetujemo, da je v primeru, uporabe integriranega polja za vnos aliasa v sami spletni trgovini, za to polje potrebno urediti validacijo formata vnosa v polje. V primeru, da je v uporabi Bankartova vnosna maska, ta validacija ni potrebna. Vse telefonske številke v Flik shemi so registrirane po formatu <code>00386********</code>, tako da je potrebno poskrbeti, da se podatek naprej pošlje v tej obliki.</p>
+<p><!--atab--><table class="alias-t">
+<caption>Oblike vnosa aliasa in kako jih pretvori spodnji primer kode</caption><colgroup><col style="width:38%"><col style="width:26%"><col style="width:36%"></colgroup><thead><tr><th>Vnos kupca</th><th>Primer vnosa</th><th>Pošlje se kot</th></tr></thead>
+<tbody>
+<tr><td>Številka v pravilni obliki</td><td><code>0038641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Mednarodna oblika s +</td><td><code>+38641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Mednarodna oblika brez +</td><td><code>38641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Domača oblika (9 števk, začne se z 0)</td><td><code>041147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Z oklepaji ali vezaji</td><td><code>(041)147-148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>E-mail</td><td><code>moj@mail.si</code></td><td>moj@mail.si (preveri se le oblika)</td></tr>
+<tr><td>Druge oblike</td><td><code>41147148</code></td><td>neveljaven vnos – kupca pozovite k popravku</td></tr>
+</tbody>
+</table><!--/atab-->
+Če je izbrana prva opcija (integrirano polje za vnos na spletni strani), spodaj prilagamo še primer kode iz naše strani, ki je pri izvedbi validacije aliasa lahko v pomoč.</p>
+<div class="code-sample" data-title="Validacija aliasa (JavaScript)">
+<pre data-label="JavaScript" data-lang="javascript">function validateAlias(alias) {
+    if (alias == '') {
+        return 'empty';
+    }
+    var testCase = "";
+    var aliasError = "";
+
+    if (alias.indexOf("@") == -1) {
+        testCase = checkAndFormatNumber(alias);
+    } else if (alias.indexOf("@") &gt; -1) {
+        aliasError = !alias.match(/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/g);
+    }
+    if (testCase == 'invalid' || aliasError) {
+        return 'invalid';
+    }
+
+    return 'valid';
+}
+
+function checkAndFormatNumber(phoneNumber) {
+    phoneNumber = phoneNumber.split("(").join("");
+    phoneNumber = phoneNumber.split(")").join("");
+    phoneNumber = phoneNumber.split("-").join("");
+
+    if (phoneNumber.match(/\d{13}/g) &amp;&amp; phoneNumber.substring(0, 5) == "00386") {
+        return phoneNumber;
+    } else if (phoneNumber.match(/\+\d{11}/g) &amp;&amp; phoneNumber.substring(0, 4) == "+386") {
+        return phoneNumber.replace("+", "00");
+    } else if (phoneNumber.match(/\d{11}/g) &amp;&amp; phoneNumber.substring(0, 3) == "386") {
+        return "00" + phoneNumber;
+    } else if (phoneNumber.match(/\d{9}/g) &amp;&amp; phoneNumber[0] == "0") {
+        return "00386" + phoneNumber.substring(1, 9);
+    } else {
+        return "invalid";
+    }
+}</pre>
+</div>
+
+<h2 id="s-declined-alias">7.2 Zavrnitev transakcije zaradi neobstoječega aliasa</h2>
+<p>Če kupec, ki želi izvesti plačilo preko Flika, nima registriranega svojega aliasa (še ni Flik uporabnik) ali pa se je zatipkal pri vnosu aliasa trgovec v rezultatu transakcije na <code>callbackURL</code> prejme spodnjo napako:</p>
+<div class="code-sample" data-title="Napaka: alias ne obstaja">
+<pre data-label="Callback" data-lang="xml">&lt;errors&gt;
+&lt;error&gt;
+&lt;message&gt;Alias does not exist&lt;/message&gt;
+&lt;code&gt;2007&lt;/code&gt;
+&lt;adapterMessage&gt;Did not exist&lt;/adapterMessage&gt;
+&lt;adapterCode&gt;03&lt;/adapterCode&gt;
+&lt;/error&gt;
+&lt;/errors&gt;</pre>
+</div>
+<p>V primeru prejema omenjene napake je priporočljivo, da trgovec informira plačnika o razlogu napake ter ga napotijo na stran s podatki o postopku registracije. To storijo tako, da na <code>errorURL</code> strani, ki nam jo pošljejo v inicialnem klicu, prikažejo spodnji napis:</p>
+<div class="code-sample" data-title="Besedilo za prikaz na errorURL strani">
+<pre data-label="Besedilo" data-lang="text">Vnesli ste napačen kontaktni podatek (alias). Svoj alias lahko preverite v nastavitvah v aplikaciji za Flik plačila. Običajno je to telefonska številka ali e-mail.
+
+Če še nimate omogočenega Flik plačevanja, je postopek registracije opisan na sledeči povezavi:
+https://www.flik.si/#zacni-z-uporabo</pre>
+</div>
+<p>Na ta način se plačniku poda popolno informacijo o razlogu neuspešnega plačila in navodilih, če želi nakup opraviti s Flikom.</p>
+<p>Primer pri enem izmed obstoječih trgovcev:</p>
+<figure><img src="img/flik-sl/p24-2.png" alt="Primer strani z napako pri plačilu s Flikom pri trgovcu (2007 Alias does not exist)" loading="lazy"></figure>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Prehod v produkcijo uskladite z Bankartovo podporo (<a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>), pogodbena vprašanja pa s svojo banko. Vsi kontakti: <a data-to="contacts">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->

@@ -1,0 +1,18 @@
+<p>V API klicu se torej pošlje dodaten array <em><code>payByLink</code></em>, ki je napolnjen z dvema dodatnima poljema, ki sta podrobnje opisana tu.</p>
+
+<h2 id="s-7-2-1">10.2.1 Polje sendByEmail</h2>
+<p>Če trgovec želi prožiti Pay by Link API transakcije mora v API Requestu poslati (obvezna polja za API) <strong><code>"sendByEmail": false</code></strong>, in <strong><code>"email": "janez.novak@kupec.si"</code></strong>, kjer trgovec iz svoje domene/naslova pošlje kupcu mail, ki vsebuje povezavo do transakcije. Poveza do transkacije (vnosne maske) se nahaja v <strong><code>"redirectUrl"</code></strong> od koder lahko trgovec prekopira povezavo in jo vključi v mail. (primer <code>"redirectUrl"</code>: <a href="https://gateway.bankart.si/3ds/challenge/1234a567bc89def0ghij" target="_blank" rel="noopener">https://gateway.bankart.si/3ds/challenge/1234a567bc89def0ghij</a>).</p>
+<!--sample--><div class="code-sample" data-title="Pay by Link – polji payByLink in redirectUrl"><pre data-label="Izsek zahteve" data-lang="json">{
+  "customer": {
+    "email": "janez.novak@kupec.si"
+  },
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 60
+  }
+}</pre><pre data-label="Izsek odgovora" data-lang="json">{
+  "redirectUrl": "https://gateway.bankart.si/3ds/challenge/1234a567bc89def0ghij"
+}</pre></div><!--/sample-->
+<h2 id="s-7-2-2">10.2.2 expirationInMinute</h2>
+<p>Če trgovec pošlje (neobvezno polje) <strong><code>"expirationInMinute": 60</code></strong>, omeji veljavnost transakcije na 60 minut. V primeru, da vnešena vrednost presega Bankartovo privzeto vrednost 4320 minut (72ur oz. 3 dni) se transakcija omeji na 4320 minut.</p>
+<p>Dodatna dokumentacija z opisom API polje je na voljo na povezavi: <a href="https://gateway.bankart.si/documentation/apiv3?php#transaction-data-pay-by-link" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3?php#transaction-data-pay-by-link</a></p>

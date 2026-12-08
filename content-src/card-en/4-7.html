@@ -1,0 +1,29 @@
+<!--illo--><figure class="illo illo-codes"><div class="tiles c3"><div class="t ok"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b><code>respCdeCat: 1</code></b><div class="tb">Incorrect data – the customer should enter it again.</div></div><div class="t mid"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b><code>respCdeCat: 2</code></b><div class="tb">Not now – try again later. <code>retryTim</code> (0–99) and <code>retryPrd</code> (0 min · 1 h · 2 days) say when.</div></div><div class="t bad"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><b><code>respCdeCat: 3</code></b><div class="tb">Never – the card is blocked by the card scheme. Do not try again.</div></div></div><figcaption>Three decline categories and what to tell the customer on your status page (only for cards of foreign banks).</figcaption></figure><!--/illo-->
+<p>In certain cases, the merchant will also receive, in the Postback request to the Callback URL, information about the reason a particular transaction was declined. This information will be found in the field below, where "x" is the number/code that is sent:</p>
+<div class="code-sample" data-title="Callback – decline reason">
+<pre data-label="JSON" data-lang="json">"extraData": {
+  "psp:fn.respCdeCat": "x"
+}</pre>
+</div>
+<p>Based on the value in the field <em>"<code>psp:fn.respCdeCat</code>",</em> within the object <em>"<code>extraData</code>"</em>, the merchant is in certain cases required to take action, which includes an additional warning to the customer that no further transactions will be carried out on the merchant's side for a certain period, or even temporarily blocking the customer if they attempt new transactions with that card.</p>
+<p>Listed below are the codes (<em>"x"</em> in the example above), their explanations, and the corresponding actions the merchant must take in each case:</p>
+<ul>
+<li><p><strong><code>"psp:fn.respCdeCat":"1"</code></strong></p>
+<p>The transaction with the customer's entered card data was not approved, meaning that one or more of the entered details were incorrect. The customer must re-enter the correct details for the transaction to be completed successfully.</p></li>
+<li><p><strong><code>"psp:fn.respCdeCat":"2"</code></strong></p>
+<p>The transaction with the entered card data will not be approved at this time. We recommend that the customer try again later. In certain cases, depending on the status of the card, two additional fields may appear in the "extraData" object, specifying the time frame for retrying the transaction:</p>
+<ul>
+<li>first the field <strong><code>"psp:fn.retryTim"</code>,</strong> which contains a value from 0 to 99 and indicates the time, in minutes, hours, or days, that must be waited before retrying.</li>
+<li>and also the field <strong><code>"psp:fn.retryPrd"</code>,</strong> which indicates the unit of time linked to the previous field:
+<ul>
+<li><strong><code>"0"</code></strong> means minutes,</li>
+<li><strong><code>"1"</code></strong> means hours,</li>
+<li><strong><code>"2"</code></strong> means days.</li>
+</ul></li>
+</ul></li>
+<li><p><strong><code>"psp:fn.respCdeCat":"3"</code></strong></p>
+<p>The transaction with the customer's entered card data will never be approved, since the card is blocked on the card scheme's side. The customer should no longer attempt transactions with that card.</p></li>
+</ul>
+<p>For the cases listed above, the merchant must prepare appropriate error status pages containing messages that clearly reflect the meaning of each decline status.</p>
+<p>It is important to note that these decline codes will not appear for every transaction, but only in cases where the transaction was carried out with a card from one of the foreign banks.</p>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Unexpected statuses or errors: write to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> and include the transaction ID, the date and time, and the environment. All contacts: <a data-to="contacts">2.3 Contacts and support</a>.</p></div><!--/contact-->

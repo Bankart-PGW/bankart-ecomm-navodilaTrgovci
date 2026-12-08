@@ -1,0 +1,191 @@
+<!--api--><div class="apicard"><p class="api-desc">Creates a Flik payment request (P2eM). If you send an <code>alias</code>, the customer receives a push notification; otherwise the response contains a <code>redirectUrl</code>.</p><div class="ep"><span class="m post">POST</span><code>https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</code><button type="button" class="cp" data-copy="https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp">Copy</button></div><div class="facts"><span>Authentication: <b>ClientID and ClientSecret</b></span><span>Signature: <b>Hash Key</b></span><span>Format: <b>JSON</b></span><span>Environment: <b>sandbox and production</b></span></div><p class="api-h">Responses and result</p><div class="resp"><div><span class="code c2">200</span><span>With redirection – <code>redirectUrl</code> for the customer – <a data-to="6-2">4.6</a></span></div><div><span class="code c2">200</span><span>Without redirection – request sent to the alias – <a data-to="6-3">4.7</a></span></div><div><span class="code c4">4xx</span><span>Error in the request – <a data-to="errors">5.3</a></span></div></div><p class="api-h">Status flow</p><div class="sflow"><span class="">RQST</span><i>→</i><span class="ok">ACCP</span><i>or</i><span class="bad">RJCT</span><i>or</i><span class="bad">ERRR</span><i>· result on callbackUrl</i></div><div class="code-sample" data-title="Example call: requests-for-payments/rtp"><pre data-label="cURL" data-lang="bash"># Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+curl -X POST "https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp" \
+  -H "X-Request-ID: $(uuidgen)" \
+  -H "X-IBM-Client-Id: {clientId}" \
+  -H "X-IBM-Client-Secret: {clientSecret}" \
+  -H "X-State: success" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+JSON;
+$ch = curl_init("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+    'X-Request-ID: ' . bin2hex(random_bytes(16)),
+    'X-IBM-Client-Id: ' . $clientId,
+    'X-IBM-Client-Secret: ' . $clientSecret,
+    'X-State: ' . 'success',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+const body = {
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+};
+const res = await fetch(`https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Request-ID': crypto.randomUUID(),
+    'X-IBM-Client-Id': clientId,
+    'X-IBM-Client-Secret': clientSecret,
+    'X-State': 'success',
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+String body = """
+  {
+    "merchantTransactionId": "flik-0001",
+    "paymentIdentification": {
+      "instructionId": "my-instruction-0001"
+    },
+    "amount": 10,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Ref Number Merchant 1",
+    "alias": "0038630717166",
+    "customField": { },
+    "callbackData": {
+      "successUrl": "https://example.com/redirect/success",
+      "errorUrl": "https://example.com/redirect/error",
+      "cancelUrl": "https://example.com/redirect/cancel",
+      "callbackUrl": "https://example.com/redirect/callback"
+    }
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp"))
+    .header("Content-Type", "application/json")
+    .header("X-Request-ID", UUID.randomUUID().toString())
+    .header("X-IBM-Client-Id", clientId)
+    .header("X-IBM-Client-Secret", clientSecret)
+    .header("X-State", "success")
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp");
+request.Headers.Add("X-Request-ID", Guid.NewGuid().ToString());
+request.Headers.Add("X-IBM-Client-Id", clientId);
+request.Headers.Add("X-IBM-Client-Secret", clientSecret);
+request.Headers.Add("X-State", "success");
+var body = """
+{
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>The payment request is sent to the following endpoint:</p>
+<p><code>POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</code></p>
+<p>Example call content:</p>
+<div class="code-sample" data-title="Initial API call">
+<pre data-label="Endpoint" data-lang="http">POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</pre>
+<pre data-label="Request" data-lang="json">{
+    "merchantTransactionId": "{{merchantTransactionId}}",
+    "paymentIdentification": {
+        "instructionId": "my-instruction-111d5651"
+    },
+    "amount": 10,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Ref Number Merchant 1",
+    "alias": "0038630717166",
+    "customField": { },
+    "callbackData": {
+        "successUrl": "https://example.com/redirect/success",
+        "errorUrl": "https://example.com/redirect/error",
+        "cancelUrl": "https://example.com/redirect/cancel",
+        "callbackUrl": "https://example.com/redirect/callback"
+    }
+}</pre>
+</div>
+<p><strong>Content guidelines for submitting key data:</strong></p>
+<table>
+<thead>
+<tr><th>Field</th><th>Type</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transaction ID assigned by the merchant.</td></tr>
+<tr><td><code>instructionId</code></td><td>string</td><td>The payment instruction ID within the <code>paymentIdentification</code> object; assigned by the merchant.</td></tr>
+<tr><td><code>amount</code></td><td>number</td><td>The amount. Use a decimal point, with a maximum of two decimal places.</td></tr>
+<tr><td><code>currency</code></td><td>string</td><td>The currency is always EUR.</td></tr>
+<tr><td><code>purposeCode</code></td><td>string</td><td>The purpose of the payment per the ISO 20022 standard (e.g. <code>OTHR</code> for general purpose).</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>The message shown to the customer in the Flik application. It is also visible as the transaction description on bank statements.</td></tr>
+<tr><td><code>alias</code></td><td>string</td><td>The payer’s contact detail. If the merchant does not send it, they receive in the response a Redirect URL to which they redirect the customer to enter their alias.</td></tr>
+<tr><td><code>customField</code></td><td>object</td><td>For standard P2eM payments this field is freely structured – if you do not need it, send an empty object <code>{ }</code>. For consents and Flik Express payments (<a data-to="9-1">chapter 9</a>), certain keys are expected within this field by agreement (<code>loyaltyId</code>, <code>consentId</code>).</td></tr>
+<tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. This data is mandatory in every call.</td></tr>
+</tbody>
+</table>

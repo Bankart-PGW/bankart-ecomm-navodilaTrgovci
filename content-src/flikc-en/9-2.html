@@ -1,0 +1,19 @@
+<p>Exceptions can significantly improve the user experience. Below we describe two implementation scenarios that we consider having the greatest potential.</p>
+
+<h2 id="s-9-2-1">9.2.1 Payment with a loyalty card at a physical point of sale</h2>
+<p>Linking a loyalty card with Flik exceptions brings benefits for both merchants and customers. When paying at a physical or online terminal, the customer can simultaneously benefit from loyalty rewards and make a secure payment via the Flik system, reducing the number of steps in the purchase.</p>
+<p>The merchant also benefits from the advantages of P2eM and P2M RTP payments – instant transfer of funds and a lower likelihood of abuse and chargebacks.</p>
+<p>Envisaged user experience at the point of sale:</p>
+<ol>
+<li>The customer presents their loyalty card at the checkout, which they previously linked to their Flik account.</li>
+<li>When choosing the payment method, they select payment with the loyalty card, or the system automatically recognizes this type of user.</li>
+<li>A push notification appears on the payer’s mobile device.</li>
+<li>When the payer logs into the application, they see the payment request, which they can confirm or reject within its validity period (90 seconds).</li>
+<li>If the payer already has an exception established for this merchant, steps 3 and 4 are skipped and the payment is executed immediately; the user only receives a notification of the completed payment.</li>
+</ol>
+<figure><img src="img/flikc-en/p33-1.png" alt="Three phone screens (in Slovenian): a push notification of a payment request, the Flik payment confirmation screen with a countdown and Reject/Confirm buttons, and the »payment executed« screen" loading="lazy"><figcaption>Example of a confirmed request.</figcaption></figure>
+<figure><img src="img/flikc-en/p33-2.png" alt="Two phone screens (in Slovenian): a »payment rejected« screen with a red cross and a »time expired« screen with an hourglass" loading="lazy"><figcaption>Example of a rejected or expired request.</figcaption></figure>
+
+<h2 id="s-9-2-2">9.2.2 Recurring payments</h2>
+<p>Recurring payments in connection with P2eM payments bring several advantages: automation reduces the administrative burden for customers and merchants, while also ensuring timely and reliable settlement of obligations and reducing the risk of late or missed payments. This is particularly important for services based on subscriptions or regular monthly charges – for example, monthly gym subscriptions, insurance, or regular membership fees.</p>
+<p>When a customer takes out a monthly subscription for a service, they are informed of the option to create a recurring Flik payment. If they agree, a request to create the recurring payment is sent in the background, which the customer confirms in their Flik application. For all subsequent payments, the merchant sends the request together with the identifier for exceptions and recurring payments, along with a reference to the creation request.</p>

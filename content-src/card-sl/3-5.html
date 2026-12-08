@@ -1,0 +1,409 @@
+<p>Trgovec se z banko dogovori in v pogodbi določi, katere vrste transakcij želi uporabljati. Nato implementira in testira le tiste transakcije, ki so mu jih banka odobrila v skladu s predhodnim dogovorom.</p>
+
+<h2 id="s-3-5-1">4.3.1 Osnovni tipi podprtih transakcij</h2>
+<ul>
+  <li><p><strong><u>DEBIT (normalni spletni nakup):</u></strong></p>
+    <p>Ta tip eno-fazne transakcije običajno uporabljajo trgovci, ki prodajajo digitalno blago, vstopnice in druge predmete, ki so strankam na voljo takoj po zaključku plačila. Trgovec ne more razveljaviti teh (končnih) avtorizacij zneskov, ki so označene, da se na koncu dneva vključijo v obdelavo obračuna in poravnave.</p>
+  </li>
+  <li><p><strong><u>REFUND (vračilo denarja za spletni nakup):</u></strong></p>
+    <p>Če trgovec želi narediti vračilo plačanega zneska, zaradi nezadovoljstva stranke ali drugih težav, mora sprožiti ta tip transakcije. Refund transakcije morajo vedno imeti referenco na finančno transakcijo (nakup oz. debit, zajem oz. capture) in ne morajo presegati zneska prvotne transakcije.</p>
+    <p><u>DEBIT + REFUND shema:</u></p>
+    <figure><img src="img/card-sl/p09-1.png" alt="Shema DEBIT → REFUND z opisom in primeri obeh tipov transakcij" loading="lazy"><figcaption>Slika 2: Prikaz poteka DEBIT+REFUND flowa</figcaption></figure>
+  </li>
+  <li><p><strong><u>PREAUTHORIZE + CAPTURE in VOID + REFUND (predavtorizacija + zajem zneska in preklic nakupa):</u></strong></p>
+    <p>Trgovec, ki prodaja fizično blago, bo morda želel najprej preveriti zalogo, preden potrdi plačilo. Če trgovec ugotovi, da ne more izpolniti naročila, lahko razveljavi avtorizacijo in sprosti rezervirana sredstva na računu imetnika kartice (izvede VOID). Zato temu pravimo dvo-fazna transakcija.</p>
+    <p>Transakcija je tako razdeljena na dva dela, (pred)avtorizacijo in kasnejši ukaz CAPTURE (zajem), ki pokaže, da je treba transakcijo vključiti v obdelavo obračuna in poravnave na koncu dneva. Zajem je treba izvesti v enem tednu (odvisno od kartične sheme), da se izognete večjemu tveganju povratnih bremenitev. Ko je transakcija zajeta, je ni mogoče razveljaviti, vendar je mogoče izvesti REFUND (vračilo denarja). Če se naredi delni zajem, je potrebno za preostali del zneska naredit VOID, da se prvotna predavtorizacija zapre in kupec dobi preostanek zneska, ki ga je plačal.</p>
+    <p><u>PREAUTHORIZE + CAPTURE/VOID + REFUND shema:</u></p>
+    <figure><img src="img/card-sl/p10-1.png" alt="Shema PREAUTHORIZATION → VOID ali CAPTURE → REFUND z opisi in primeri" loading="lazy"><figcaption>Slika 3: Prikaz poteka PREAUTH+VOID/CAPTURE flowa</figcaption></figure>
+  </li>
+</ul>
+
+<h2 id="s-3-5-2">4.3.2 Tipi podprtih transakcij z možnostjo hranjenja kartice</h2>
+<p>Ti tipi transakcij trgovcem omogočajo, da ponovno uporabijo podatke o kartici za prihodnje transakcije (tako imenovani COF oz. Card on File), ne da bi od imetnika kartice zahtevali, da ponovno vnese številko kartice in datum poteka veljavnosti. Obe transakciji se obvezno začneta s strani imetnika kartice, pri čemer imetnik kartice ob vpisu podatkov izvede močno avtentikacijo. Trgovec mora z banko najprej podpisati pogodbo, s katero mu banka sploh omogoča možnost izvedbe transakcij s shranjeno kartico. Šele ko je urejen pravno formalni del, trgovec lahko označuje, testira ter ponuja transakcije s shranjeno kartico.</p>
+<ul>
+  <li><p><strong><u>IMETNIK KARTICE SPROŽI TRANSAKCIJO (<em>CARDHOLDER INITIATED TRANSACTIONS oz. CIT</em>):</u></strong></p>
+    <p>Trgovec imetniku kartice ponuja plačilo s shranjeno kartico. Trgovec prejme maskiran PAN v prvotni transakciji, ko je bila kartica shranjena, in jo lahko uporabi za prikaz ter ponudi shranjene plačilne poverilnice imetniku kartice.</p>
+    <p>Te transakcije so enake kot običajne transakcije, le da imetnik kartice pri nadaljnjih transakcijah ne vnese številke kartice ročno, ampak jo pridobi iz sistema varnega shranjevanja. Imetnik kartice je pri prvotni transakciji pozvan k preverjanju pristnosti (avtentikaciji) preko EMV 3DS, kot pri vsakem drugem spletnem nakupu.</p>
+  </li>
+  <li><p><strong><u>TRGOVEC SPROŽI TRANSAKCIJO (<em>MERCHANT INITIATED TRANSACTIONS oz. MIT</em>):</u></strong></p>
+    <p>V kontekstu e-trgovine so tukaj mišljene ponovljene (RECURRING) transakcije, npr. periodično zaračunavanje naročnine za revije. Pri reccuring transakcijah je znesek vsakokrat enak.</p>
+    <p>Druga vrsta MIT transakcij so nenačrtovane Card on File transakcije (UNSCHEDULED COF), kar pomeni neperiodična plačila, ki se privzeto izvedejo z variabilnim zneskom, razen če trgovec pošlje v sporočilu dodaten indikator za zahtevo enakega zneska.</p>
+  </li>
+</ul>
+<figure><img src="img/card-sl/p10-2.png" alt="Shema delitve ponavljajočih se plačil na RECURRING transakcije in UNSCHEDULED COF" loading="lazy"><figcaption>Slika 4: Shema delitve ponavlajočih se plačil</figcaption></figure>
+
+<h2 id="s-3-5-3">4.3.3 Shranjevanje kartice</h2>
+<p>Kartica se lahko shrani na več načinov:</p>
+<ul>
+  <li><p><strong><u>REGISTER (shranjevanje kartice brez nakupa):</u></strong></p>
+    <p>Kupec vnese podatke o kartici na spletno trgovino, ki ponuja možnost shranjevanja kartice. Najprej se izvede avtentikacija kupca, nato pa se pošlje zahteva za potrditev aktivnosti kartice izdajatelju kartice. Po potrditvi se shrani referenca te transakcije za nadaljnjo uporabo kartice.</p>
+  </li>
+  <li><p><strong><u>DEBIT z »withRegister« flagom (normalni spletni nakup z dodatnim indikatorjem):</u></strong></p>
+    <p>Klasični spletni nakup, kjer stranka izbere, da bi ob plačilu rada še shranila kartico za nadaljnje nakupe. Stranka se mora avtenticirati, podatki o kartici pa se shranijo na Bankartov Payment Gateway, kot se shrani tudi referenca na to prvo transakcijo.</p>
+  </li>
+  <li><p><strong><u>PREAUTHORIZE z »with Register« flagom (predavtorizacija z dodatnim indikatorjem):</u></strong></p>
+    <p>Trgovec, ki prodaja fizično blago, bo morda želel najprej preveriti zalogo, preden potrdi plačilo. Stranka ob vnosu podatkov o kartici izbere še opcijo, da bi rada shranila izbrano kartico za nadaljnje nakupe. Stranka se mora avtenticirati, podatki o kartici in referenca na prvo transakcijo pa se shranijo na Bankartov Payment Gateway.</p>
+  </li>
+  <li><p><strong><u>DEREGISTER (odstranjevanje shranjene kartice)</u></strong></p>
+    <p>To transakcijo lahko izvede ali trgovec ali stranka. S tem tipom transakcije se odstrani že shranjeno kartico pri nekem trgovcu. Stranka lahko odstrani kartico, če kartice pri trgovcu ne želi več uporabljati, trgovec pa jo odstrani v primeru, da stranka shrani novo kartico brez da bi staro, ki je ne uporablja več, izbrisala. Trgovec je odgovoren za izbris vseh podatkov o karticah, ki jih ne potrebuje več (tudi v primeru prenehanja poslovanja). Za izvedbo te transakcije, mora biti znotraj API klica poslana referenca na prvo transakcijo v seriji (polje reference UUID, ki je omenjeno v naslednjem podpoglavju).</p>
+  </li>
+</ul>
+<figure><img src="img/card-sl/p11-1.png" alt="Pregled načinov shranjevanja kartice: PREAUTHORIZATION + with register, DEBIT + with register in REGISTER, z opisi in primeri" loading="lazy"></figure>
+<p>V nadaljevanju je prikazano, kako morajo biti označeni posamezni tipi transakcij, ki imajo možnost hranjenja kartice (CoF , MiT in pa recurring). Priložene so tako tabele, ki označujejo glavne indikatorje, kot tudi primeri JSON klicev.</p>
+
+<h3 id="s-3-5-3-1">4.3.3.1 Označevanje CoF (Card on File) transakcij:</h3>
+<table>
+  <caption>Slika 5: Tabela z indikatorji za CoF transakcije</caption>
+  <thead>
+    <tr><th>JSON</th><th colspan="2">INITIAL - AMT 0</th><th>INITIAL - AMT &lt;&gt;0</th><th>SUBSEQUENT</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Type</th><td colspan="2"><strong>COF</strong></td><td>COF</td><td>CIT-COF</td></tr>
+    <tr><th scope="row">Card number</th><td colspan="2">enter</td><td>enter</td><td>stored</td></tr>
+    <tr><th scope="row"><code>transaction Type</code></th><td>REGISTER</td><td>PREAUTHORIZE</td><td>PREAUTHORIZE/DEBIT</td><td>PREAUT/DEBIT</td></tr>
+    <tr><th scope="row"><code>transactionIndicator</code></th><td>\</td><td>SINGLE</td><td>SINGLE</td><td>CARDONFILE</td></tr>
+    <tr><th scope="row"><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>\</td><td>\</td><td>UUID(register)</td></tr>
+    <tr><th scope="row"><code>withRegister</code></th><td>\</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+    <tr><th scope="row"><code>authenticationIndicator</code></th><td>\</td><td>04</td><td>04</td><td>\</td></tr>
+    <tr><th scope="row"><code>recurringFrequency</code></th><td>\</td><td>\</td><td>\</td><td>\</td></tr>
+    <tr><th scope="row"><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>\</td></tr>
+  </tbody>
+</table>
+<p><em><code>authenticationIndicator</code>, <code>recurringFrequency</code> in <code>challengeIndicator</code> se pošljejo v <code>ThreeDSecureData</code></em></p>
+<p>Znotraj CoF transakcij imamo 3 vrste možnih izvedb teh transakcij:</p>
+<ul>
+  <li><p><strong><u>Začetna (Initial)</u></strong><u>, kjer je znesek enak 0:</u></p>
+    <p>Gre za transakcijo sproženo s strani kupca (CIT), kjer je potrebno vnesti podatke o kartici.</p>
+    <ul>
+      <li>V polju »<em>transaction Type</em>« je potrebno transakcijo označit kot REGISTER, s čimer se kartico samo shranjuje. Lahko pa se izbere tudi PREAUTHORIZE, kjer indikatorji potem razlikujejo od REGISTER transakcije</li>
+      <li>V primeru REGISTER transakcije je polje »withRegister« prazno. V primeru uporabe PREAUTHORIZE transakcije pa je vrednost v polju »withRegister« TRUE.</li>
+      <li>Polje »<em>authenticationIndicator</em>« se pri PREAUTHORIZE transakciji nastavi na 04. V primeru REGISTER se polje pusti prazno. Vrednost »04« pomeni, da se kartica samo dodaja, brez vzpostavitve recurring/MIT serije.</li>
+      <li>Polje »<em>challengeIndicator</em>« se polni z vrednostjo »04«, kar pomeni, da je ob vsaki začetni transakciji iz strani kartičnih shem zahtevana močna avtentikacija (SCA).</li>
+      <li>Ostalih zgoraj označenih polj, ni potrebno napolniti.</li>
+    </ul>
+  </li>
+  <li><p><strong><u>Začetna (Initial)</u></strong><u>, kjer je znesek različen od 0:</u></p>
+    <p>Gre za transakcijo sproženo s strani kupca (CIT), kjer je potrebno vnesti podatke o kartici.</p>
+    <ul>
+      <li>Polje »<em>transaction Type</em>« se označi kot DEBIT oz. PREAUTHORIZE odvisno od tega, kateri tip transakcije trgovec podpira oz. želi izvesti.</li>
+      <li>V polju »<em>transaction Indicator</em>« je transakcijo potrebno označiti s SINGLE. S tem se ve da se ve, da gre za samostojno transakcijo oz. nakup (serija se ne vzpostavi), obenem se pa se tudi shranjuje podatke o kartici. To se označi v polju »<em>withRegister</em>« z vrednostjo TRUE.</li>
+      <li>Polje »<em>authenticationIndicator</em>« se pri tej vrsti izvedbe transakcije nastavi na 04, saj je vezano na polje »<em>transaction Type</em>«.</li>
+      <li>Polje »<em>challengeIndicator</em>« se polni z vrednostjo »04«, kar pomeni, da je ob vsaki začetni transakciji iz strani kartičnih shem zahtevana močna avtentikacija (SCA).</li>
+      <li>Ostalih zgoraj označenih polj ni potrebno napolniti.</li>
+    </ul>
+  </li>
+  <li><p><strong><u>Nadaljnje (Subsequent)</u></strong><u> transakcije s shranjeno kartico</u>:</p>
+    <p>Gre za transakcijo sproženo s strani kupca (CIT), kjer uporabi že prej shranjeno kartico.</p>
+    <ul>
+      <li>V polju »<em>transaction Type</em>« je potrebno transakcijo označiti kot DEBIT oz. PREAUTHORIZE odvisno od tega, kateri tip transakcije trgovec podpira oz. želi izvesti.</li>
+      <li>V polju »<em>transaction Indicator</em>« je transakcijo potrebno označiti s CARDONFILE, s tem se ve, da gre za nadaljnjo transakcijo, ki pa je vezana na prvo.
+        <ul>
+          <li>Zato je potrebno polje »<em>referenceTransactionId</em>« napolniti z UUID (enkratnim indikatorjem) Register oz. začetne transakcije, ker sistem tako ve, da je bila močna avtentikacija opravljena že pri prvi transakciji in je tu ni potrebno izvajat.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<p>Primer kode za INITIAL (prve) transakcije, v JSON formatu:</p>
+<div class="code-sample" data-title="CoF – INITIAL (prva) transakcija">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
+  "extraData": {
+    "userField1": "00",
+  },
+  "threeDSecureData":{
+    "authenticationIndicator":"04"
+  }
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "SINGLE",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Primer kode za SUBSEQUENT (naslednje) transakcije, v JSON formatu:</p>
+<div class="code-sample" data-title="CoF – SUBSEQUENT (naslednja) transakcija">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624ebfa95f6d9",
+  "extraData": {
+    "userField1": "00"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "a4189ed3a0ea2546826a",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": false,
+  "transactionIndicator": "CARDONFILE",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+
+<h3 id="s-3-5-3-2">4.3.3.2 Označevanje MIT (Merchant Initiated Transactions) transakcij:</h3>
+<table>
+  <caption>Slika 6: Tabela z inidikatorji za MIT transakcije</caption>
+  <thead>
+    <tr><th>JSON</th><th colspan="2">INITIAL - AMT 0</th><th colspan="2">INITIAL</th><th>SUBSEQUENT</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Type</th><td colspan="2"><strong>MIT</strong> establish</td><td colspan="2"><strong>MIT</strong> establish</td><td><strong>MIT</strong></td></tr>
+    <tr><th scope="row">Card number</th><td>enter</td><td>stored</td><td>enter</td><td>stored</td><td>stored</td></tr>
+    <tr><th scope="row"><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTH or DEBIT</td><td>DEBIT</td></tr>
+    <tr><th scope="row"><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>CARDONFILE-MIT</td></tr>
+    <tr><th scope="row"><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
+    <tr><th scope="row"><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+    <tr><th scope="row"><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
+    <tr><th scope="row"><code>recurringFrequency</code></th><td>1</td><td>1</td><td>1</td><td>1</td><td>\</td></tr>
+    <tr><th scope="row"><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
+  </tbody>
+</table>
+<p><em><code>authenticationIndicator</code>, <code>recurringFrequency</code> in <code>challengeIndicator</code> se pošljejo v <code>ThreeDSecureData</code></em></p>
+<p>Znotraj MIT transakcij imamo 3 vrste možnih izvedb teh transakcij:</p>
+<ul>
+  <li><p><strong><u>Začetna (Initial)</u></strong><u>, kjer je znesek enak 0 – MIT establish:</u></p>
+    <p>S to transakcijo trgovec pridobi soglasje za proženje nadaljnih transakcij brez kupčeve prisotnosti. Gre za transakcijo, sproženo s strani trgovca (MIT), kjer je potrebno vnesti podatke o kartici ali pa je kartica že shranjena z Register transakcijo od prej. V obeh primerih se polja polni enako.</p>
+    <ul>
+      <li>V polju »<em>transaction Type</em>« se transakcijo označi z PREAUTHORIZE.</li>
+      <li>V polju »<em>transactionIndicator</em>« je potrebno transakcijo označiti z INITIAL, saj gre za prvo transakcijo v seriji.</li>
+      <li>Polje »<em>withRegister</em>« označimo s TRUE, kar pomeni, da se kartica hrani za kasnejša plačila.</li>
+      <li>Polje »<em>authenticationIndicator</em>« se pri tej vrsti izvedbe transakcije avtomatsko nastavi na 02, saj je vezano na polje »<em>transaction Type</em>«. Vrednost »02« pomeni, da se kartica ob vzpostavitvi MIT serije tudi shranjuje.</li>
+      <li>Polje »<em>recurringFrequency</em>« se privzeto polni z vrednostjo »1«, ker po strogih pravilih kartičnih shem ne gre za recurring transakcijo, saj je pri MIT transakcijah znesek vsak mesec lahko različen. Tu se lahko vnese željeno število plačil v seriji.</li>
+      <li>Če gre za transakcijo, ko je kartica že shranjena, je potrebno uporabiti še polje »<em>referenceTransactionId</em>« in ga napolniti z UUID (enkratnim indikatorjem) Register oz. začetne transakcije v seriji, saj sistem tako ve, da je bila močna avtentikacija opravljena že pri prvi transakciji in je tu ni potrebno izvajati.</li>
+      <li>Polje »<em>challengeIndicator</em>« se polni z vrednostjo »04«, kar pomeni, da je ob vsaki začetni transakciji iz strani kartičnih shem zahtevana močna avtentikacija (SCA).</li>
+    </ul>
+  </li>
+  <li><p><strong><u>Začetna (Initial)</u></strong><u>, kjer je znesek različen od 0 – MIT establish:</u></p>
+    <p>Gre za transakcijo, sproženo s strani trgovca (MIT), kjer je ali potrebno vnesti podatke o kartici ali pa je kartica že shranjena z Register transakcijo od prej.</p>
+    <p>V obeh primerih se naslednja polja polni enako.</p>
+    <ul>
+      <li>S to transakcijo se vzpostavi serija MIT transakcij in se hkrati dejansko opravi tudi nakup dobrin, zato se polje »<em>transaction Type</em>« označi kot DEBIT oz. PREAUTHORIZE, odvisno od tega, kateri tip transakcije trgovec podpira oz. želi izvesti.</li>
+    </ul>
+    <p>Za ostala polja veljajo enaka pravila, kot pri začetni transakciji, kjer je znesek 0.</p>
+  </li>
+  <li><p><strong><u>Nadaljnje (Subsequent)</u></strong><u> MIT transakcije:</u></p>
+    <p>Gre za transakcijo, sproženo s strani trgovca (MIT), kjer uporabi že prej shranjeno kartico.</p>
+    <ul>
+      <li>Polje »<em>transaction Type</em>« se označi z DEBIT, ker gre za enofazno transakcijo.</li>
+      <li>V polju »<em>transaction Indicator</em>« je transakcijo potrebno označiti s CARDONFILE-MIT, s tem se ve, da gre za nadaljnjo transakcijo, ki pa je vezana na prvo.
+        <ul>
+          <li>Zato je potrebno polje »<em>referenceTransactionId</em>« napolniti z UUID (enkratnim indikatorjem) Initial oz. začetne transakcije, ker sistem tako ve, da je bila močna avtentikacija opravljena že pri prvi transakciji in je tu ni potrebno izvajat.</li>
+        </ul>
+      </li>
+      <li>Ostalih zgoraj označenih polj ni potrebno napolniti.</li>
+    </ul>
+  </li>
+</ul>
+<p>Primer kode za INITIAL (prve) transakcije v JSON formatu:</p>
+<div class="code-sample" data-title="MIT – INITIAL (prva) transakcija">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9146f6bf",
+  "extraData": {
+    "userField1": "00",
+  }
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "1"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Primer kode za SUBSEQUENT (naslednje) transakcije, v JSON formatu:</p>
+<div class="code-sample" data-title="MIT – SUBSEQUENT (naslednja) transakcija">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624ebdc06bed2",
+  "extraData": {
+    "userField1": "00"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "2a06c2a09b69c8eced14",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": false,
+  "transactionIndicator": "CARDONFILE-MERCHANT-INITIATED",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+
+<h3 id="s-3-5-3-3">4.3.3.3 Označevanje Recurring transakcij:</h3>
+<table>
+  <caption>Slika 7: Tabela z indikatorji za Recurring transakcije</caption>
+  <thead>
+    <tr><th>JSON</th><th colspan="2">INITIAL - AMT 0</th><th colspan="2">INITIAL</th><th>SUBSEQUENT</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Type</th><td colspan="2"><strong>RECURRING</strong> establish</td><td colspan="2"><strong>RECURRING</strong> establish</td><td><strong>RECURRING</strong></td></tr>
+    <tr><th scope="row">Card number</th><td>enter</td><td>stored</td><td>enter</td><td>stored</td><td>stored</td></tr>
+    <tr><th scope="row"><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTHORIZE or DEBIT</td><td>DEBIT</td></tr>
+    <tr><th scope="row"><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>RECURRING</td></tr>
+    <tr><th scope="row"><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
+    <tr><th scope="row"><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+    <tr><th scope="row"><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
+    <tr><th scope="row"><code>recurringFrequency</code></th><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>\</td></tr>
+    <tr><th scope="row"><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
+  </tbody>
+</table>
+<p><em><code>authenticationIndicator</code>, <code>recurringFrequency</code> in <code>challengeIndicator</code> se pošljejo v <code>ThreeDSecureData</code></em></p>
+<p>Znotraj Recurring transakcij imamo zopet 3 vrste možnih izvedb teh transakcij:</p>
+<ul>
+  <li><p><strong><u>Začetna (Initial)</u></strong><u>, kjer je znesek enak 0 – Recurring establish:</u></p>
+    <p>S to transakcijo se vzpostavi serija MIT transakcij. Gre za transakcijo, sproženo s strani trgovca (MIT), kjer je potrebno vnesti podatke o kartici ali pa je kartica že shranjena z Register transakcijo od prej.</p>
+    <p>V obeh primerih se naslednja polja polni enako.</p>
+    <ul>
+      <li>V polju »<em>transaction Type</em>« se transakcijo označi z PREAUTHORIZE.</li>
+      <li>V polju »<em>transactionIndicator</em>« je potrebno transakcijo označit z INITIAL, ker gre za prvo transakcijo v seriji.</li>
+      <li>Polje »<em>withRegister</em>« označimo z TRUE, kar pomeni, da se kartica hrani.</li>
+      <li>Polje »<em>authenticationIndicator</em>« se pri tej vrsti izvedbe transakcije avtomatsko nastavi na 02, saj je vezano na polje »<em>transaction Type</em>«. Vrednost »02« pomeni, da se kartica, ob vzpostavitvi MIT serije, tudi shranjuje.</li>
+      <li>Polje »<em>recurringFrequency</em>« se privzeto polni z vrednostjo različno od 1 oziroma s številom transakcij, ki bodo v tej seriji izvedene. Tu se lahko vnese željeno število plačil v seriji.</li>
+      <li>Če gre za transakcijo, ko je kartica že shranjena, je potrebno uporabiti še polje »<em>referenceTransactionId</em>« in ga napolniti z UUID (enkratnim indikatorjem) Register oz. začetne transakcije v seriji, ker sistem tako ve, da je bila močna avtentikacija opravljena že pri prvi transakciji in je tu ni potrebno izvajat.</li>
+      <li>Polje »<em>challengeIndicator</em>« se polni z vrednostjo »04«, kar pomeni, da je ob vsaki začetni transakciji iz strani kartičnih shem zahtevana močna avtentikacija (SCA).</li>
+    </ul>
+  </li>
+  <li><p><strong><u>Začetna (Initial)</u></strong><u>, kjer je znesek različen od 0 – Recurring establish:</u></p>
+    <p>Gre za transakcijo, sproženo s strani trgovca (MIT), kjer je ali potrebno vnesti podatke o kartici ali pa je kartica že shranjena z Register transakcijo od prej.</p>
+    <p>V obeh primerih se naslednja polja polni enako.</p>
+    <ul>
+      <li>S to transakcijo se vzpostavi serija MIT transakcij in se hkrati dejansko opravi tudi nakup dobrin, zato se polje »<em>transaction Type</em>« označi kot DEBIT oz. PREAUTHORIZE, odvisno od tega, kateri tip transakcije trgovec podpira oz. želi izvesti.</li>
+    </ul>
+    <p>Za ostala polja veljajo enaka pravila kot pri začetni transakciji, kjer je znesek 0.</p>
+  </li>
+  <li><p><strong><u>Nadaljnje (Subsequent)</u></strong><u> Recurring transakcije:</u></p>
+    <p>Gre za transakcijo, sproženo s strani trgovca (MIT), kjer uporabi že prej shranjeno kartico.</p>
+    <ul>
+      <li>Polje »<em>transaction Type</em>« se označi z DEBIT, ker gre za enofazno transakcijo.</li>
+      <li>V polju »<em>transaction Indicator</em>« je transakcijo potrebno označiti z RECURRING, s tem se ve, da gre za nadaljnjo transakcijo, ki pa je vezana na prvo.
+        <ul>
+          <li>Zato je potrebno polje »<em>referenceTransactionId</em>« napolniti z UUID (enkratnim indikatorjem) Initial oz. začetne transakcije, ker sistem tako ve, da je bila močna avtentikacija opravljena že pri prvi transakciji in je tu ni potrebno izvajati.</li>
+        </ul>
+      </li>
+      <li>Ostalih zgoraj označenih polj, ni potrebno napolniti</li>
+    </ul>
+  </li>
+</ul>
+<p>Primer kode za INITIAL (prve) transakcije, v JSON formatu.</p>
+<div class="code-sample" data-title="Recurring – INITIAL (prva) transakcija">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9951e2ac",
+  "extraData": {
+    "userField1": "05",
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "2"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Primer kode za SUBSEQUENT (naslednje) transakcije, v JSON formatu:</p>
+<div class="code-sample" data-title="Recurring – SUBSEQUENT (naslednja) transakcija">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624ebf19af16d",
+  "extraData": {
+    "userField1": "00"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "4a58b83ad5794fa66041",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "Par čevljev",
+  "withRegister": false,
+  "transactionIndicator": "RECURRING",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"</pre>
+</div>

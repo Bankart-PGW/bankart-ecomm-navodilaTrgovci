@@ -1,0 +1,10 @@
+<p>Na <code>callbackUrl</code>, ki ga je trgovec posredoval v inicialnem API klicu, Flik Connect pošlje odgovor o uspešnosti plačila:</p>
+<div class="code-sample" data-title="Rezultat plačila (callback)">
+<pre data-label="Callback" data-lang="json">{
+  "transactionId": "546545",
+  "transactionStatus": "ACCP",
+  "statusTimestamp": "2025-11-06T13:30:21.124+01:00"
+}</pre>
+</div>
+<p>Flik Connect prvi poskus posredovanja odgovora na callback naslov izvede še pred preusmeritvijo kupca na trgovčevo stran (<code>success</code>/<code>error</code>/<code>cancelUrl</code>). Če potrditev rezultata ni uspešna, Flik Connect status plačila periodično ponovno pošilja na callback naslov.</p>
+<p>Odgovor je mogoče povezati z izvirnim zahtevkom na podlagi vrednosti <code>transactionId</code> in <code>merchantTransactionId</code>, ki ju je trgovec prejel v odgovoru na inicialni klic. Prejeti callback vsebuje tudi glavo <code>X-Signature</code>, s katero je mogoče preveriti, da klic dejansko prihaja od Flik Connecta.</p>

@@ -1,0 +1,33 @@
+<!--illo--><figure class="illo illo-codes"><div class="tiles c3"><div class="t ok"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b><code>respCdeCat: 1</code></b><div class="tb">Napačni podatki – kupec naj jih vnese ponovno.</div></div><div class="t mid"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b><code>respCdeCat: 2</code></b><div class="tb">Trenutno ne – poskusite kasneje. Kdaj, povesta <code>retryTim</code> (0–99) in <code>retryPrd</code> (0 min · 1 h · 2 dni).</div></div><div class="t bad"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><b><code>respCdeCat: 3</code></b><div class="tb">Nikoli – kartica je blokirana pri kartični shemi. Ne poskušajte znova.</div></div></div><figcaption>Tri kategorije zavrnitev in kaj naj na statusni strani sporočite kupcu (samo pri karticah tujih bank).</figcaption></figure><!--/illo-->
+<p>V določenih primerih bo trgovec v Postback zahtevi na Callback URL prejel tudi podatek o razlogu, zakaj je bila določena transakcija zavrnjena. Ta podatek se bo nahajal v spodnjem polju, kjer je "x" številka/koda, ki se pošlje:</p>
+<div class="code-sample" data-title="Razlog zavrnitve v callbacku">
+<pre data-label="Callback" data-lang="json">"extraData": {
+  "psp:fn.respCdeCat": "x"
+}</pre>
+</div>
+<p>Na podlagi vrednosti v polju <code>"psp:fn.respCdeCat"</code>, znotraj objekta <code>"extraData"</code> je trgovec v določenih primerih dolžan ukrepati, kar vključuje dodatno opozorilo stranki, da za določeno obdobje ne izvaja več transakcij na njegovi strani, ali pa jo celo začasno blokira, če s to kartico poskusi izvesti nove transakcije.</p>
+<p>Spodaj so navedene kode (<em>"x"</em> v zgornjem primeru), njihove razlage ter ustrezni ukrepi, ki jih mora trgovec sprejeti v posameznih primerih:</p>
+<ul>
+  <li><p><strong><code>"psp:fn.respCdeCat":"1"</code></strong></p>
+    <p>Transakcija z vnešenimi kartičnimi podatki kupca ni bila odobrena, kar pomeni, da je bil vnesen en ali več napačnih podatkov. Kupec mora ponovno vnesti pravilne podatke, da bi lahko transakcija uspešno stekla.</p>
+  </li>
+  <li><p><strong><code>"psp:fn.respCdeCat":"2"</code></strong></p>
+    <p>Transakcija z vnešenimi kartičnimi podatki trenutno ne bo odobrena. Priporočamo, da kupec poskusi kasneje. V določenih primerih, odvisno od statusa kartice, se lahko v objektu <code>"extraData"</code> pojavita dve dodatni polji, ki določata časovni okvir za ponovni poskus transakcije:</p>
+    <ul>
+      <li>najprej polje <strong><code>"psp:fn.retryTim"</code>,</strong> ki vsebuje vrednost od 0 do 99 in označuje čas v minutah, urah ali dnevih, ki ga je potrebno počakati pred ponovnim poskusom.</li>
+      <li>in še polje <strong><code>"psp:fn.retryPrd"</code>,</strong> ki označuje enoto časa, vezano na prejšnje polje:
+        <ul>
+          <li><strong><code>"0"</code></strong> pomeni minute,</li>
+          <li><strong><code>"1"</code></strong> pomeni ure,</li>
+          <li><strong><code>"2"</code></strong> pomeni dneve.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><p><strong><code>"psp:fn.respCdeCat":"3"</code></strong></p>
+    <p>Transakcija z vnešenimi kartičnimi podatki kupca ne bo nikoli odobrena, saj je kartica blokirana na strani kartične sheme. Kupec naj s to kartico ne poskuša več izvesti transakcij.</p>
+  </li>
+</ul>
+<p>Za zgoraj navedene primere mora trgovec pripraviti ustrezne statusne strani za napake, ki bodo vsebovale obvestila, ki jasno odražajo pomen posameznih statusov zavrnitve.</p>
+<p>Pomembno je poudariti, da se te kode zavrnitve ne bodo pojavile pri vsaki transakciji, temveč le v primerih, ko je bila transakcija izvedena s kartico ene izmed tujih bank.</p>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Nepričakovani statusi ali napake: pišite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> in navedite ID transakcije, datum in čas ter okolje. Vsi kontakti: <a data-to="contacts">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->

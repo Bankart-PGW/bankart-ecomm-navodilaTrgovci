@@ -1,0 +1,67 @@
+<p>V testnem okolju je definiran testni trgovec, s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo odziv simuliran. Za primer potrditve plačila na strani plačnika trgovec iz scenarija izbere »<strong>Uspešno plačilo</strong>«. »<strong>Preklicano plačilo</strong>« predstavlja odgovor, ki ga sistem prejme v primeru, ko plačnik v svoji aplikaciji nakup zavrne. »<strong>Neuspešno plačilo</strong>« je neuspešno plačilo zaradi tehničnih težav. Če ima trgovec s strani banke dodeljeno pravico do proženja »Refund« transakcij (to je vračilo denarja na strankin račun), se izvede še dodatna scenarija »<strong>Uspešno plačilo za naknadno uspešno vračilo</strong>« in »<strong>Uspešno plačilo za naknadno neuspešno vračilo</strong>« kjer po uspešnem plačilu trgovec naknadno sproži še vračilo denarja enkrat z uspešnim drugič z neuspešnim izzidom.</p>
+<p>Trgovec preveri delivanje svojega sistema – prejemanje rezultata plačil na <em>callbackUrl</em> preko testnih scenarijev:</p>
+<ul>
+  <li><strong>Uspešno plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Preklicano plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Neuspešno plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Uspešno plačilo za naknadno uspešno vračilo</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+  <li><strong>Uspešno plačilo za naknadno neuspešno vračilo</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+</ul>
+<p>Za uporabo simulatorja za potrebe testiranja so na voljo spodnji testni aliasi.</p>
+<table class="alias-t">
+<caption>Testni aliasi za plačila s preusmeritvijo (simulator)</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – telefonska številka</th><th>Scenarij (izberete ga na simulatorju)</th></tr></thead>
+<tbody>
+<tr><td><code>redirect@bankart.flik</code></td><td><code>0038670999999</code></td><td>Uspešno plačilo<br>Preklicano plačilo<br>Neuspešno plačilo<br>Uspešno plačilo za naknadno uspešno vračilo<br>Uspešno plačilo za naknadno neuspešno vračilo</td></tr>
+</tbody>
+</table>
+<p>Alias pošljete v polju <code>alias</code> (v elementu <code>extraData</code>).</p>
+<!--sample--><div class="code-sample" data-title="Testni alias v inicialnem klicu"><pre data-label="S preusmeritvijo" data-lang="json">{
+  "extraData": {
+    "alias": "redirect@bankart.flik"
+  }
+}</pre><pre data-label="Brez preusmeritve (e-mail)" data-lang="json">{
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  }
+}</pre><pre data-label="Brez preusmeritve (telefon)" data-lang="json">{
+  "extraData": {
+    "alias": "0038670999000"
+  }
+}</pre></div><!--/sample-->
+<p>V primeru, da inicialni klic na Payment Gateway ne vsebuje alias vrednosti, je plačnik preusmerjen in preko forme pozvan k vnosu kontaktnega podatka za izvedbo Flik plačila:</p>
+<figure><img src="img/flik-sl/p19-2.png" alt="Simulator: vnosna maska za Flik e-mail ali telefonsko številko" loading="lazy"></figure>
+<p>Po vnosu aliasa in potrditvi bo v produkcijskem okolju plačnik v svojo Flik aplikacijo prejel potisno sporočilo za potrditev spletnega nakupa (RTP). Spodnja slika prikazuje primer strani z odštevalnikom časa.</p>
+<figure><img src="img/flik-sl/p19-3.png" alt="Stran z odštevalnikom časa za potrditev zahtevka za plačilo" loading="lazy"></figure>
+<p>Za potrebe testiranja se ta odštevalnik nadomesti s stranjo z naborom testnih scenarijev, saj v testnem načinu ni možnega potrjevanja v aplikaciji.</p>
+<figure><img src="img/flik-sl/p20-2.png" alt="Simulator: stran z gumbi za izbiro testnega scenarija" loading="lazy"></figure>
+<ul>
+  <li><strong>Uspešno plačilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede.</li>
+  <li><strong>Preklicano plačilo</strong> – Plačnik zavrne plačilo v svoji Flik aplikaciji.</li>
+  <li><strong>Neuspešno plačilo</strong> – Neuspešno plačilo, ki je posledica tehničnih težav na sistemu, zapadli zahtevek.</li>
+  <li><strong>Uspešno plačilo za naknadno uspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede. Vračilo izvede trgovec naknadno s klicem v katerem se sklicuje na originalno transakcijo. Vračilo je uspešno zaključeno, ko na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o uspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o zaključku plačilu pričakujte v roku dveh minut.</li>
+  <li><strong>Uspešno plačilo za naknadno neuspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se uspešno izvede. Poskus vračila izvede trgovec naknadno s klicem v katerem se sklicuje na originalno transakcijo. Vračilo je neuspešno zaključeno, ko na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o neuspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o plačilu pričakujte v roku dveh minut.</li>
+</ul>
+
+<h2 id="s-without-redirection">6.2.1 Testiranje plačil brez preusmeritve</h2>
+<p>Spodnji nabor aliasov se uporabi za iniciiranje tipa In-Person oziroma Out-of-Band transakcij ali v primeru poteka plačil brez preusmeritve plačnika na stran z odštevalnikom v primeru spletnega nakupa tipa E-Commerce.</p>
+<table class="alias-t">
+<caption>Testni aliasi za plačila brez preusmeritve</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – telefonska številka</th><th>Scenarij</th></tr></thead>
+<tbody>
+<tr><td><code>success.debit@bankart.flik</code></td><td><code>0038670999000</code></td><td>Uspešno plačilo</td></tr>
+<tr><td><code>cancel.debit@bankart.flik</code></td><td><code>0038670999111</code></td><td>Preklicano plačilo</td></tr>
+<tr><td><code>error.debit@bankart.flik</code></td><td><code>0038670999222</code></td><td>Neuspešno plačilo</td></tr>
+<tr><td><code>success.debit_success.refund@bankart.flik</code></td><td><code>0038670999333</code></td><td>Uspešno plačilo za naknadno uspešno vračilo</td></tr>
+<tr><td><code>success.debit_error.refund@bankart.flik</code></td><td><code>0038670999444</code></td><td>Uspešno plačilo za naknadno neuspešno vračilo</td></tr>
+<tr><td><code>success.payout@bankart.flik</code></td><td><code>0038670999555</code></td><td>Uspešno izplačilo</td></tr>
+<tr><td><code>error.payout@bankart.flik</code></td><td><code>0038670999666</code></td><td>Neuspešno izplačilo</td></tr>
+</tbody>
+</table>
+<ul>
+  <li><strong>Uspešno plačilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede.</li>
+  <li><strong>Preklicano plačilo</strong> – Plačnik zavrne plačilo v svoji Flik aplikaciji.</li>
+  <li><strong>Neuspešno plačilo</strong> – Neuspešno plačilo, ki je posledica tehničnih težav na sistemu.</li>
+  <li><strong>Uspešno plačilo za naknadno uspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede. Vračilo izvede trgovec naknadno s sklicem v katerem se sklicuje na originalno transakcijo. Vračilo je uspešno. Na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o uspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o zaključku plačilu pričakujte v roku dveh minut.</li>
+  <li><strong>Uspešno plačilo za naknadno neuspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede. Poskus vračila izvede trgovec naknadno s sklicem v katerem se sklicuje na originalno transakcijo. Vračilo je neuspešno. Na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o uspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o plačilu pričakujte v roku dveh minut.</li>
+  <li><strong>Uspešno izplačilo:</strong> Trgovec je preko aliasa uspešno nakazal denar na račun stranke</li>
+  <li><strong>Neuspešno izplačilo:</strong> Trgovec preko aliasa ni uspešno nakazal denarja na račun stranke.</li>
+</ul>

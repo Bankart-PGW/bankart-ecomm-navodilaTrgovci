@@ -1,0 +1,103 @@
+{
+  "source": "https://developer.apple.com/apple-pay/sandbox-testing/",
+  "section": "Test Cards for Apps and the Web",
+  "asOf": "August 2025",
+  "checked": "2026-12-08",
+  "changed": "2026-12-08",
+  "cards": {
+    "mastercard": [
+      {
+        "number": "5204 2452 5046 0049",
+        "expiry": "01/30",
+        "cvc": "111",
+        "cvcLabel": "CVC"
+      },
+      {
+        "number": "5204 2452 5052 2095",
+        "expiry": "01/30",
+        "cvc": "111",
+        "cvcLabel": "CVC"
+      },
+      {
+        "number": "5204 2452 5110 7599",
+        "expiry": "01/30",
+        "cvc": "111",
+        "cvcLabel": "CVC"
+      },
+      {
+        "number": "5204 2452 5305 0839",
+        "expiry": "01/30",
+        "cvc": "111",
+        "cvcLabel": "CVC"
+      },
+      {
+        "number": "5204 2452 5471 8095",
+        "expiry": "01/30",
+        "cvc": "111",
+        "cvcLabel": "CVC"
+      }
+    ],
+    "visa": [
+      {
+        "number": "4622 9431 2318 9285",
+        "expiry": "12/2028",
+        "cvc": "096",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9293",
+        "expiry": "12/2028",
+        "cvc": "413",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9301",
+        "expiry": "12/2028",
+        "cvc": "752",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9319",
+        "expiry": "12/2028",
+        "cvc": "356",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9327",
+        "expiry": "12/2028",
+        "cvc": "994",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9335",
+        "expiry": "12/2028",
+        "cvc": "777",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9343",
+        "expiry": "12/2028",
+        "cvc": "868",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9350",
+        "expiry": "12/2028",
+        "cvc": "792",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9368",
+        "expiry": "12/2028",
+        "cvc": "161",
+        "cvcLabel": "CVV"
+      },
+      {
+        "number": "4622 9431 2318 9376",
+        "expiry": "12/2028",
+        "cvc": "732",
+        "cvcLabel": "CVV"
+      }
+    ]
+  }
+}

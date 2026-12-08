@@ -1,0 +1,157 @@
+<p>From the connection data you received to the first successful test card payment in five steps. Details are in the linked chapters.</p>
+<h2 id="qs-need">What you need</h2><div class="need"><div><b>API username and password</b><span>access to the API</span></div><div><b>API Key</b><span>key of the simulation connector</span></div><div><b>Shared Secret</b><span>for signing calls</span></div><div><b>Callback URL</b><span>address on your server</span></div></div>
+<h2 id="qs-steps">Steps</h2><ol class="steps">
+<li><h3>Get the connection data</h3><p>In the Payment Gateway portal, take the API Key and Shared Secret of the simulation connector (marked “Sim”) under “Connectors”, and the API username and password under “Users”.</p><p class="more">→ <a data-to="4-2">3.2</a></p></li>
+<li><h3>Send a debit call</h3><p>Send a request with the amount, redirect addresses, <code>callbackUrl</code> and the customer data (needed for 3-D Secure). The example call is on the right.</p><p class="more">→ <a data-to="3-2">2.2</a> · <a data-to="3-4" data-anchor="zakaj-podatki-kupca">4.2</a></p></li>
+<li><h3>Redirect the customer and pay with a test card</h3><p>Redirect the customer to the received <code>redirectUrl</code> and enter a test card, e.g. <code>4111 1111 1111 1111</code> (success) or <code>4242 4242 4242 4242</code> (failure).</p><p class="more">→ <a data-to="4-3">6.2 Test cards</a></p></li>
+<li><h3>Process the result</h3><p>You receive the final result on the <code>callbackUrl</code>, and the customer returns to the <code>successUrl</code>, <code>errorUrl</code> or <code>cancelUrl</code>.</p><p class="more">→ <a data-to="statuses">5.1</a></p></li>
+<li><h3>Check the transaction in the portal</h3><p>Find the transaction in the portal by <code>merchantTransactionId</code> and check its status.</p><p class="more">→ <a data-to="5-2" data-anchor="s-5-2-1">8.1.1</a></p></li>
+</ol>
+<div class="done"><p><b>Done?</b> The basic payment flow works. Continue with the next chapters:</p></div><div class="next"><a data-to="3-5"><b>Transaction types</b><span>4.3 – preauthorize, capture, refund …</span></a><a data-to="test-scenarios"><b>Test scenarios</b><span>6.5 – all test cases</span></a><a data-to="4-6"><b>Moving to production</b><span>7 – checklist</span></a></div>
+<div class="code-sample" data-title="First test payment"><pre data-label="cURL" data-lang="bash"># Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+const body = {
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+String body = """
+  {
+    "merchantTransactionId": "test-0001",
+    "amount": "9.99",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "customer": {
+      "firstName": "Janez",
+      "lastName": "Novak",
+      "billingAddress1": "Testni naslov 1",
+      "billingCity": "Ljubljana",
+      "billingPostcode": "1000",
+      "billingCountry": "SI",
+      "email": "janez.novak@kupec.si",
+      "ipAddress": "98.765.432.10"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div>

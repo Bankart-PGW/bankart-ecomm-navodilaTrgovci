@@ -1,0 +1,15 @@
+<!--illo--><figure class="illo illo-flow"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>RQST</b><small>request created – waiting for the payer to confirm</small></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><b>Payer in the Flik app</b><small>confirms or rejects the request</small></div><span class="ar" aria-hidden="true"></span><div class="n goal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>ACCP</b><small>confirmed – usually in the final callback</small></div></div><div class="chips"><span class="chip warn">RJCT – the request was rejected by the user</span><span class="chip warn">ERRR – error in the payment system</span><span class="chip">SENT – refund or payout request sent for processing</span></div><figcaption>The path of a payment request through the statuses.</figcaption></figure><!--/illo-->
+<p>The following statuses appear in API call responses:</p>
+<p><strong>TransactionStatus</strong></p>
+<table>
+<thead>
+<tr><th>Status</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>RQST</code></td><td>The request was successfully accepted and created in the system. For payment requests, this generally means the request is awaiting further processing or confirmation by the payer.</td></tr>
+<tr><td><code>ACCP</code></td><td>The request or transaction has been successfully accepted/confirmed. This status is generally received in the final callback response.</td></tr>
+<tr><td><code>RJCT</code></td><td>The request or transaction was rejected by the user.</td></tr>
+<tr><td><code>ERRR</code></td><td>The request was unsuccessful because an error occurred in the payment system.</td></tr>
+<tr><td><code>SENT</code></td><td>The refund or payout request (B2P) has been sent for processing. You receive the final status at the <code>callbackUrl</code> (see <a data-to="7-1" data-anchor="s-7-1-result">request result</a>).</td></tr>
+</tbody>
+</table>

@@ -1,0 +1,8 @@
+<p>The customer fills their shopping cart in the online store and selects the Flik payment method at checkout. The merchant initiates a payment request (Request To Pay – RTP) with an API call. The subsequent flow depends on whether the merchant has the payer’s alias available:</p>
+<ul>
+<li>If the merchant has the payer’s alias available, the API call is made without a redirect. Immediately after the call, the payer receives the payment request in the Flik application.</li>
+<li>If the merchant does not have the payer’s alias available, the API call is made and the merchant receives a Redirect URL in the response, to which they redirect the customer. The merchant can also embed the contact-detail entry page in their own website.</li>
+</ul>
+<p>In both cases, the customer then confirms or rejects the request in the Flik application. The merchant’s system receives the transaction result at the given callback URL, and the customer is redirected to the appropriate merchant page.</p>
+
+<figure><img src="img/flikc-en/p19-1.png" alt="Sequence diagram »Alias creation (RTP)« between Merchant, FlikConnect, Webpage and BIPS: POST /RTP, SCA redirect link, alias entry form, timeout branch, payment creation, SCA confirmation and status checks with callbacks" loading="lazy"><figcaption>Message flow when the merchant does not have the payer’s alias available.</figcaption></figure>

@@ -1,0 +1,12 @@
+<p>Three different identifiers appear in API calls and responses, and it is worth distinguishing between them:</p>
+<table>
+<thead>
+<tr><th>Field</th><th>Type</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>merchantTransactionId</code></td><td>string</td><td>A unique ID that the merchant assigns to the transaction for its own tracking.</td></tr>
+<tr><td><code>instructionId</code></td><td>string</td><td>The payment instruction ID, likewise, assigned by the merchant when initiating the request.</td></tr>
+<tr><td><code>endToEndId</code></td><td>string</td><td>A unique identifier that Flik Connect assigns to the transaction. It is used to track the transaction across all systems involved, e.g. when referencing the original transaction for refund purposes.</td></tr>
+<tr><td><code>customField</code></td><td>object</td><td>For standard P2eM and B2P payments this field is freely structured – if you do not need it, send an empty object <code>{ }</code>. For consents and Flik Express payments (<a data-to="9-1">chapter 9</a>), certain keys are expected within this field by agreement (<code>loyaltyId</code>, <code>consentId</code>) – so it is not entirely arbitrary but conditioned on the payment flow.</td></tr>
+</tbody>
+</table>

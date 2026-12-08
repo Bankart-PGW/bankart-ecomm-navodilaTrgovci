@@ -1,0 +1,45 @@
+<p>Ko se trgovec prijavi v uporabniški vmesnik Bankartovega Payment Gatewaya (v nadaljevanju: uporabniški vmesnik) se mu ob levi strani zaslona prikaže stranski meni. Da bi uporabili Pay by Link način plačevanja se izbere možnost »Navidezni terminal«, kjer se odpre razdelek za izbiro konektorja. V nadaljevanju se izbere konektor, ki je dodeljen za uporabo storitve ter se nadaljuje s klikom na gumb »Pay by Link« (na sliki označeno z rdečo barvo).</p>
+<figure><img src="img/card-sl/p50-1.png" alt="Navidezni terminal z izbiro konektorja in gumbom Pay by Link" loading="lazy"><figcaption>Slika 42: Kje najti konzolo za inciacijo Pay by Link transakcije</figcaption></figure>
+<p>Razdelki znotraj uporabniškega vmesnika so podrobneje opisani v naslednjem podpoglavju.</p>
+<p>Obvezni podatki za vnos po razdelkih so:</p>
+<ul>
+  <li><a data-to="6-5" data-anchor="s-6-5-1">Razdelek Transakcija (angl. Transaction):</a>
+    <ul>
+      <li>tip transakcije, ki bo podprt na strani trgovca,</li>
+      <li>znesek za plačilo,</li>
+      <li>valuta v kateri bo transakcija prožena (trgovec lahko uporabi le valuto, ki mu jo banka omogoči).</li>
+    </ul>
+  </li>
+  <li><a data-to="6-5" data-anchor="s-6-5-3">Razdelek Stranka (angl. Customer):</a>
+    <ul>
+      <li>identifikacija kupca,</li>
+      <li>kupčev elektronski naslov.</li>
+    </ul>
+  </li>
+  <li><a data-to="6-5" data-anchor="s-6-5-5">Razdelek Naslov za račun (angl. Customer Billing Data):</a>
+    <ul>
+      <li>naslov 1,</li>
+      <li>mesto,</li>
+      <li>poštna številka,</li>
+      <li>država.</li>
+    </ul>
+  </li>
+</ul>
+<figure><img src="img/card-sl/p50-2.png" alt="Konzola Pay by Link za vnos podatkov transakcije" loading="lazy"><figcaption>Slika 10: Konzola Pay by Link za vnos podatkov na Payment Gateway portalu</figcaption></figure>
+<p>S klikom na gumb »<strong>Create Payment Link</strong>« v spodnjem desnem kotu strani, se ustvari povezava za plačilo in odpre modalno okno, na katerem so naslednje možnosti izbire:</p>
+<ul>
+  <li><strong>Copy Link</strong> – s klikom na gumb se kopira povezava, ki jo potem lahko trgovec ročno prilepi kupcu v kanal, prek katerega poteka komunikacija,</li>
+  <li><strong>Open Transaction</strong> – s klikom na gumb se odpre zaslon s podrobnostmi o transakciji,</li>
+  <li><strong>Send Link via Email</strong> – s klikom na gumb se povezava pošlje preko elektronske pošte, ki je vpisana v razdelku »Stranka« (trenutno ni na voljo),</li>
+  <li><strong>Close</strong> – s klikom na gumb se zapre modalno okno.</li>
+</ul>
+<figure><img src="img/card-sl/p51-1.png" alt="Modalno okno Pay By Link z ustvarjeno povezavo in gumbi za kopiranje, odpiranje transakcije in pošiljanje po e-pošti" loading="lazy"><figcaption>Slika 11: Modalno okno, ki pokaže opcije kaj lahko naredimo</figcaption></figure>
+<p>V oknu se prav tako nahaja podatek o statusu transakcije in podatek o poteku transakcije. Status transakcije je vedno možno preveriti v zavihku s klikom na gumb »Open Transaction« V tem razdelku so na voljo tudi dodatni podatki o transakciji (za kakšno transakcijo gre, potek povezave, ali so na voljo podtransakcije in logi same transakcije).</p>
+<p>Povezavo v modalnem oknu trgovec kopira in pošlje kupcu. S klikom na povezavo se kupcu odpre obrazec za spletno plačilo kamor se vnese kartične podatke. Po vnosu podatkov in s klikom na gumb »Submit« se izvede avtorizacija. V večini primerov je pri Pay by Link transakcijah potrebna tudi avtentikacija oz. potrditev spletnega nakupa. Po avtentikaciji in avtorizaciji, je kupec preusmerjen na statusno stran, z informacijo o statusu transakcije/plačila:</p>
+<ul>
+  <li>Plačilo je bilo uspešno,</li>
+  <li>Plačilo je bilo neuspešno,</li>
+  <li>Plačilo je bilo preklicano.</li>
+</ul>
+<figure><img src="img/card-sl/p51-2.png" alt="Statusne strani za uspešno, neuspešno in preklicano plačilo" loading="lazy"><figcaption>Slika 38: Statusne strani, z rezultati ob koncu transakcije</figcaption></figure>
+<p>Rezultat transakcije lahko trgovec preveri v uporabniškem vmesniku na strani izvedenega Pay by Link plačila, kjer je na voljo tudi možnost podrobnega pregleda transakcije.</p>

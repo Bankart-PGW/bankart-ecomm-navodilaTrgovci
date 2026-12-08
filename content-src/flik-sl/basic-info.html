@@ -1,0 +1,22 @@
+<p><em>(navodila za razvijalce)</em></p>
+<p>Za uspešno integracijo Flik spletnih plačil je potrebno na strani trgovca implementirati ustrezne API klice do Bankartovega Payment Gateway-a. Bankartov Payment Gateway podpira tako kartična kot tudi Flik plačila, pri obojih je v uporabi isti API vmesnik. Vsebina je v JSON formatu, na voljo pa je tudi OpenApi v3 shema.</p>
+<ul>
+  <li><strong>Osnovna dokumentacija</strong><br><a href="https://gateway.bankart.si/documentation/apiv3" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3</a></li>
+  <li><strong>Splošna API specifikacija</strong><br><a href="https://gateway.bankart.si/documentation/gateway" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/gateway</a></li>
+  <li><strong>API specifikacije za Flik plačila</strong><br>Flik specifike so podane preko polj v <code>extraData</code> elementu.</li>
+</ul>
+<p>Primer:</p>
+<div class="code-sample" data-title="Primer polja extraData">
+<pre data-label="extraData" data-lang="json">"extraData":{"alias":"moj@mail.si"}</pre>
+</div>
+<p>Vsi API klici morajo vsebovati podpis, ki se generira na podlagi poslane vsebine in deljene skrivnosti. Povratni (callback) klici so prav tako podpisani, tako lahko sami preverite verodostojnost prejete vsebine. Tu je nujno poudarit poudariti, da trgovec pri iniciaciji transakcije z API klicem v JSON-u, ne sme pozabit poslati polja <code>callbackURL</code>, saj na ta URL naslov dobi rezultat transakcije, ko je le ta zaključena.</p>
+<p>Vzorčna koda v programskih jezikih PHP, Java, C# (.NET Framework) in vtičniki za zadnje verzije platform WooCommerce oziroma Wordpress (v4 in v5), Prestashop (v1.7 – prejšnje verzije niso podprte), Magento (v2) in Opencart (v3 – v2 ni podprta) je dostopna na spletnem mestu: <a href="https://bankart-my.sharepoint.com/:f:/g/personal/plugins_bankart_eu/EjAk0UiTXt5CkYYVcSSXT10Bueaxc1PeL44tgDNmtKlMOg?e=h1IyqJ" target="_blank" rel="noopener">povezava</a>.</p>
+
+<h2 id="s-message-flow">2.2.1 Potek izmenjave sporočil med sistemom trgovca in Bankart Payment Gatewayem</h2>
+<p>Kupec napolni košarico v spletni trgovini. Na blagajni izbere plačilno metodo Flik. Trgovec inicira zahtevek za plačilo (Request To Pay – RTP) z izvedbo API klica. Payment Gateway preusmeri kupca na informacijski zaslon, kjer ga pozove, da zahtevek potrdi v Flik aplikaciji.</p>
+<figure><img src="img/flik-sl/p06-2.png" alt="Potrditev Flik plačila v aplikaciji: potisno obvestilo, zaslon za potrditev z odštevalnikom in potrditev izvedenega plačila" loading="lazy"></figure>
+<p>Kupec nato zahtevek potrdi (na voljo ima tudi možnost zavrnitve). Trgovčev sistem prejme rezultat transakcije na podan callback URL (to je obvezen podatek). Kupec je preusmerjen na ustrezno trgovčevo stran.</p>
+<p>V primeru, da kupcu ni prikazana informativna stran, namesto preusmeritve trgovec samo prejme status <code>Pending</code>, kar pomeni da je transakcija v teku.</p>
+<p>Za lažjo predstavo, je na spodnji grafiki prikazan celoten potek Flik P2eM transakcije. Gre za asihrono transakcijo, saj se na odgovor (potrditev s strani kupca) lahko čaka dlje časa (odvisno od časa veljavnosti RTPja).</p>
+<figure><img src="img/flik-sl/p07-2.png" alt="Diagram poteka Flik P2eM transakcije med kupcem, trgovcem in Payment Gatewayem" loading="lazy"></figure>
+<p>Trgovec lahko transakcije preko Payment Gatewaya sproža le za spletno trgovino oz. URL naslov, ki je bil naveden ob onboardingu pri banki. Banka ta URL naslov prijavi v Bankartovem sistemu, na koncu se pokaže tudi na vnosni maski za Flik alias ob nakupu, in v Flik aplikaciji za potrjevanje plačil. Zato je potrebno v primeru, da ima neko podjetje več spletnih trgovin z različnimi URL naslovi, za vsak URL naslov na banki prijaviti novo prodajno mesto.</p>

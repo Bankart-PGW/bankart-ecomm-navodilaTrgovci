@@ -1,0 +1,47 @@
+<!--api--><div class="apicard"><p class="api-desc">Preveri status plačila, če rezultat na <code>callbackUrl</code> ni prispel. Namesto <code>by-transaction-id/{transactionId}</code> lahko uporabite tudi <code>by-payment-id/{paymentId}</code>.</p><div class="ep"><span class="m get">GET</span><code>https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}</code><button type="button" class="cp" data-copy="https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}">Kopiraj</button></div><div class="facts"><span>Avtentikacija: <b>ClientID in ClientSecret</b></span><span>Podpis: <b>Hash Key</b></span><span>Format: <b>JSON</b></span><span>Okolje: <b>sandbox in produkcija</b></span></div><p class="api-h">Odgovori in rezultat</p><div class="resp"><div><span class="code c2">200</span><span>Trenutni status plačila – <a data-to="4-3">5.1</a></span></div></div><p class="api-h">Potek statusov</p><div class="sflow"><span class="">RQST</span><i>→</i><span class="ok">ACCP</span><i>ali</i><span class="bad">RJCT</span><i>ali</i><span class="bad">ERRR</span><i>· rezultat na callbackUrl</i></div><div class="code-sample" data-title="Primer klica: rtp/by-transaction-id"><pre data-label="cURL" data-lang="bash"># Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+curl -X GET "https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}" \
+  -H "X-Request-ID: $(uuidgen)" \
+  -H "X-IBM-Client-Id: {clientId}" \
+  -H "X-IBM-Client-Secret: {clientSecret}"</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+$ch = curl_init("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{$transactionId}");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'GET',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; [
+    'X-Request-ID: ' . bin2hex(random_bytes(16)),
+    'X-IBM-Client-Id: ' . $clientId,
+    'X-IBM-Client-Secret: ' . $clientSecret,
+  ],
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+const res = await fetch(`https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/${transactionId}`, {
+  method: 'GET',
+  headers: {
+    'X-Request-ID': crypto.randomUUID(),
+    'X-IBM-Client-Id': clientId,
+    'X-IBM-Client-Secret': clientSecret,
+  },
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/" + transactionId))
+    .header("X-Request-ID", UUID.randomUUID().toString())
+    .header("X-IBM-Client-Id", clientId)
+    .header("X-IBM-Client-Secret", clientSecret)
+    .GET()
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}");
+request.Headers.Add("X-Request-ID", Guid.NewGuid().ToString());
+request.Headers.Add("X-IBM-Client-Id", clientId);
+request.Headers.Add("X-IBM-Client-Secret", clientSecret);
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>Če trgovec iz kakršnega koli razloga ne prejme informacije o izvedenem plačilu prek callbacka, lahko status plačila preveri s klicem <code>GET requests-for-payments/rtp/by-transaction-id/{{transactionid}}</code> ali <code>requests-for-payments/rtp/by-payment-id/{{paymentId}}</code>.</p>
+<div class="code-sample" data-title="Preverjanje statusa plačila">
+<pre data-label="By transaction ID" data-lang="http">GET requests-for-payments/rtp/by-transaction-id/{{transactionid}}</pre>
+<pre data-label="By payment ID" data-lang="http">GET requests-for-payments/rtp/by-payment-id/{{paymentId}}</pre>
+</div>

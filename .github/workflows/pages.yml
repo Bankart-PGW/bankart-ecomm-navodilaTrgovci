@@ -1,0 +1,88 @@
+# Gradnja in objava navodil na GitHub Pages + dnevna osvežitev Apple Pay testnih kartic.
+# Nastavitev (enkrat):
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   Settings → Actions → General → Workflow permissions: "Read and write permissions"
+name: Gradnja in objava navodil
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'   # vsak dan ob 5:17 UTC
+  workflow_dispatch:       # ročni zagon: Actions → Gradnja in objava navodil → Run workflow
+
+permissions:
+  contents: write   # shrani zgrajeno stran / osvežen seznam kartic v repozitorij
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      cards: ${{ steps.cards.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Namesti odvisnosti
+        run: pip install -r requirements.txt
+
+      - name: Zgradi stran iz content-src/ in img_raw/
+        run: python tools/build_all.py
+
+      - name: Osveži Apple Pay testne kartice (Visa, Mastercard – splet)
+        id: cards
+        continue-on-error: true   # ob napaki ostane prejšnji seznam, stran se vseeno objavi
+        run: python tools/update_applepay_cards.py site/data/applepay-cards.json
+
+      - name: Shrani spremembe v repozitorij
+        env:
+          CARDS_COMMIT: ${{ steps.cards.outputs.commit }}
+        run: |
+          git add -A site content-src
+          if git diff --cached --quiet; then
+            echo "Ni sprememb."; exit 0
+          fi
+          other=$(git diff --cached --name-only | grep -v '^site/data/applepay-cards.json$' || true)
+          if [ -z "$other" ] && [ "$CARDS_COMMIT" != "true" ]; then
+            echo "Spremenil se je le datum preverbe kartic – brez commita."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Samodejna gradnja strani in osvežitev Apple Pay testnih kartic"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # Če Applove strani ni bilo mogoče prebrati, je zagon označen kot neuspešen
+  # (GitHub o tem obvesti), stran pa ostane objavljena s prejšnjim seznamom.
+  alert:
+    needs: [build, deploy]
+    if: needs.build.outputs.cards == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Apple Pay testnih kartic ni bilo mogoče osvežiti – na strani ostaja prejšnji seznam. Preverite izpis koraka 'Osveži Apple Pay testne kartice'."
+          exit 1

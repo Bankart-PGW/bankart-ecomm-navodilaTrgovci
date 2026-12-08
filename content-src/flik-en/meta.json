@@ -1,0 +1,178 @@
+{
+ "title": "Implementation of Flik payment method for e-commerce",
+ "short": "Flik P2eM",
+ "chapters": [
+  {
+   "num": "",
+   "title": "Quick start",
+   "pages": [
+    {
+     "id": "quickstart",
+     "num": "",
+     "title": "Quick start",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "1",
+   "title": "Overview",
+   "pages": [
+    {
+     "id": "what-is-flik",
+     "num": "1.1",
+     "title": "What is Flik?",
+     "aud": "all"
+    },
+    {
+     "id": "glossary",
+     "num": "1.2",
+     "title": "Glossary of terms",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "Before you start",
+   "pages": [
+    {
+     "id": "main-steps",
+     "num": "2.1",
+     "title": "Main steps for introducing support",
+     "aud": "all"
+    },
+    {
+     "id": "basic-info",
+     "num": "2.2",
+     "title": "Basic information",
+     "aud": "all"
+    },
+    {
+     "id": "contacts",
+     "num": "2.3",
+     "title": "Contacts and support",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Access and connection data",
+   "pages": [
+    {
+     "id": "ui-access",
+     "num": "3.1",
+     "title": "Access to the portal",
+     "aud": "all"
+    },
+    {
+     "id": "test-credentials",
+     "num": "3.2",
+     "title": "Data for the connecting to the Payment Gateway",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Technical integration",
+   "pages": [
+    {
+     "id": "api-calls",
+     "num": "4.1",
+     "title": "Specification of API calls for Flik remote payments",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Statuses, errors and notifications",
+   "pages": [
+    {
+     "id": "statuses",
+     "num": "5.1",
+     "title": "Statuses and payment result",
+     "aud": "dev"
+    },
+    {
+     "id": "errors",
+     "num": "5.2",
+     "title": "Errors and what to do",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Testing",
+   "pages": [
+    {
+     "id": "test-basic-info",
+     "num": "6.1",
+     "title": "Basic information",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "test-simulator",
+     "num": "6.2",
+     "title": "Testing payments with the simulator",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "test-scenarios",
+     "num": "6.3",
+     "title": "Test scenarios",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Transition to production environment",
+   "pages": [
+    {
+     "id": "production",
+     "num": "7",
+     "title": "Transition to production environment",
+     "aud": "all",
+     "env": "prod"
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Monitoring transactions",
+   "pages": [
+    {
+     "id": "ui-overview",
+     "num": "8.1",
+     "title": "Overview of the graphical interface",
+     "aud": "biz"
+    },
+    {
+     "id": "ui-export",
+     "num": "8.2",
+     "title": "Export of the list of completed transactions",
+     "aud": "biz"
+    }
+   ]
+  },
+  {
+   "num": "",
+   "title": "Change log",
+   "pages": [
+    {
+     "id": "changelog",
+     "num": "",
+     "title": "Change log"
+    }
+   ]
+  }
+ ]
+}

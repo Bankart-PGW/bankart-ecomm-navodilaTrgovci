@@ -1,0 +1,377 @@
+<p>The merchant agrees with the bank and specifies in the contract which types of transactions they wish to use. They then implement and test only those transactions approved by the bank in accordance with the prior agreement.</p>
+<h2 id="s-3-5-1">4.3.1 Basic types of supported transactions</h2>
+<ul>
+<li><p><strong>DEBIT (normal online purchase):</strong></p>
+<p>This type of single-phase transaction is typically used by merchants who sell digital goods, tickets, and other items that are available to customers immediately after payment is completed. The merchant cannot reverse these (final) amount authorizations, which are marked for inclusion in end-of-day clearing and settlement processing.</p></li>
+<li><p><strong>REFUND (refund for an online purchase):</strong></p>
+<p>If the merchant wants to refund a paid amount, due to customer dissatisfaction or other issues, they must trigger this type of transaction. Refund transactions must always reference a financial transaction (purchase i.e. debit, capture) and cannot exceed the amount of the original transaction.</p>
+<p><u>DEBIT + REFUND scheme:</u></p>
+<figure><img src="img/card-en/p09-1.png" alt="Diagram of the DEBIT and REFUND transactions with descriptions and examples" loading="lazy"><figcaption>Figure 2: Diagram of the DEBIT+REFUND flow</figcaption></figure></li>
+<li><p><strong>PREAUTHORIZE + CAPTURE and VOID + REFUND (pre-authorization + amount capture and purchase cancellation):</strong></p>
+<p>A merchant selling physical goods may want to check stock first before confirming payment. If the merchant finds that they cannot fulfil the order, they can reverse the authorization and release the funds reserved on the cardholder's account (perform a VOID). This is why it is called a two-phase transaction.</p>
+<p>The transaction is thus split into two parts: the (pre-)authorization and a later CAPTURE command, which indicates that the transaction should be included in end-of-day clearing and settlement processing.</p>
+<p>Capture must be performed within one week (depending on the card scheme) to avoid a higher risk of chargebacks. Once a transaction has been captured, it can no longer be reversed, but a REFUND can be issued. If a partial capture is made, a VOID must be performed for the remaining amount so that the original pre-authorization is closed and the customer receives back the remainder of the amount paid.</p>
+<p><u>PREAUTHORIZE + CAPTURE/VOID + REFUND scheme:</u></p>
+<figure><img src="img/card-en/p10-1.png" alt="Diagram of the PREAUTHORIZATION transaction followed by VOID or CAPTURE and REFUND, with examples" loading="lazy"><figcaption>Figure 3: Diagram of the PREAUTH+VOID/CAPTURE flow</figcaption></figure></li>
+</ul>
+<h2 id="s-3-5-2">4.3.2 Types of supported transactions with the option to store the card</h2>
+<p>These transaction types allow merchants to reuse card data for future transactions (so-called CoF, Card on File), without requiring the cardholder to re-enter the card number and expiry date. Both transactions must be initiated by the cardholder, whereby the cardholder performs strong authentication when entering the data. The merchant must first sign a contract with the bank, which grants them the option of carrying out transactions with a stored card at all. Only once the legal and formal part has been arranged can the merchant mark, test, and offer transactions with a stored card.</p>
+<ul>
+<li><p><strong>THE CARDHOLDER INITIATES THE TRANSACTION (<em>CARDHOLDER INITIATED TRANSACTIONS, i.e. CIT</em>):</strong></p>
+<p>The merchant offers the cardholder payment with a stored card. The merchant receives a masked PAN in the original transaction, when the card was stored, and can use it to display and offer the stored payment credentials to the cardholder.</p>
+<p>These transactions are the same as ordinary transactions, except that for subsequent transactions the cardholder does not manually enter the card number, but it is retrieved from the secure storage system. During the original transaction, the cardholder is prompted for authentication via EMV 3DS, as with any other online purchase.</p></li>
+<li><p><strong>THE MERCHANT INITIATES THE TRANSACTION (<em>MERCHANT INITIATED TRANSACTIONS, i.e. MIT</em>):</strong></p>
+<p>In the e-commerce context, this refers to repeated (RECURRING) transactions, e.g. periodic billing of a magazine subscription. For recurring transactions, the amount is the same each time.</p>
+<p>Another type of MIT transaction is unscheduled Card on File transactions (UNSCHEDULED COF), meaning non-periodic payments that are by default carried out with a variable amount, unless the merchant sends an additional indicator in the message requesting the same amount.</p></li>
+</ul>
+<figure><img src="img/card-en/p10-2.png" alt="Diagram comparing RECURRING transactions and UNSCHEDULED COF transactions" loading="lazy"><figcaption>Figure 4: Diagram of the split of recurring payments</figcaption></figure>
+<h2 id="s-3-5-3">4.3.3 Storing the card</h2>
+<p>A card can be stored in several ways:</p>
+<ul>
+<li><p><strong>REGISTER (storing the card without a purchase):</strong></p>
+<p>The customer enters card data on the online store, which offers the option of storing the card. Customer authentication is performed first, after which a request to confirm the card's activity is sent to the card issuer. Once confirmed, a reference to this transaction is stored for future use of the card.</p></li>
+<li><p><strong>DEBIT with the "withRegister" flag (normal online purchase with an additional indicator):</strong></p>
+<p>A classic online purchase, where the customer chooses, when paying, to also store the card for future purchases. The customer must authenticate, and the card data is stored on the Bankart Payment Gateway, as is a reference to this first transaction.</p></li>
+<li><p><strong>PREAUTHORIZE with the "withRegister" flag (pre-authorization with an additional indicator):</strong></p>
+<p>A merchant selling physical goods may want to check stock first before confirming payment. When entering the card data, the customer also chooses the option of storing the selected card for future purchases. The customer must authenticate, and the card data together with the reference to the first transaction are stored on the Bankart Payment Gateway.</p></li>
+<li><p><strong>DEREGISTER (removing a stored card)</strong></p>
+<p>This transaction can be carried out either by the merchant or by the customer. This transaction type removes a card already stored with a given merchant. The customer can remove a card if they no longer wish to use it with that merchant, while the merchant removes it if the customer stores a new card without deleting the old one that is no longer used. The merchant is responsible for deleting all card data that is no longer needed (including in the event of ceasing operations). To carry out this transaction, the reference to the first transaction in the series must be sent within the API call (the reference UUID field, mentioned in the next subsection).</p></li>
+</ul>
+<figure><img src="img/card-en/p11-1.png" alt="Diagram of the card-storing transactions: PREAUTHORIZATION + with register, DEBIT + with register and REGISTER, with examples" loading="lazy"></figure>
+<p>The following shows how the individual transaction types that offer the option of storing the card (CoF, MIT, and recurring) must be marked. Both tables showing the main indicators and examples of JSON calls are included.</p>
+
+<h3 id="s-3-5-3-1">4.3.3.1 Marking CoF (Card on File) transactions</h3>
+<table>
+<caption>Figure 5: Table of indicators for CoF transactions</caption>
+<thead>
+<tr><th>JSON</th><th colspan="2">INITIAL - AMT 0</th><th>INITIAL - AMT &lt;&gt;0</th><th>SUBSEQUENT</th></tr>
+</thead>
+<tbody>
+<tr><th>Type</th><td colspan="2"><strong>COF</strong></td><td>COF</td><td>CIT-COF</td></tr>
+<tr><th>Card number</th><td colspan="2">enter</td><td>enter</td><td>stored</td></tr>
+<tr><th><code>transaction Type</code></th><td>REGISTER</td><td>PREAUTHORIZE</td><td>PREAUTHORIZE/DEBIT</td><td>PREAUT/DEBIT</td></tr>
+<tr><th><code>transactionIndicator</code></th><td>\</td><td>SINGLE</td><td>SINGLE</td><td>CARDONFILE</td></tr>
+<tr><th><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>\</td><td>\</td><td>UUID(register)</td></tr>
+<tr><th><code>withRegister</code></th><td>\</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+<tr><th><code>authenticationIndicator</code></th><td>\</td><td>04</td><td>04</td><td>\</td></tr>
+<tr><th><code>recurringFrequency</code></th><td>\</td><td>\</td><td>\</td><td>\</td></tr>
+<tr><th><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>\</td></tr>
+<tr><td colspan="5"><code>authenticationIndicator</code>, <code>recurringFrequency</code> and <code>challengeIndicator</code> are sent in <code>ThreeDSecureData</code></td></tr>
+</tbody>
+</table>
+<p>Within CoF transactions there are 3 possible types of execution:</p>
+<ul>
+<li><p><strong>Initial</strong>, <u>where the amount is 0:</u></p>
+<p>This is a transaction initiated by the customer (CIT), where card data must be entered.</p>
+<ul>
+<li>In the field "<em>transaction Type</em>" the transaction must be marked as REGISTER, which simply stores the card. PREAUTHORIZE can also be selected, where the indicators then differ from a REGISTER transaction</li>
+<li>In the case of a REGISTER transaction, the "withRegister" field is empty. When using a PREAUTHORIZE transaction, the value in the "withRegister" field is TRUE.</li>
+<li>The field "<em>authenticationIndicator</em>" is set to 04 for a PREAUTHORIZE transaction. For REGISTER, the field is left empty. A value of "04" means that only the card is being added, without establishing a recurring/MIT series.</li>
+<li>The field <em>"challengeIndicator"</em> is filled with the value "04", which means that strong authentication (SCA) is required from the card schemes for every initial transaction.</li>
+<li>The other fields marked above do not need to be filled in.</li>
+</ul></li>
+<li><p><strong>Initial</strong>, <u>where the amount differs from 0:</u></p>
+<p>This is a transaction initiated by the customer (CIT), where card data must be entered.</p>
+<ul>
+<li>The field "<em>transaction Type</em>" is marked as DEBIT or PREAUTHORIZE, depending on which transaction type the merchant supports or wishes to carry out.</li>
+<li>In the field "<em>transaction Indicator</em>" the transaction must be marked with SINGLE. This indicates that it is a standalone transaction, i.e. a purchase (no series is established), while at the same time the card data is stored. This is marked in the field "<em>withRegister</em>" with the value TRUE.</li>
+<li>The field "<em>authenticationIndicator</em>" is set to 04 for this type of transaction execution, since it is tied to the field "<em>transaction Type</em>".</li>
+<li>The field <em>"challengeIndicator"</em> is filled with the value "04", which means that strong authentication (SCA) is required from the card schemes for every initial transaction.</li>
+<li>The other fields marked above do not need to be filled in.</li>
+</ul></li>
+<li><p><strong>Subsequent</strong> <u>transactions with a stored card</u>:</p>
+<p>This is a transaction initiated by the customer (CIT), where an already stored card is used.</p>
+<ul>
+<li>In the field "<em>transaction Type</em>" the transaction must be marked as DEBIT or PREAUTHORIZE, depending on which transaction type the merchant supports or wishes to carry out.</li>
+<li>In the field "<em>transaction Indicator</em>" the transaction must be marked with CARDONFILE; this indicates that it is a subsequent transaction, tied to the first one.
+<ul>
+<li>The field "<em>referenceTransactionId</em>" must therefore be filled with the UUID (unique indicator) of the Register or initial transaction, because this lets the system know that strong authentication was already performed at the first transaction and does not need to be performed here.</li>
+</ul></li>
+</ul></li>
+</ul>
+<p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
+<div class="code-sample" data-title="CoF transactions – JSON examples">
+<pre data-label="INITIAL" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
+  "extraData": {
+    "userField1": "00",
+  },
+  "threeDSecureData":{
+    "authenticationIndicator":"04"
+  }
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "SINGLE",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+<pre data-label="SUBSEQUENT" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624ebfa95f6d9",
+  "extraData": {
+    "userField1": "00"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "a4189ed3a0ea2546826a",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": false,
+  "transactionIndicator": "CARDONFILE",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+
+<h3 id="s-3-5-3-2">4.3.3.2 Marking MIT (Merchant Initiated Transactions) transactions</h3>
+<table>
+<caption>Figure 6: Table with indicators for MIT transactions</caption>
+<thead>
+<tr><th>JSON</th><th colspan="2">INITIAL - AMT 0</th><th colspan="2">INITIAL</th><th>SUBSEQUENT</th></tr>
+</thead>
+<tbody>
+<tr><th>Type</th><td colspan="2"><strong>MIT</strong> establish</td><td colspan="2"><strong>MIT</strong> establish</td><td><strong>MIT</strong></td></tr>
+<tr><th>Card number</th><td>enter</td><td>stored</td><td>enter</td><td>stored</td><td>stored</td></tr>
+<tr><th><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTH or DEBIT</td><td>DEBIT</td></tr>
+<tr><th><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>CARDONFILE-MIT</td></tr>
+<tr><th><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
+<tr><th><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+<tr><th><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
+<tr><th><code>recurringFrequency</code></th><td>1</td><td>1</td><td>1</td><td>1</td><td>\</td></tr>
+<tr><th><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
+<tr><td colspan="6"><code>authenticationIndicator</code>, <code>recurringFrequency</code> and <code>challengeIndicator</code> are sent in <code>ThreeDSecureData</code></td></tr>
+</tbody>
+</table>
+<p>Within MIT transactions there are 3 possible types of execution:</p>
+<ul>
+<li><p><strong>Initial</strong>, <u>where the amount is 0 – MIT establish:</u></p>
+<p>With this transaction, the merchant obtains consent to trigger further transactions without the customer's presence. This is a transaction initiated by the merchant (MIT), where card data must be entered, or the card has already been stored via an earlier Register transaction. In both cases, the fields are filled in the same way.</p>
+<ul>
+<li>In the field "<em>transaction Type</em>" the transaction is marked with PREAUTHORIZE.</li>
+<li>In the field "<em>transactionIndicator</em>" the transaction must be marked with INITIAL, since it is the first transaction in the series.</li>
+<li>The "withRegister" field is marked with TRUE, meaning that the card is stored for later payments.</li>
+<li>The field "<em>authenticationIndicator</em>" is automatically set to 02 for this type of transaction execution, since it is tied to the field "<em>transaction Type</em>". The value "02" means that the card is also stored when the MIT series is established.</li>
+<li>The "recurringFrequency" field is filled by default with the value "1", because under the card schemes' strict rules it is not a recurring transaction, since for MIT transactions the amount can differ each month. Here you can enter the desired number of payments in the series.</li>
+<li>If it is a transaction where the card has already been stored, the field "<em>referenceTransactionId</em>" must also be used and filled with the UUID (unique indicator) of the Register or initial transaction in the series, because this lets the system know that strong authentication was already performed at the first transaction and does not need to be performed here.</li>
+<li>The field <em>"challengeIndicator"</em> is filled with the value "04", which means that strong authentication (SCA) is required from the card schemes for every initial transaction.</li>
+</ul></li>
+<li><p><strong>Initial</strong>, <u>where the amount differs from 0 – MIT establish:</u></p>
+<p>This is a transaction initiated by the merchant (MIT), where either card data must be entered, or the card has already been stored via an earlier Register transaction.</p>
+<p>In both cases, the following fields are filled in the same way.</p>
+<ul>
+<li>This transaction establishes an MIT series and, at the same time, actually carries out the purchase of goods, so the field "<em>transaction Type</em>" is marked as DEBIT or PREAUTHORIZE, depending on which transaction type the merchant supports or wishes to carry out.</li>
+</ul>
+<p>The same rules apply to the other fields as for the initial transaction with an amount of 0.</p></li>
+<li><p><strong>Subsequent</strong> <u>MIT transactions</u>:</p>
+<p>This is a transaction initiated by the merchant (MIT), which uses an already stored card.</p>
+<ul>
+<li>The field "<em>transaction Type</em>" is marked with DEBIT, since it is a single-phase transaction.</li>
+<li>In the field "<em>transaction Indicator</em>" the transaction must be marked with CARDONFILE-MIT; this indicates that it is a subsequent transaction, tied to the first one.
+<ul>
+<li>The field "<em>referenceTransactionId</em>" must therefore be filled with the UUID (unique indicator) of the Initial transaction, because this lets the system know that strong authentication was already performed at the first transaction and does not need to be performed here.</li>
+</ul></li>
+<li>The other fields marked above do not need to be filled in.</li>
+</ul></li>
+</ul>
+<p>Example code for INITIAL (first) transactions in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
+<div class="code-sample" data-title="MIT transactions – JSON examples">
+<pre data-label="INITIAL" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9146f6bf",
+  "extraData": {
+    "userField1": "00",
+  }
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "1"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+<pre data-label="SUBSEQUENT" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624ebdc06bed2",
+  "extraData": {
+    "userField1": "00"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "2a06c2a09b69c8eced14",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": false,
+  "transactionIndicator": "CARDONFILE-MERCHANT-INITIATED",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+
+<h3 id="s-3-5-3-3">4.3.3.3 Marking Recurring transactions</h3>
+<table>
+<caption>Figure 7: Table with indicators for Recurring transactions</caption>
+<thead>
+<tr><th>JSON</th><th colspan="2">INITIAL - AMT 0</th><th colspan="2">INITIAL</th><th>SUBSEQUENT</th></tr>
+</thead>
+<tbody>
+<tr><th>Type</th><td colspan="2"><strong>RECURRING</strong> establish</td><td colspan="2"><strong>RECURRING</strong> establish</td><td><strong>RECURRING</strong></td></tr>
+<tr><th>Card number</th><td>enter</td><td>stored</td><td>enter</td><td>stored</td><td>stored</td></tr>
+<tr><th><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTHORIZE or DEBIT</td><td>DEBIT</td></tr>
+<tr><th><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>RECURRING</td></tr>
+<tr><th><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
+<tr><th><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+<tr><th><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
+<tr><th><code>recurringFrequency</code></th><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>\</td></tr>
+<tr><th><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
+<tr><td colspan="6"><code>authenticationIndicator</code>, <code>recurringFrequency</code> and <code>challengeIndicator</code> are sent in <code>ThreeDSecureData</code></td></tr>
+</tbody>
+</table>
+<p>Within Recurring transactions there are again 3 possible types of execution:</p>
+<ul>
+<li><p><strong>Initial</strong>, <u>where the amount is 0 – Recurring establish:</u></p>
+<p>This transaction establishes an MIT series. This is a transaction initiated by the merchant (MIT), where card data must be entered, or the card has already been stored via an earlier Register transaction.</p>
+<p>In both cases, the following fields are filled in the same way.</p>
+<ul>
+<li>In the field "<em>transaction Type</em>" the transaction is marked with PREAUTHORIZE.</li>
+<li>In the field "<em>transactionIndicator</em>" the transaction must be marked with INITIAL, because it is the first transaction in the series.</li>
+<li>The "withRegister" field is marked with TRUE, meaning that the card is stored.</li>
+<li>The field "<em>authenticationIndicator</em>" is automatically set to 02 for this type of transaction execution, since it is tied to the field "<em>transaction Type</em>". The value "02" means that the card is also stored when the MIT series is established.</li>
+<li>The "recurringFrequency" field is by default filled with a value other than 1, i.e. with the number of transactions to be carried out in this series. Here you can enter the desired number of payments in the series.</li>
+<li>If it is a transaction where the card has already been stored, the field "<em>referenceTransactionId</em>" must also be used and filled with the UUID (unique indicator) of the Register or initial transaction in the series, because this lets the system know that strong authentication was already performed at the first transaction and does not need to be performed here.</li>
+<li>The field <em>"challengeIndicator"</em> is filled with the value "04", which means that strong authentication (SCA) is required from the card schemes for every initial transaction.</li>
+</ul></li>
+<li><p><strong>Initial</strong>, <u>where the amount differs from 0 – Recurring establish:</u></p>
+<p>This is a transaction initiated by the merchant (MIT), where either card data must be entered, or the card has already been stored via an earlier Register transaction.</p>
+<p>In both cases, the following fields are filled in the same way.</p>
+<ul>
+<li>This transaction establishes an MIT series and, at the same time, actually carries out the purchase of goods, so the field "<em>transaction Type</em>" is marked as DEBIT or PREAUTHORIZE, depending on which transaction type the merchant supports or wishes to carry out.</li>
+</ul>
+<p>The same rules apply to the other fields as for the initial transaction with an amount of 0.</p></li>
+<li><p><strong>Subsequent</strong> <u>Recurring transactions</u>:</p>
+<p>This is a transaction initiated by the merchant (MIT), which uses an already stored card.</p>
+<ul>
+<li>The field "<em>transaction Type</em>" is marked with DEBIT, since it is a single-phase transaction.</li>
+<li>In the field "<em>transaction Indicator</em>" the transaction must be marked with RECURRING; this indicates that it is a subsequent transaction, tied to the first one.
+<ul>
+<li>The field "<em>referenceTransactionId</em>" must therefore be filled with the UUID (unique indicator) of the Initial transaction, because this lets the system know that strong authentication was already performed at the first transaction and does not need to be performed here.</li>
+</ul></li>
+<li>The other fields marked above do not need to be filled in</li>
+</ul></li>
+</ul>
+<p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
+<div class="code-sample" data-title="Recurring transactions – JSON examples">
+<pre data-label="INITIAL" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9951e2ac",
+  "extraData": {
+    "userField1": "05",
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "2"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+<pre data-label="SUBSEQUENT" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624ebf19af16d",
+  "extraData": {
+    "userField1": "00"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "4a58b83ad5794fa66041",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "Pair of shoes",
+  "withRegister": false,
+  "transactionIndicator": "RECURRING",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"</pre>
+</div>

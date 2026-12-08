@@ -1,0 +1,17 @@
+<p>The API call therefore also sends an additional array, <em><code>payByLink</code></em>, populated with two additional fields, which are described in more detail here.</p>
+<h2 id="s-7-2-1">10.2.1 sendByEmail field</h2>
+<p>If the merchant wants to trigger Pay by Link API transactions, the API Request must include (mandatory fields for the API) <strong><code>"sendByEmail": false</code></strong>, and <strong><code>"email": "janez.novak@kupec.si"</code></strong>, whereby the merchant sends the customer an e-mail from their own domain/address containing the link to the transaction. The link to the transaction (entry mask) is found in <strong><code>"redirectUrl"</code></strong> , from where the merchant can copy the link and include it in the e-mail. (example <code>"redirectUrl": https://gateway.bankart.si/3ds/challenge/1234a567bc89def0ghij</code>).</p>
+<!--sample--><div class="code-sample" data-title="Pay by Link – payByLink fields and redirectUrl"><pre data-label="Request excerpt" data-lang="json">{
+  "customer": {
+    "email": "janez.novak@kupec.si"
+  },
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 60
+  }
+}</pre><pre data-label="Response excerpt" data-lang="json">{
+  "redirectUrl": "https://gateway.bankart.si/3ds/challenge/1234a567bc89def0ghij"
+}</pre></div><!--/sample-->
+<h2 id="s-7-2-2">10.2.2 expirationInMinute</h2>
+<p>If the merchant sends (an optional field) <strong><code>"expirationInMinute": 60</code></strong>, the transaction's validity is limited to 60 minutes. If the entered value exceeds Bankart's default value of 4320 minutes (72 hours, i.e. 3 days), the transaction is limited to 4320 minutes.</p>
+<p>Additional documentation describing the API field is available at: <a href="https://gateway.bankart.si/documentation/apiv3?php#transaction-data-pay-by-link" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3?php#transaction-data-pay-by-link</a></p>

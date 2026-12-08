@@ -1,0 +1,288 @@
+{
+ "title": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce",
+ "short": "Kartična plačila",
+ "chapters": [
+  {
+   "num": "",
+   "title": "Hiter začetek",
+   "pages": [
+    {
+     "id": "quickstart",
+     "num": "",
+     "title": "Hiter začetek",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "1",
+   "title": "Pregled",
+   "pages": [
+    {
+     "id": "2-1",
+     "num": "1.1",
+     "title": "Potek spletne transakcije",
+     "aud": "all"
+    },
+    {
+     "id": "1",
+     "num": "1.2",
+     "title": "Slovar",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "Preden začnete",
+   "pages": [
+    {
+     "id": "3-1",
+     "num": "2.1",
+     "title": "Glavni koraki uvedbe podpore",
+     "aud": "all"
+    },
+    {
+     "id": "3-2",
+     "num": "2.2",
+     "title": "Tehnična dokumentacija in zahteve",
+     "aud": "all"
+    },
+    {
+     "id": "contacts",
+     "num": "2.3",
+     "title": "Kontakti in podpora",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Dostop in podatki za povezavo",
+   "pages": [
+    {
+     "id": "5-1",
+     "num": "3.1",
+     "title": "Dostop do portala",
+     "aud": "all"
+    },
+    {
+     "id": "4-2",
+     "num": "3.2",
+     "title": "Prevzem podatkov za povezavo s Payment Gateway-om",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Tehnična integracija",
+   "pages": [
+    {
+     "id": "3-3",
+     "num": "4.1",
+     "title": "Podpora procesiranju transakcij na strani trgovca",
+     "aud": "dev"
+    },
+    {
+     "id": "3-4",
+     "num": "4.2",
+     "title": "Pridobivanje kartičnih podatkov od kupca",
+     "aud": "dev"
+    },
+    {
+     "id": "3-5",
+     "num": "4.3",
+     "title": "Tipi podprtih transakcij na Payment Gateway-u",
+     "aud": "dev"
+    },
+    {
+     "id": "3-6",
+     "num": "4.4",
+     "title": "Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)",
+     "aud": "dev"
+    },
+    {
+     "id": "3-7",
+     "num": "4.5",
+     "title": "Podpora spletnemu plačevanju na obroke",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Statusi, napake in obvestila",
+   "pages": [
+    {
+     "id": "statuses",
+     "num": "5.1",
+     "title": "Statusi transakcij in obvestila (callback)",
+     "aud": "dev"
+    },
+    {
+     "id": "4-7",
+     "num": "5.2",
+     "title": "Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Testiranje",
+   "pages": [
+    {
+     "id": "4-1",
+     "num": "6.1",
+     "title": "Osnovne informacije",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "4-3",
+     "num": "6.2",
+     "title": "Testne kartice",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "4-4",
+     "num": "6.3",
+     "title": "Testiranje s simulacijskim konektorjem",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "4-5",
+     "num": "6.4",
+     "title": "Testiranje xPays plačilnih metod",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "test-scenarios",
+     "num": "6.5",
+     "title": "Testni scenariji",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Prehod v produkcijsko okolje",
+   "pages": [
+    {
+     "id": "4-6",
+     "num": "7",
+     "title": "Prehod v produkcijsko okolje",
+     "aud": "all",
+     "env": "prod"
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Spremljanje transakcij",
+   "pages": [
+    {
+     "id": "5-2",
+     "num": "8.1",
+     "title": "Pregled grafičnega vmesnika",
+     "aud": "biz"
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Pay by Link prek uporabniškega vmesnika",
+   "pages": [
+    {
+     "id": "6-1",
+     "num": "9.1",
+     "title": "Opis storitve Pay by Link",
+     "aud": "biz"
+    },
+    {
+     "id": "6-2",
+     "num": "9.2",
+     "title": "Prednost storitve Pay by Link",
+     "aud": "biz"
+    },
+    {
+     "id": "6-3",
+     "num": "9.3",
+     "title": "Shema delovanja poteka storitve Pay by Link",
+     "aud": "biz"
+    },
+    {
+     "id": "6-4",
+     "num": "9.4",
+     "title": "Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala",
+     "aud": "biz"
+    },
+    {
+     "id": "6-5",
+     "num": "9.5",
+     "title": "Podroben opis razdelkov za vnos podatkov v maski Pay by Link",
+     "aud": "biz"
+    }
+   ]
+  },
+  {
+   "num": "10",
+   "title": "Pay by Link prek API klica",
+   "pages": [
+    {
+     "id": "7-1",
+     "num": "10.1",
+     "title": "Obvezni in neobvezni parametri v PBL API klicu",
+     "aud": "dev"
+    },
+    {
+     "id": "7-2",
+     "num": "10.2",
+     "title": "Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije",
+     "aud": "dev"
+    },
+    {
+     "id": "7-3",
+     "num": "10.3",
+     "title": "Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije",
+     "aud": "dev"
+    },
+    {
+     "id": "7-4",
+     "num": "10.4",
+     "title": "Pošiljanje povezave kupcu",
+     "aud": "dev"
+    },
+    {
+     "id": "7-5",
+     "num": "10.5",
+     "title": "Status uspešnih, neuspešnih in preklicanih transakcij",
+     "aud": "dev"
+    },
+    {
+     "id": "7-6",
+     "num": "10.6",
+     "title": "Spremljanje statusa plačila preko Callback URL",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "",
+   "title": "Vodenje sprememb v navodilih (changelog)",
+   "pages": [
+    {
+     "id": "8",
+     "num": "",
+     "title": "Vodenje sprememb v navodilih (changelog)"
+    }
+   ]
+  }
+ ]
+}

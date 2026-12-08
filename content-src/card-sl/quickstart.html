@@ -1,0 +1,157 @@
+<p>Od prejetih podatkov za povezavo do prvega uspešnega testnega plačila s kartico v petih korakih (ok. 15 minut). Podrobnosti so v povezanih poglavjih.</p>
+<h2 id="qs-need">Kaj potrebujete</h2><div class="need"><div><b>API uporabniško ime in geslo</b><span>dostop do API vmesnika</span></div><div><b>API Key</b><span>ključ simulacijskega konektorja</span></div><div><b>Shared Secret</b><span>za podpis klicev</span></div><div><b>Callback URL</b><span>naslov na vašem strežniku</span></div></div>
+<h2 id="qs-steps">Koraki</h2><ol class="steps">
+<li><h3>Prevzemite podatke za povezavo</h3><p>V Payment Gateway portalu pod »Connectors« prevzemite API Key in Shared Secret simulacijskega konektorja (oznaka »Sim«), pod »Users« pa API uporabniško ime in geslo.</p><p class="more">→ <a data-to="4-2">3.2 Prevzem podatkov za povezavo</a></p></li>
+<li><h3>Pošljite debit klic</h3><p>Pošljite zahtevek z zneskom, preusmeritvenimi naslovi, <code>callbackUrl</code> in podatki kupca (ti so potrebni za 3-D Secure). Primer klica je na desni.</p><p class="more">→ <a data-to="3-2">2.2 Tehnična dokumentacija in zahteve</a> · <a data-to="3-4" data-anchor="zakaj-podatki-kupca">4.2 Podatki kupca</a></p></li>
+<li><h3>Preusmerite kupca in plačajte s testno kartico</h3><p>Kupca preusmerite na prejeti <code>redirectUrl</code> in vnesite testno kartico, npr. <code>4111 1111 1111 1111</code> (uspešno) ali <code>4242 4242 4242 4242</code> (neuspešno).</p><p class="more">→ <a data-to="4-3">6.2 Testne kartice</a></p></li>
+<li><h3>Obdelajte rezultat</h3><p>Končni rezultat prejmete na <code>callbackUrl</code>, kupec pa se vrne na <code>successUrl</code>, <code>errorUrl</code> ali <code>cancelUrl</code>.</p><p class="more">→ <a data-to="statuses">5.1 Statusi transakcij in obvestila</a></p></li>
+<li><h3>Preverite transakcijo v portalu</h3><p>Transakcijo poiščite v portalu po <code>merchantTransactionId</code> in preverite njen status.</p><p class="more">→ <a data-to="5-2" data-anchor="s-5-2-1">8.1.1 Pregled podrobnosti transakcije</a></p></li>
+</ol>
+<div class="done"><p><b>Uspelo?</b> Osnovni potek plačila deluje. Nadaljujte z naslednjimi poglavji:</p></div><div class="next"><a data-to="3-5"><b>Tipi transakcij</b><span>4.3 – preauthorize, capture, refund …</span></a><a data-to="test-scenarios"><b>Testni scenariji</b><span>6.5 – vsi primeri za testiranje</span></a><a data-to="4-6"><b>Prehod v produkcijo</b><span>7 – kontrolni seznam</span></a></div>
+<div class="code-sample" data-title="Prvo testno plačilo"><pre data-label="cURL" data-lang="bash"># Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+const body = {
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+String body = """
+  {
+    "merchantTransactionId": "test-0001",
+    "amount": "9.99",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "customer": {
+      "firstName": "Janez",
+      "lastName": "Novak",
+      "billingAddress1": "Testni naslov 1",
+      "billingCity": "Ljubljana",
+      "billingPostcode": "1000",
+      "billingCountry": "SI",
+      "email": "janez.novak@kupec.si",
+      "ipAddress": "98.765.432.10"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div>

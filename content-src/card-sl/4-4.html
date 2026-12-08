@@ -1,0 +1,12 @@
+<p>Za potrebe testiranja bomo definirali vašega testnega trgovca, s katerim preverite delovanje svojega sistema. Na plačnikovi strani bo odziv simuliran.</p>
+<p>Po tem ko sprožite transakcijo se prikaže vnosna maska (na sliki), če uporabljate preusmeritev na HPP, ali pa se prikaže integrirana vnosna maska na vaši trgovini, če uporabljate payment.js integracijo. V obeh primerih je potreben vnos podatkov testne kartice, ki ste jih dobili s strani Bankarta oz. banke.</p>
+<figure><img src="img/card-sl/p36-2.png" alt="Bankartova vnosna maska za kartične podatke" loading="lazy"><figcaption>Slika 32: Bankartova nova vnosna maska</figcaption></figure>
+<p>Po vnosu podatkov in kliku na gumb »Plačaj« se v testnem okolju (v produkcijem se ne pokaže) prikaže ekran za simulacijo 3D Secure avtentikacije in možnost izbire rezultata avtentikacije. Kartične sheme kot indikator, da je bila izvedena močna avtentikacija (SCA) uporabljajo vrednost ECI 05, zato boste v večini primerov izbrali to opcijo ali pa opcijo »Failed«.</p>
+<figure><img src="img/card-sl/p37-1.png" alt="Simulacija 3-D Secure z izbiro rezultata avtentikacije (ECI 05, ECI 06, ECI 07, Failed)" loading="lazy"><figcaption>Slika 33: Možnost izbire rezultzata avtentikacije pri simulacijskem konektorju</figcaption></figure>
+<ul>
+  <li><strong>ECI 05:</strong> Transakcija je avtenticirana</li>
+  <li><strong>ECI 06:</strong> Pri transakciji je bil neuspešno izveden poskus avtentikacije</li>
+  <li><strong>ECI 07:</strong> Transakcija ni bila avtenticirana</li>
+  <li><strong>Failed:</strong> Avtentikacija se ne izvede, transakcija se prekine</li>
+</ul>
+<p>Po kliku na gumb submit, se transakcija izvede do konca, kjer se potem prikaže ekran z rezultatom uspešnosti transakcije.</p>

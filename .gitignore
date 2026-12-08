@@ -1,0 +1,7 @@
+# local / generated helpers
+__pycache__/
+*.pyc
+*.zip
+_site/
+.DS_Store
+Thumbs.db

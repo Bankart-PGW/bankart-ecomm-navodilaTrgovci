@@ -1,0 +1,228 @@
+<!--api--><div class="apicard"><p class="api-desc">Instant payout to the customer’s alias, with no reference to a purchase.</p><div class="ep"><span class="m post">POST</span><code>https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout</code><button type="button" class="cp" data-copy="https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout">Copy</button></div><div class="facts"><span>Authentication: <b>ClientID and ClientSecret</b></span><span>Signature: <b>Hash Key</b></span><span>Format: <b>JSON</b></span><span>Environment: <b>sandbox and production</b></span></div><p class="api-h">Responses and result</p><div class="resp"><div><span class="code c2">SENT</span><span>The payout request was sent for processing – <a data-to="4-3">5.1</a></span></div><div><span class="code c2">callback</span><span>Final status on the <code>callbackUrl</code> – <a data-to="6-4">5.2</a></span></div></div><p class="api-h">Status flow</p><div class="sflow"><span class="">SENT</span><i>→</i><span class="ok">ACCP</span><i>or</i><span class="bad">ERRR</span><i>· result on callbackUrl</i></div><div class="code-sample" data-title="Example call: Payout"><pre data-label="cURL" data-lang="bash"># Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+curl -X POST "https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout" \
+  -H "X-Request-ID: $(uuidgen)" \
+  -H "X-IBM-Client-Id: {clientId}" \
+  -H "X-IBM-Client-Secret: {clientSecret}" \
+  -H "X-State: success" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0003",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0003"
+  },
+  "amount": 12.00,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Payout",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0003",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0003"
+  },
+  "amount": 12.00,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Payout",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+JSON;
+$ch = curl_init("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+    'X-Request-ID: ' . bin2hex(random_bytes(16)),
+    'X-IBM-Client-Id: ' . $clientId,
+    'X-IBM-Client-Secret: ' . $clientSecret,
+    'X-State: ' . 'success',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+const body = {
+  "merchantTransactionId": "flik-0003",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0003"
+  },
+  "amount": 12.00,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Payout",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+};
+const res = await fetch(`https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Request-ID': crypto.randomUUID(),
+    'X-IBM-Client-Id': clientId,
+    'X-IBM-Client-Secret': clientSecret,
+    'X-State': 'success',
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+String body = """
+  {
+    "merchantTransactionId": "flik-0003",
+    "paymentIdentification": {
+      "instructionId": "my-instruction-0003"
+    },
+    "amount": 12.00,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Payout",
+    "alias": "0038630717166",
+    "customField": { },
+    "callbackData": {
+      "successUrl": "https://example.com/redirect/success",
+      "errorUrl": "https://example.com/redirect/error",
+      "cancelUrl": "https://example.com/redirect/cancel",
+      "callbackUrl": "https://example.com/redirect/callback"
+    }
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout"))
+    .header("Content-Type", "application/json")
+    .header("X-Request-ID", UUID.randomUUID().toString())
+    .header("X-IBM-Client-Id", clientId)
+    .header("X-IBM-Client-Secret", clientSecret)
+    .header("X-State", "success")
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout");
+request.Headers.Add("X-Request-ID", Guid.NewGuid().ToString());
+request.Headers.Add("X-IBM-Client-Id", clientId);
+request.Headers.Add("X-IBM-Client-Secret", clientSecret);
+request.Headers.Add("X-State", "success");
+var body = """
+{
+  "merchantTransactionId": "flik-0003",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0003"
+  },
+  "amount": 12.00,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Payout",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<h2 id="s-7-2-request">Initial API call</h2>
+<p>The payout request is sent to the following endpoint:</p>
+<p><code>POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout</code></p>
+<p>Example call content:</p>
+<div class="code-sample" data-title="Payout – initial API call">
+<pre data-label="Endpoint" data-lang="http">POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/payout</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "flik-2075758116121-44",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-111d5651"
+  },
+  "amount": 12.00,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Test transaction FlikConnect payout",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://trgovec.si/success",
+    "errorUrl": "https://trgovec.si/error",
+    "cancelUrl": "https://trgovec.si/cancel",
+    "callbackUrl": "https://trgovec.si/callback"
+  }
+}</pre>
+</div>
+<p><strong>Content guidelines for submitting key data:</strong></p>
+<table>
+<thead>
+<tr><th>Field</th><th>Type</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transaction ID assigned by the merchant.</td></tr>
+<tr><td><code>amount</code></td><td>number</td><td>The amount. Use a decimal point, with a maximum of two decimal places.</td></tr>
+<tr><td><code>currency</code></td><td>string</td><td>The currency is always EUR.</td></tr>
+<tr><td><code>callbackData</code></td><td>object</td><td>The addresses at which the payment result is received, or to which the user is redirected. This data is mandatory in every call.</td></tr>
+<tr><td><code>description</code></td><td>string</td><td>The message shown to the customer in the Flik application. It is also visible as the transaction description on bank statements.</td></tr>
+<tr><td><code>alias</code></td><td>string</td><td>The alias to which the payout will be made. If this field is empty, the request cannot be sent.</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-7-2-response">API call response</h2>
+<div class="code-sample" data-title="Payout – API call response">
+<pre data-label="Response" data-lang="json">{
+  "responseData": {
+    "paymentId": "0d805141-4457-42f6-90ee-8672b67bc74c",
+    "merchantTransactionId": "flik-20260807132707-wuwyu",
+    "endToEndId": "FMTASI2020260807152708XnG49k6MksJcZ",
+    "transactionId": "35612",
+    "transactionStatus": "SENT",
+    "flikTypeDescription": "Payout"
+  }
+}</pre>
+</div>
+<p><strong>Explanation of the fields in the responses (<a data-to="7-1">4.10</a> and 7.2):</strong></p>
+<table>
+<thead>
+<tr><th>Field</th><th>Type</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>paymentId</code></td><td>string</td><td>Unique payment identifier assigned by Flik Connect.</td></tr>
+<tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transactionId assigned by the merchant.</td></tr>
+<tr><td><code>endToEndId</code></td><td>string</td><td>Unique value for tracking the transaction across different systems.</td></tr>
+<tr><td><code>transactionId</code></td><td>string</td><td>Unique internal value through which information about the request can be obtained.</td></tr>
+<tr><td><code>transactionStatus</code></td><td>string</td><td>Request status (see <a data-to="4-3">chapter 5.1</a>).</td></tr>
+<tr><td><code>flikTypeDescription</code></td><td>string</td><td>Type of Flik request (see glossary of terms, <a data-to="1-2">chapter 1.2</a>).</td></tr>
+</tbody>
+</table>
+
+<h2 id="s-7-2-result">Request result</h2>
+<p>A response indicating whether the request was successful is received at the <code>callbackUrl</code> provided in the initial API call:</p>
+<div class="code-sample" data-title="Payout – request result (callback)">
+<pre data-label="Callback" data-lang="json">{
+  "transactionId": "546545",
+  "transactionStatus": "ACCP",
+  "statusTimestamp": "2025-11-06T13:30:21.124+01:00"
+}</pre>
+</div>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Technical questions about the integration: Bankart support, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> (working days between 8:00 and 15:00). All contacts: <a data-to="contacts">2.3 Contacts and support</a>.</p></div><!--/contact-->

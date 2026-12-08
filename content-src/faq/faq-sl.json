@@ -1,0 +1,2102 @@
+{
+ "categories": [
+  {
+   "id": "start",
+   "title": "Začetek sodelovanja in pogodba"
+  },
+  {
+   "id": "portal",
+   "title": "Portal: dostop in uporabniki"
+  },
+  {
+   "id": "integration",
+   "title": "Integracija in API"
+  },
+  {
+   "id": "testing",
+   "title": "Testiranje in prehod v produkcijo"
+  },
+  {
+   "id": "sandbox",
+   "title": "Okolje sandbox",
+   "special": true,
+   "intro": "<p><strong>Sandbox</strong> je ločeno testno okolje Bankartovega Payment Gateway-a na lastni domeni <a href=\"https://bankart.paymentsandbox.cloud\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud</a>. Namenjeno je preizkusu funkcionalnosti <strong>pred podpisom pogodbe z banko</strong>, s plačili v njem ne prenašate pravega denarja in ni povezano s produkcijo.</p>"
+  },
+  {
+   "id": "transactions",
+   "title": "Tipi transakcij, zajem, stornacija in vračilo"
+  },
+  {
+   "id": "errors",
+   "title": "Statusi in napake transakcij"
+  },
+  {
+   "id": "postback",
+   "title": "Callback in postback"
+  },
+  {
+   "id": "xpays",
+   "title": "Google Pay, Apple Pay in Click to Pay"
+  },
+  {
+   "id": "pbl",
+   "title": "Pay by Link"
+  },
+  {
+   "id": "flik",
+   "title": "Flik"
+  }
+ ],
+ "items": [
+  {
+   "id": "q-start-how-to-enable",
+   "cat": "start",
+   "q": "Kako omogočimo spletna plačila preko Bankart Payment Gatewaya?",
+   "a": "<p>Na področju spletnih trgovin kot procesni center sodelujemo z naslednjimi bankami: NLB, OTP in Sparkasse Pay. Prvi dve omogočata plačila s karticami Mastercard, Visa in Maestro, zadnja pa omogoča plačila s karticami Diners. Za Flik spletna plačila sodelujemo z bankami NLB, OTP, DH, PHV, LON, GB in DBS.</p><p>Ko imate z eno od teh bank podpisano pogodbo za odprtje spletnega terminala, vam pošljemo API podatke, dokumentacijo in navodila za implementacijo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-start-fees",
+   "cat": "start",
+   "q": "Kakšna je provizija oz. kakšni so stroški za uporabo portala in spletnih plačil?",
+   "a": "<p>Stroški vodenja računa in provizije prihajajo z naslova banke, zato morate za več informacij povprašati njih. Bankart vam nudi tehnično in vsebinsko podporo.</p>",
+   "links": [],
+   "source": "support"
+  },
+  {
+   "id": "q-start-add-cards",
+   "cat": "start",
+   "q": "Na svoji spletni trgovini imamo preko Bankarta že omogočena Flik plačila. Kako dodamo še kartična plačila?",
+   "a": "<p>Če že imate sklenjeno pogodbo za spletna Flik plačila, se lahko za dodajanje kartičnih spletnih plačil obrnete na vašo banko. Pogodbo za kartična spletna plačila lahko sklenete z naslednjimi bankami: NLB, OTP (ti dve omogočata plačila s karticami Visa in Mastercard) in Sparkasse Pay (za kartice Diners).</p><p>Ostale banke (DH, DBS, GB, LON, PHV) z nami sodelujejo le pri Flik spletnih trgovcih, zato žal ne omogočajo tudi kartičnih spletnih plačil preko našega Payment Gatewaya.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-start-add-flik",
+   "cat": "start",
+   "q": "Na svoji spletni trgovini imamo preko Bankarta že omogočena kartična plačila. Kako dodamo še Flik plačila?",
+   "a": "<p>Če že imate sklenjeno pogodbo za spletna kartična plačila, se lahko za dodajanje Flik spletnih plačil obrnete na vašo banko. Pogodbo za Flik spletna plačila lahko sklenete z naslednjimi bankami: NLB, OTP (ti dve omogočata tudi kartična plačila) ali pa DH, PHV, DBS, LON in GB, ki z nami sodelujejo na področju Flik spletnih plačil.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "what-is-flik"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-start-diners",
+   "cat": "start",
+   "q": "Ali lahko preko svoje spletne trgovine sprejemam plačila s karticami Diners?",
+   "a": "<p>Za spletna plačila s karticami Diners se obrnite na Sparkasse Pay (<a href=\"mailto:prodajna.mesta@sparkassepay.si\">prodajna.mesta@sparkassepay.si</a>), s katero morate podpisati ločeno pogodbo.</p><p>Ko imate podpisano pogodbo za odprtje spletnega terminala, vam pošljemo nove testne API podatke, s katerimi testirate transakcije.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    },
+    {
+     "doc": "card",
+     "page": "4-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-start-add-transaction-types",
+   "cat": "start",
+   "q": "Preko vas že imamo omogočena spletna plačila določenega tipa, radi pa bi dodali še druge tipe transakcij. Kakšen je postopek?",
+   "a": "<p>Vse spremembe glede načina potrjevanja ter tipov transakcij, ki jih imate ali želite imeti omogočene, urejate neposredno z vašo banko, saj jih je treba urediti pogodbeno.</p><p>Ko je to urejeno tudi v pogodbi, morate dodatne tipe transakcij na vaši strani še implementirati in testirati, za kar uporabite testne kartice in testni konektor.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-3"
+    },
+    {
+     "doc": "card",
+     "page": "4-4"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-start-remove-transaction-types",
+   "cat": "start",
+   "q": "Na spletni trgovini imamo omogočenih več tipov transakcij, ki pa jih ne potrebujemo več v tolikšni meri. Kakšen je postopek za odstranitev tipov transakcij?",
+   "a": "<p>Vse spremembe, ki se tičejo pogodbenih zadev, morate urejati neposredno z vašo banko.</p>",
+   "links": [],
+   "source": "support"
+  },
+  {
+   "id": "q-start-company-data-change",
+   "cat": "start",
+   "q": "Zamenjali bomo podatke podjetja (npr. TRR, naziv ipd.). Komu moramo sporočiti spremembe?",
+   "a": "<p>Vse spremembe, ki se tičejo pogodbenih zadev, morate urejati neposredno z vašo banko.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-start-domain-change",
+   "cat": "start",
+   "q": "Spremenili bomo domeno oz. URL naše spletne trgovine. Kaj moramo narediti, da bodo spletna plačila delovala še naprej?",
+   "a": "<p>Vse spremembe, ki se tičejo pogodbenih zadev, morate urejati neposredno z vašo banko. Pri menjavi domene oz. URL vaše spletne trgovine morate spremembo javiti pravočasno, da se uredi v zaledju in da ne bo prišlo do morebitnih zavrnjenih transakcij s strani kartičnih shem.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-first-login",
+   "cat": "portal",
+   "q": "Želim se prvič prijaviti v portal Bankart, vendar mi ob vpisu javi, da so moji podatki neveljavni (»Wrong Credentials«).",
+   "a": "<p>Na začetku ste od nas prejeli e-poštno sporočilo z geslom in povezavo do portala, v ločenem SMS sporočilu na kontaktno številko, ki je navedena v vaši pogodbi, pa še uporabniško ime. Pri vpisovanju pazite na presledke ter velike in male začetnice.</p><p>Ob prvi prijavi morate v naslednjem koraku to geslo spremeniti.</p><p>V primeru, da imate težave z dostopom do portala, se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, kamor nam za potrebe identifikacije posredujte številko vaše pogodbe ter uporabniško ime (username), s katerim se poskušate prijaviti.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-no-credentials",
+   "cat": "portal",
+   "q": "Nismo prejeli podatkov za dostop do portala.",
+   "a": "<p>Na začetku ste od nas prejeli e-poštno sporočilo z geslom in povezavo do portala, v ločenem SMS sporočilu na kontaktno številko, ki je navedena v vaši pogodbi, pa še uporabniško ime. Če SMS sporočila ali e-pošte niste prejeli, je razlog lahko v drugačnih podatkih, ki so zavedeni v sistemu.</p><p>Obrnite se na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, kamor nam za potrebe identifikacije posredujte številko vaše pogodbe, davčno številko in naziv podjetja ter banko, pri kateri ste sklenili pogodbo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    },
+    {
+     "doc": "card",
+     "page": "5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-forgot-password",
+   "cat": "portal",
+   "q": "Pozabili smo geslo za dostop do portala. Nam lahko posredujete novo?",
+   "a": "<p>V primeru, da imate težave z dostopom do portala, se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, kamor nam za potrebe identifikacije posredujte številko vaše pogodbe ter uporabniško ime (username), s katerim se poskušate prijaviti. Za zamenjavo gesla vam lahko nato posredujemo povezavo za ponastavitev.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-wrong-credentials",
+   "cat": "portal",
+   "q": "Pri prijavi na portal za spletna plačila smo uporabili dostopne podatke, ki so do zdaj delovali, a dobimo napako »Wrong credentials«.",
+   "a": "<p>Poskusite izbrisati piškotke v brskalniku, ga ponovno odpreti in prijavne podatke vpisati ročno, pri tem pa pazite na presledke ter velike in male začetnice. Če uporabljate upravitelja gesel (password manager), se prepričajte, da sta shranjena geslo in uporabniško ime pravilna.</p><p>V primeru, da imate težave z dostopom do portala, se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, kamor nam za potrebe identifikacije posredujte številko vaše pogodbe ter uporabniško ime (username), s katerim se poskušate prijaviti. Za zamenjavo gesla vam lahko nato posredujemo povezavo za ponastavitev.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-add-users",
+   "cat": "portal",
+   "q": "Ali lahko dodamo več uporabnikov, ki bi imeli dostop do portala?",
+   "a": "<p>Če želite dodati več uporabniških dostopov (lahko tudi z različnimi pravicami), se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p><p>Število uporabnikov je omejeno na največ 4.</p><p>Priporočamo, da uporabite skupni e-poštni naslov, ki bo nosilec uporabniškega dostopa, npr. <code>info@company.com</code>. Do tega uporabnika imajo nato na vaši strani dostop vsi, ki imajo dostop do tega skupnega e-poštnega naslova.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-user-left",
+   "cat": "portal",
+   "q": "Uporabniški dostop je bil vezan na sodelavca, ki ni več zaposlen pri nas oz. je izgubil dostop. Kaj naj naredimo?",
+   "a": "<p>Če uporabnik, na katerega je vezan dostop, ni več zaposlen pri vas ali pa je izgubil dostop do svojega e-poštnega naslova, bomo njegov uporabniški dostop izklopili in definirali novega.</p><p>Priporočamo, da uporabite skupni e-poštni naslov, ki bo nosilec uporabniškega dostopa, npr. <code>info@company.com</code>. Do tega uporabnika imajo nato na vaši strani dostop vsi, ki imajo dostop do tega skupnega e-poštnega naslova.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-users-tab",
+   "cat": "portal",
+   "q": "V navodilih je omenjen zavihek Users, ki pa ga na naši strani ne vidimo.",
+   "a": "<p>Če zavihka Users ne vidite, se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a> in nam posredujte vaše uporabniško ime, da preverimo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-page-size",
+   "cat": "portal",
+   "q": "Ali lahko v seznamu transakcij vidimo več kot 25 transakcij na stran?",
+   "a": "<p>Žal ne, omejitev je 25 transakcij na stran.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-transaction-missing",
+   "cat": "portal",
+   "q": "V sistem smo prejeli uspešno transakcijo, kupec je bil bremenjen, a transakcije v seznamu transakcij ne najdemo.",
+   "a": "<p>Če je bila transakcija izvedena, a je ne vidite v seznamu transakcij, jo poskusite poiskati v filtru nad seznamom po polju <code>TransactionID</code>. Hkrati nam to sporočite tudi na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, da preverimo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2"
+    },
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-transaction-logs"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-portal-export",
+   "cat": "portal",
+   "q": "Kako izvozimo seznam izvedenih transakcij?",
+   "a": "<p>Na zavihku Transactions izberite podzavihek Data Export, kjer so prikazani vsi že zgenerirani izvozni dokumenti z datumom izvoza, tipom podatkov, statusom in možnostjo prenosa (Download) ali izbrisa (Delete).</p><ul><li>Kliknite gumb »New Transaction Export«.</li><li>Izberite želene filtre in tip datoteke (.csv ali .xlsx) ter kliknite »Generate«.</li><li>Počakajte nekaj trenutkov, da se dokument zgenerira, in ga prenesite. Če se po 30 sekundah možnosti ne prikažeta, osvežite stran.</li></ul><p>Posamezno stran seznama transakcij lahko hitro izvozite v .csv tudi z gumbom desno zgoraj nad seznamom.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-4"
+    },
+    {
+     "doc": "flik",
+     "page": "ui-export"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-portal-transaction-issue",
+   "cat": "portal",
+   "q": "Na portalu imamo težavo z določeno kartično ali Flik transakcijo ali z več njimi. Na koga se lahko obrnemo?",
+   "a": "<p>V primeru težav s transakcijami se lahko obrnete na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>. Za lažjo identifikacijo nam posredujte <code>uuid</code>, znesek in čas transakcije ter opis težave.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-1"
+    },
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-transaction-logs"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-documentation",
+   "cat": "integration",
+   "q": "Kje lahko dobimo navodila za implementacijo spletnih plačil?",
+   "a": "<p>Navodila za implementacijo smo vam posredovali ob kreiranju vašega dostopa. Če jih ne najdete ali pa imate zaradi časovnega odmika že starejšo različico, je najnovejša različica navodil (SLO/ENG) na voljo na naši spletni strani <a href=\"https://www.bankart.si/payment-gateway\" target=\"_blank\" rel=\"noopener\">https://www.bankart.si/payment-gateway</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    },
+    {
+     "doc": "flik",
+     "page": "basic-info"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-api-credentials",
+   "cat": "integration",
+   "q": "Kje lahko prevzamemo API podatke konektorjev, ki jih moramo implementirati?",
+   "a": "<p>API podatke konektorjev (API Key, Shared Secret in Public Integration Key) prevzamete na portalu na zavihku Connectors, kjer kliknete »Show« pri posameznem simulacijskem (Sim) ali produkcijskem konektorju.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    },
+    {
+     "doc": "flik",
+     "page": "test-credentials"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-hpp-vs-paymentjs",
+   "cat": "integration",
+   "q": "Kakšna je razlika med Bankartovo plačilno stranjo z vnosno masko (HPP) in plačilno stranjo po meri (payment.js)?",
+   "a": "<p>Pri <strong>HPP</strong> (Hosted Payment Page) trgovec kupca preusmeri na Bankartovo plačilno stran, ki prikaže vnosno masko za kartične podatke. Na stran lahko dodamo vaš logotip (v formatu .png, največ 500 × 130 px), ki ga pred vključitvijo v produkcijo pošljete na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>. Stran je na voljo v 19 jezikih.</p><p>Trgovcem, ki želijo <strong>plačilno stran po meri</strong>, predlagamo payment.js integracijo, pri kateri se vnosna maska prikaže na vaši spletni strani, tako da kupec ne zapusti trgovine. Zanjo potrebujete tudi Public Integration Key konektorja, opis integracije pa je v <a href=\"https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration\" target=\"_blank\" rel=\"noopener\">API dokumentaciji</a>.</p><p>Če prehajate s HPP na payment.js ali se zanj odločite že na začetku, je treba izvesti dodatne teste API klicev, zato se obrnite na Bankartovo podporo za stranke.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "s-3-4-1"
+    },
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "s-3-4-2"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-int-plugin-versions",
+   "cat": "integration",
+   "q": "Kje lahko preverimo, katera je najstarejša različica vtičnika, ki deluje na Payment Gatewayu?",
+   "a": "<p>Povezavo do naših vtičnikov, ki so še podprti, najdete v navodilih, <a data-doc=\"card\" data-to=\"3-2\">poglavje 2.2 Tehnična dokumentacija in zahteve</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-hpp-languages",
+   "cat": "integration",
+   "q": "Kateri jeziki so podprti na vaši plačilni maski?",
+   "a": "<p>Na plačilni maski HPP je trenutno podprtih 19 jezikov: slovenščina, angleščina, nemščina, italijanščina, bolgarščina, bosanščina, češčina, slovaščina, španščina, hrvaščina, madžarščina, črnogorščina, makedonščina, poljščina, romunščina, ruščina, albanščina, srbščina in turščina. Za možnost dodatnih jezikov se lahko obrnete na vašo banko.</p><p>Trenutno podprte jezike najdete v navodilih, <a data-doc=\"card\" data-to=\"3-4\" data-anchor=\"s-3-4-1\">poglavje 4.2.1 Oblikovanje plačilne strani z vnosno masko</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "s-3-4-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-hpp-language-param",
+   "cat": "integration",
+   "q": "Kako lahko kupcu ponudimo vašo plačilno masko v njegovem jeziku?",
+   "a": "<p>Če je kupčev jezik podprt na naši HPP (preverite v navodilih, <a data-doc=\"card\" data-to=\"3-4\" data-anchor=\"s-3-4-1\">poglavje 4.2.1 Oblikovanje plačilne strani z vnosno masko</a>), morate v transaction requestu poslati tudi parameter <code>language</code> z njegovim jezikom (<a href=\"https://gateway.bankart.si/documentation/apiv3?php#transaction-request\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/apiv3?php#transaction-request</a>).</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "s-3-4-1"
+    },
+    {
+     "doc": "card",
+     "page": "7-5"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-plugin-language",
+   "cat": "integration",
+   "q": "Kako lahko kupcu ponudimo vašo plačilno masko v njegovem jeziku, če uporabljamo vaš vtičnik?",
+   "a": "<p>Če uporabljate payment.js integracijo, morate le pripraviti prevode, kot se to običajno naredi, in jih vstaviti v mapo <code>languages</code>.</p><p>Če uporabljate našo masko HPP, vtičnik ne podpira več različnih jezikov hkrati (torej različnega jezika glede na uporabnika), ampak je privzeto nastavljen na angleščino.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-4"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-customer-data-cards",
+   "cat": "integration",
+   "q": "Katera polja moramo pri kartičnih plačilih pošiljati v podatkih o kupcu (customer data)?",
+   "a": "<p>Kartične sheme zahtevajo naslednje podatke o kupcu: <code>customer.billingAddress1</code>, <code>customer.billingCity</code>, <code>customer.billingPostcode</code>, <code>customer.billingCountry</code> (2-mestna koda, npr. <code>\"SI\"</code>) in <code>customer.email</code>. Ime imetnika kartice vpiše kupec ob vnosu kartičnih podatkov.</p><p>Podatke pošljete v objektu <code>customer</code> v podatkih transakcije. Pri formatiranju in vzorcu kode si lahko pomagate z API dokumentacijo: <a href=\"https://gateway.bankart.si/documentation/apiv3?php#transaction-data-customer\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/apiv3?php#transaction-data-customer</a>. Zakaj so podatki potrebni, je razloženo v poglavju 4.2.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "zakaj-podatki-kupca"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-customer-data-why",
+   "cat": "integration",
+   "q": "Zakaj moramo pošiljati naslov za račun (billingAddress1, billingCity, billingPostcode, billingCountry) in e-pošto kupca?",
+   "a": "<p>Payment Gateway te podatke pri vsaki spletni kartični transakciji posreduje banki izdajateljici kartice v zahtevi za avtentikacijo EMV 3D Secure. Banka jih uporabi za oceno tveganja – preveri, ali se naslov, država in e-pošta ujemajo s podatki, ki jih o imetniku kartice že ima. Visa in Mastercard jih zato zahtevata.</p><ul><li><strong>Hitrejši nakup:</strong> pri nizkem tveganju banka transakcijo lahko odobri brez dodatnega potrjevanja kupca (v mobilni banki ali z enkratnim geslom).</li><li><strong>Manj zavrnitev:</strong> manjkajoči ali napačno oblikovani podatki povečajo verjetnost neuspešne avtentikacije ali zavrnitve.</li></ul><p>Pri kartičnem plačilu pošiljajte dejanske podatke kupca – če kupec naslova ni podal, ga zahtevajte na blagajni (izjema so Google Pay, Apple Pay in Click to Pay, kjer so za naslov dovoljene nadomestne vrednosti, če drugih podatkov ni; e-pošta mora biti pri Click to Pay vedno prava). Preslikava API polj v polja EMV 3DS in formati so v poglavju 4.2.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "zakaj-podatki-kupca"
+    },
+    {
+     "doc": "card",
+     "page": "7-1"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-int-customer-data-optional",
+   "cat": "integration",
+   "q": "Ali lahko katerega od obveznih podatkov pri kartičnih plačilih izpustimo?",
+   "a": "<p>Načeloma so ti podatki obvezni zaradi avtentikacije kupca (še posebej v primeru zlorab), za morebitne izjeme pa se morate posvetovati z vašo banko.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-instalments",
+   "cat": "integration",
+   "q": "Želimo dodati možnost plačila na obroke. Kaj moramo narediti, da bo to omogočeno?",
+   "a": "<p>Možnost razdelitve na obroke na strani spletnega terminala, pri kateri lahko uporabnik med plačilom nakup razdeli na poljubno število obrokov, morate najprej urediti pogodbeno z vašo banko. Tam se dogovorite tudi, ali boste to možnost ponujali le imetnikom kartic iste banke ali tudi drugih bank.</p><p>Ko banka to omogoči, vam to možnost uredimo na naši strani, vi pa jo nato najprej testirate na simulacijskem konektorju, da preverimo, ali pošiljate pravilne parametre (preverite <a data-doc=\"card\" data-to=\"3-7\">poglavje 4.5 Podpora spletnemu plačevanju na obroke</a>).</p><p>Vsem kupcem, ki imajo takšne kreditne kartice, je sicer že na voljo razdelitev na obroke na t. i. imetniški strani (npr. preko SMS po opravljenem nakupu). Za to možnost vam ni treba urediti ničesar dodatnega.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-7"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-instalments-not-split",
+   "cat": "integration",
+   "q": "Kupec je plačal na obroke, a se plačilo ni razdelilo, ampak je bil celoten znesek bremenjen z računa. Zakaj je prišlo do tega?",
+   "a": "<p>Najprej preverite, ali imate to možnost omogočeno v pogodbi z banko. Če jo imate in hkrati pravilno pošiljate zahtevane parametre (preverite v navodilih, <a data-doc=\"card\" data-to=\"3-7\">poglavje 4.5 Podpora spletnemu plačevanju na obroke</a>), se za preverbo obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-7"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-invalid-credentials",
+   "cat": "integration",
+   "q": "Pri testiranju spletnih plačil dobimo napako »Invalid credentials«.",
+   "a": "<p>Napaka <code>Invalid credentials</code> je posledica napačnega API uporabniškega imena (API username) in/ali gesla (API password), ki ju vpisujete v authorization header API klica. Pravilna podatka najdete na portalu na zavihku Users (izberite uporabnika z oznako API), kjer lahko geslo tudi spremenite.</p><p>Bodite pozorni tudi na presledke, saj so pogost vzrok te napake. Za pomoč lahko preverite API dokumentacijo: <a href=\"https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v30-authentication\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v30-authentication</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-invalid-signature",
+   "cat": "integration",
+   "q": "Pri testiranju spletnih plačil dobimo napako »Invalid signature«.",
+   "a": "<p>Napaka <code>Invalid signature</code> je posledica napačnih podatkov, ki jih uporabljate za podpis (signature) API klica – npr. napačen endpoint, na katerega pošiljate, napačni API podatki konektorja, napačen format datuma …</p><p>Za pomoč lahko preverite API dokumentacijo: <a href=\"https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v30-signature\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v30-signature</a>. Format datuma lahko preverite na: <a href=\"https://datatracker.ietf.org/doc/html/rfc2616.html#section-3.3.1\" target=\"_blank\" rel=\"noopener\">https://datatracker.ietf.org/doc/html/rfc2616.html#section-3.3.1</a>.</p><p>Svetujemo tudi, da API klice testirate z orodjem Insomnia. Postman namreč ob pošiljanju API klica spreminja časovni žig (timestamp), kar povzroči drugačne podatke v podpisu.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    },
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-int-no-record",
+   "cat": "integration",
+   "q": "Pri testiranju spletnih plačil smo naredili testno plačilo, a ga ne vidimo ne na portalu ne v našem sistemu.",
+   "a": "<p>Če testnega plačila ni videti ne v vašem sistemu ne na našem portalu, ste zelo verjetno uporabili napačne API podatke. V svojih logih preverite, ali imate napako <code>invalid credentials</code> ali <code>invalid signature</code>, nato pa preverite, kaj pošiljate v authorization header in v podpis (signature).</p><p>Napako, ki jo vidite v logu, ter podatke, ki jih uporabljate v headerju in podpisu, nam lahko v preverbo posredujete tudi na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-ssl-check",
+   "q": "Kako preverimo, ali sta naš SSL certifikat in veriga certifikatov pravilno nastavljena?",
+   "a": "<p>Uporabite orodje SSL Labs – SSL Server Test: <a href=\"https://www.ssllabs.com/ssltest/\" target=\"_blank\" rel=\"noopener\">https://www.ssllabs.com/ssltest/</a>. Z njim preverjamo certifikate tudi v Bankartu.</p><ol><li>Vnesite domeno svoje spletne strani oz. strežnika, na katerega prejemate obvestila (callback).</li><li>V rezultatu preverite, da je certifikat veljaven in da ne poteče kmalu.</li><li>V razdelku <em>Certification Paths</em> morajo biti vsi certifikati v verigi označeni kot <em>Sent by server</em> ali <em>In trust store</em>. Če je kateri označen kot <em>Extra download</em>, ga vaš strežnik ne pošilja – dodajte manjkajoči vmesni (intermediate) certifikat v verigo na svojem strežniku.</li></ol>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-3"
+    }
+   ],
+   "cat": "integration",
+   "source": "added"
+  },
+  {
+   "id": "q-ssl-expiry",
+   "q": "Kaj se zgodi, če našemu strežniškemu certifikatu poteče veljavnost?",
+   "a": "<p>Brez veljavnega certifikata podpora spletnim plačilom ni mogoča, zato morate certifikat zamenjati še pred potekom veljavnosti. Po zamenjavi novi certifikat in verigo preverite z orodjem <a href=\"https://www.ssllabs.com/ssltest/\" target=\"_blank\" rel=\"noopener\">https://www.ssllabs.com/ssltest/</a> ter spremljajte produkcijo. Če rezultati procesiranja niso enaki kot pred spremembo, sistem vrnite v prejšnje stanje in obvestite <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-3"
+    }
+   ],
+   "cat": "integration",
+   "source": "added"
+  },
+  {
+   "id": "q-test-start-data",
+   "cat": "testing",
+   "q": "Katere podatke potrebujemo za začetek testiranja in kako jih dobimo?",
+   "a": "<p>Pred začetkom testiranja vam Bankartova ekipa za podporo uporabnikom posreduje podatke za povezavo s Payment Gatewayem: API uporabniško ime in geslo, API Key, Shared Secret ter – pri kartičnih plačilih s payment.js integracijo – Public Integration Key, poleg tega pa še URL, uporabniško ime in geslo za spletni dostop do portala.</p><p>Geslo za portal in navodila prejmete po e-pošti, uporabniško ime pa s SMS sporočilom. Po prijavi na portal podatke konektorjev prevzamete na zavihku Connectors (gumb »Show«), API uporabniško ime pa na zavihku Users, kjer z »Reset Password« generirate še API geslo.</p><p>API geslo generirajte samo enkrat, ob prvi prijavi. Če ga spremenite kasneje, ko že delujete v produkciji, se povezava s Payment Gatewayem prekine.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-2"
+    },
+    {
+     "doc": "flik",
+     "page": "test-credentials"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-test-connector-active",
+   "cat": "testing",
+   "q": "Ali je naš testni konektor še aktiven oz. nam lahko omogočite testni konektor?",
+   "a": "<p>Ali je konektor aktiven, lahko preverite na zavihku Connectors, kjer so prikazani vsi vklopljeni in izklopljeni konektorji. Če želite testni konektor vklopiti za potrebe testiranja, se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-2"
+    },
+    {
+     "doc": "flik",
+     "page": "ui-overview"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-simulation-connector",
+   "cat": "testing",
+   "q": "Kaj je simulacijski konektor in kako z njim testiramo kartična plačila?",
+   "a": "<p>Konektorji, ki imajo na koncu imena »Sim«, so simulacijski konektorji in se uporabljajo za testiranje integracije, preden greste v produkcijo. Za testiranje definiramo vašega testnega trgovca, odziv na plačnikovi strani pa je simuliran.</p><p>Ko sprožite transakcijo, se prikaže vnosna maska HPP (ali integrirana maska na vaši strani pri payment.js), kamor vnesete podatke testne kartice. Po kliku na »Plačaj« se v testnem okolju prikaže zaslon za simulacijo 3D Secure avtentikacije, kjer izberete rezultat:</p><ul><li><strong>ECI 05</strong> – transakcija je avtenticirana,</li><li><strong>ECI 06</strong> – poskus avtentikacije je bil neuspešen,</li><li><strong>ECI 07</strong> – transakcija ni bila avtenticirana,</li><li><strong>Failed</strong> – avtentikacija se ne izvede, transakcija se prekine.</li></ul><p>Najpogosteje boste izbrali ECI 05 ali Failed. Po kliku na »Submit« se transakcija izvede do konca in prikaže se rezultat.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-4"
+    },
+    {
+     "doc": "card",
+     "page": "4-3"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-test-cards",
+   "cat": "testing",
+   "q": "Kje najdem testne kartice za testne scenarije? Ali lahko v testni fazi uporabljam prave kartice?",
+   "a": "<p>Testne kartice najdete v navodilih, <a data-doc=\"card\" data-to=\"4-3\">poglavje 6.2 Testne kartice</a>. Pri tem uporabljajte le kartice, ki so vam omogočene s strani banke – kartice Diners namreč delujejo le preko terminalov trgovcev Sparkasse Pay.</p><p>V testni fazi uporabljajte izključno testne kartice, ki jih nato v produkciji ni dovoljeno uporabljati.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-scenarios",
+   "cat": "testing",
+   "q": "Katere testne scenarije moram izvesti za svoja spletna plačila?",
+   "a": "<p>Testni scenariji so odvisni od tipov transakcij, ki vam jih je v pogodbi omogočila vaša banka. Za pomoč se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-frictionless",
+   "cat": "testing",
+   "q": "Vaša ekipa nam je sporočila, da moramo testirati še »frictionless« transakcije. Kaj so in zakaj jih je treba testirati?",
+   "a": "<p>Frictionless transakcije so transakcije, pri katerih je plačilo v celoti opravljeno na trgovčevi strani preko integracije payment.js. V tem primeru ni preusmeritve na našo plačilno masko, zato ne moremo preveriti 3DS/SCA avtentikacije in mora trgovec poskrbeti, da se ti podatki pravilno posredujejo k nam.</p><p>Frictionless so tudi transakcije, pri katerih je interakcija plačnika minimalna, npr. ponavljajoča se plačila (recurring, MIT), ki uporabijo shranjene podatke kartice.</p><p>Trgovec mora poskrbeti tudi, da na postback request pravilno odgovori tako za uspešno kot za neuspešno plačilo in da rezultat transakcije prikaže tudi kupcu na svoji strani.</p><p>Kako poteka frictionless proces plačila, si lahko ogledate v dokumentaciji: <a href=\"https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "s-3-4-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-type-disabled",
+   "cat": "testing",
+   "q": "Pri testiranju spletnih plačil dobimo napako »transaction type disabled on this connector«. Kaj to pomeni?",
+   "a": "<p>Napaka <code>transaction type disabled</code> pomeni, da ste poskušali opraviti test s tipom transakcije, ki ga nimate omogočenega v pogodbi z banko. Za pomoč se lahko obrnete na banko ali na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-errors-help",
+   "cat": "testing",
+   "q": "Med testiranjem dobivamo napake pri transakcijah. Nam lahko pomagate?",
+   "a": "<p>Če uporabljate vtičnik za WooCommerce, lahko vrsto napake preverite v logih (<code>woocommerce/status/logs</code>) v datoteki <code>bankart_payment_gateway_payment_cards</code> in nam jo posredujete na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p><p>Če uporabljate API integracijo, nam posredujte log napake, ki jo dobite v svojem sistemu.</p><p>Hkrati nam posredujte čim več informacij o sami transakciji: čas in znesek plačila, kaj vidite na svoji strani in kaj je videl kupec, ko je poskusil plačati.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-go-live",
+   "cat": "testing",
+   "q": "Po navodilih smo opravili vse testne scenarije. Ali nam lahko zdaj omogočite prehod v produkcijo?",
+   "a": "<p>Po opravljenih testih na vaši strani se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>. Preverili bomo pravilnost implementacije in po potrebi zahtevali dodatne teste ali pa vam odprli produkcijo, če je vse pravilno izvedeno.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-6"
+    },
+    {
+     "doc": "flik",
+     "page": "production"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-go-live-partial",
+   "cat": "testing",
+   "q": "Na voljo imamo tako kartične kot Flik spletne transakcije, a smo zaenkrat testirali samo ene. Ali lahko vseeno gremo v produkcijo ali moramo pred prehodom testirati oboje?",
+   "a": "<p>Če ste uspešno zaključili testiranje (kar potrdi customer support) vsaj enega dela, vam lahko zanj odpremo produkcijsko okolje. Z drugimi plačili pa ostanete v testnem okolju, dokler ne boste pripravljeni na njihovo testiranje.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-6"
+    },
+    {
+     "doc": "flik",
+     "page": "production"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-sb-what",
+   "q": "Kaj je okolje sandbox in komu je namenjeno?",
+   "a": "<p>Sandbox je testno okolje Bankartovega Payment Gateway-a, ki deluje na ločeni domeni (<a href=\"https://bankart.paymentsandbox.cloud\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud</a>). Namenjeno je trgovcem in njihovim razvijalcem, ki želijo funkcionalnosti plačilnega prehoda preizkusiti <strong>še preden podpišejo pogodbo z banko</strong>.</p><p>Okolje je povsem ločeno od produkcijskega okolja: uporabniki, API podatki in transakcije iz sandboxa ne veljajo v produkciji.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-1"
+    }
+   ],
+   "cat": "sandbox",
+   "source": "added"
+  },
+  {
+   "id": "q-sb-vs-test",
+   "q": "Kakšna je razlika med okoljem sandbox in testiranjem po podpisu pogodbe z banko?",
+   "a": "<ul><li><strong>Sandbox</strong> – pred podpisom pogodbe, na ločeni domeni in z ločenimi dostopnimi podatki. Namenjen je spoznavanju plačilnega prehoda in preizkusu integracije.</li><li><strong>Testiranje po pogodbi</strong> – ko banka posreduje vaše podatke Bankartu, prejmete dostope do Payment Gateway-a s testnim (simulacijskim) konektorjem. Tam izvedete teste, ki pokrivajo dogovorjen obseg poslovanja, Bankartova podpora jih preveri in vam nato omogoči produkcijo.</li></ul><p>Testi, opravljeni v sandboxu, zato ne nadomestijo testov pred prehodom v produkcijo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-1"
+    },
+    {
+     "doc": "card",
+     "page": "4-4"
+    },
+    {
+     "doc": "card",
+     "page": "4-6"
+    }
+   ],
+   "cat": "sandbox",
+   "source": "added"
+  },
+  {
+   "id": "q-test-sandbox-access",
+   "cat": "sandbox",
+   "q": "Bankartov Payment Gateway bi radi preizkusili, preden podpišemo pogodbo z banko. Kako pridobimo dostop do okolja sandbox?",
+   "a": "<p>Okolje sandbox za potrebe testiranja vam lahko omogoči ena od bank, s katerimi sodelujemo pri procesiranju spletnih plačil za trgovce – trenutno so to NLB, OTP (za kartice Visa in Mastercard) ter Sparkasse Pay (Diners).</p><p>Če želite, vam lahko omogočimo tudi testiranje Flik spletnih plačil, vendar le za slovenske banke in kupce.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-sb-urls",
+   "q": "Kateri naslovi veljajo za sandbox in kateri za produkcijo?",
+   "a": "<table><thead><tr><th></th><th>Sandbox</th><th>Produkcija</th></tr></thead><tbody><tr><td>Portal</td><td><a href=\"https://bankart.paymentsandbox.cloud/en\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud/en</a></td><td><a href=\"https://gateway.bankart.si/en/login\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/en/login</a></td></tr><tr><td>API endpoint</td><td><code>https://bankart.paymentsandbox.cloud/api/v3</code></td><td><code>https://gateway.bankart.si/api/v3</code></td></tr><tr><td>API dokumentacija</td><td><a href=\"https://bankart.paymentsandbox.cloud/documentation/apiv3?php#transaction-api-v30\" target=\"_blank\" rel=\"noopener\">…/documentation/apiv3</a></td><td><a href=\"https://gateway.bankart.si/documentation/apiv3\" target=\"_blank\" rel=\"noopener\">…/documentation/apiv3</a></td></tr><tr><td>Payment.js</td><td><a href=\"https://bankart.paymentsandbox.cloud/documentation/gateway#paymentjs-javascript-integration\" target=\"_blank\" rel=\"noopener\">…/documentation/gateway</a></td><td><a href=\"https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration\" target=\"_blank\" rel=\"noopener\">…/documentation/gateway</a></td></tr></tbody></table><p>Najpogostejši vzrok napak v sandboxu je mešanje teh naslovov ali uporaba podatkov iz drugega okolja.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "ui-access"
+    }
+   ],
+   "cat": "sandbox",
+   "source": "added"
+  },
+  {
+   "id": "q-test-sandbox-login",
+   "cat": "sandbox",
+   "q": "Pri prijavi v profil sandbox dobimo napako »Wrong credentials«.",
+   "a": "<p>Okolje sandbox deluje na ločeni domeni. Preverite, ali ste uporabili podatke, ki smo vam jih posredovali, in ali ste se poskušali prijaviti preko prave povezave: <a href=\"https://bankart.paymentsandbox.cloud\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud</a>.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "ui-access"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-sandbox-api-errors",
+   "cat": "sandbox",
+   "q": "Pri implementaciji v okolju sandbox dobimo napako »Invalid credentials« in/ali »Invalid signature«.",
+   "a": "<p>Okolje sandbox deluje na ločeni domeni. Preverite, ali uporabljate pravilne API podatke, ki smo vam jih posredovali, ter sandbox API dostope:</p><ul><li>Endpoint URL: <a href=\"https://bankart.paymentsandbox.cloud/api/v3\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud/api/v3</a></li><li>Sandbox API dokumentacija: <a href=\"https://bankart.paymentsandbox.cloud/documentation/apiv3?php#transaction-api-v30\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud/documentation/apiv3?php#transaction-api-v30</a></li><li>Payment.js za okolje sandbox: <a href=\"https://bankart.paymentsandbox.cloud/documentation/gateway#paymentjs-javascript-integration\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud/documentation/gateway#paymentjs-javascript-integration</a></li></ul>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-test-sandbox-token-not-found",
+   "cat": "sandbox",
+   "q": "Pri testiranju v okolju sandbox dobimo napako »token not found«.",
+   "a": "<p>Napaka se pojavi, če uporabljate napačen URL za tokenizacijo. V okolju sandbox je pravilen <code>https://bankart.paymentsandbox.cloud/js/integrated/payment.1.3.min.js</code>.</p><p>Preverite tudi navodila za integracijo – Payment.js za okolje sandbox: <a href=\"https://bankart.paymentsandbox.cloud/documentation/gateway#paymentjs-javascript-integration\" target=\"_blank\" rel=\"noopener\">https://bankart.paymentsandbox.cloud/documentation/gateway#paymentjs-javascript-integration</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-4"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-sb-same-credentials",
+   "q": "Ali lahko API podatke iz okolja sandbox uporabimo tudi v produkciji?",
+   "a": "<p>Ne. Okolje sandbox ima svoje uporabnike in svoje API podatke (API uporabnik, API Key, Shared Secret, Public Integration Key). Za testiranje po podpisu pogodbe in za produkcijo prejmete nove podatke, zato morate v svoji trgovini zamenjati tako podatke kot tudi naslove (endpoint, payment.js).</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-1"
+    }
+   ],
+   "cat": "sandbox",
+   "source": "added"
+  },
+  {
+   "id": "q-sb-cards",
+   "q": "Katere kartice uporabljamo za plačila v okolju sandbox?",
+   "a": "<p>Uporabljajte izključno testne kartice, ki so navedene v navodilih v poglavju 6.2 Testne kartice. Pravih plačilnih kartic v testnih okoljih ne uporabljajte.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-3"
+    }
+   ],
+   "cat": "sandbox",
+   "source": "added"
+  },
+  {
+   "id": "q-test-sandbox-to-production",
+   "cat": "sandbox",
+   "q": "Testiranje plačila smo opravili v okolju sandbox. Ali lahko pridobimo dostop do produkcijskega okolja?",
+   "a": "<p>Testno okolje sandbox je povsem ločeno od produkcijskega okolja in je namenjeno le preizkusu funkcionalnosti pred podpisom pogodbe z banko. Za prehod v produkcijo mora trgovec najprej urediti pogodbene obveznosti z banko, šele nato lahko pridobi dostop do produkcijskega okolja, na katerem mora izvesti implementacijo in nove teste, saj so tudi API podatki drugačni kot v okolju sandbox.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-6"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-sb-help",
+   "q": "Na koga se obrnemo, če v okolju sandbox naletimo na težavo?",
+   "a": "<p>Pišite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>. V sporočilu navedite, da gre za okolje sandbox, ter dodajte ID transakcije (če obstaja), čas poskusa in prejeto sporočilo o napaki. Gesel in Shared Secret ključa po e-pošti ne pošiljajte.</p>",
+   "links": [],
+   "cat": "sandbox",
+   "source": "added"
+  },
+  {
+   "id": "q-tx-debit",
+   "cat": "transactions",
+   "q": "Kaj pomeni tip transakcije »debit«?",
+   "a": "<p>Ta tip enofazne transakcije običajno uporabljajo trgovci, ki prodajajo digitalno blago, vstopnice in druge predmete, ki so kupcem na voljo takoj po zaključku plačila. Trgovec teh (končnih) avtorizacij zneskov, ki so označene za vključitev v obdelavo obračuna in poravnave ob koncu dneva, ne more razveljaviti.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-preauthorize",
+   "cat": "transactions",
+   "q": "Kaj pomeni tip transakcije »preauthorize«?",
+   "a": "<p>Trgovec, ki prodaja fizično blago, bo morda želel pred potrditvijo plačila najprej preveriti zalogo. Če ugotovi, da naročila ne more izpolniti, lahko razveljavi avtorizacijo in sprosti rezervirana sredstva na računu imetnika kartice (izvede VOID). Zato temu pravimo dvofazna transakcija.</p><p>Transakcija je tako razdeljena na dva dela: (pred)avtorizacijo in kasnejši ukaz CAPTURE (zajem), ki pokaže, da je treba transakcijo vključiti v obdelavo obračuna in poravnave ob koncu dneva. Zajem je treba izvesti v enem tednu (odvisno od kartične sheme), da se izognete večjemu tveganju povratnih bremenitev.</p><p>Ko je transakcija zajeta (capture), je ni mogoče razveljaviti, mogoče pa je izvesti REFUND (vračilo denarja). Če se naredi delni zajem, je treba za preostali del zneska narediti VOID, da se prvotna predavtorizacija zapre in kupec dobi vračilo preostanka zneska.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    },
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-enabled-types",
+   "cat": "transactions",
+   "q": "Katere tipe transakcij imam omogočene?",
+   "a": "<p>Tipi transakcij, ki jih imate omogočene, so odvisni od vaše pogodbe z banko. Za preverbo se lahko obrnete na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-void",
+   "cat": "transactions",
+   "q": "Kaj se zgodi, ko naredim stornacijo (void) transakcije?",
+   "a": "<p>Pri dvofaznih transakcijah se ob kupčevem plačilu v vaši spletni trgovini najprej izvede predavtorizacija, pri kateri so sredstva v višini nakupa na imetnikovem računu le rezervirana. Kupec to sicer vidi kot običajno bremenitev oz. plačilo.</p><p>Če trgovec naročila ne zajame, ga lahko z ukazom void stornira, pri čemer se rezervirana sredstva na imetnikovem računu sprostijo. V kolikšnem času se to zgodi, je odvisno od imetnikove banke (običajno v nekaj dneh), zato je kupca najbolje usmeriti k njej.</p><p>Kupca je dobro opozoriti, da ob sprostitvi sredstev (void) morda ne bo videl nobenega nakazila, saj je prikaz stornacije odvisen od imetnikove banke oz. njene bančne aplikacije. Za preverbo se lahko obrne na svojo banko.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-no-completion",
+   "cat": "transactions",
+   "q": "Kaj se zgodi, če predavtorizacije ne zaključim, torej ne naredim ne stornacije (void) ne zajema (capture)?",
+   "a": "<p>Če zaključka ne naredite v roku, ki ga predpisujejo kartične sheme (7–10 dni), se rezervirana sredstva na računu kupca samodejno sprostijo.</p><p>Če kasneje vseeno naredite zajem (capture), bo kupec to videl kot novo bremenitev, kar lahko privede do nevšečnosti.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-capture-deadline",
+   "cat": "transactions",
+   "q": "V kakšnem roku moram narediti zajem (capture) predavtorizacije?",
+   "a": "<p>Po pravilih kartičnih shem morate ročni zajem (capture) narediti v roku 7–10 dni (odvisno od tega, ali gre za kartico Visa ali Mastercard). Priporočamo, da vsaj enkrat tedensko preverite, katere transakcije z vaše strani še niso bile zajete.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    },
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-partial-capture",
+   "cat": "transactions",
+   "q": "Ali lahko predavtorizacijo zajamemo (capture) v več delnih zneskih?",
+   "a": "<p>Ne – trenutno lahko naredite le enkraten zajem v celotnem ali v delnem znesku. Če ga naredite v delnem znesku, morate za razliko poslati tudi stornacijo (void).</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-1"
+    },
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-preauth-no-funds",
+   "cat": "transactions",
+   "q": "Opravili smo že več transakcij »preauthorize«, vendar prilivov na račun še nismo dobili.",
+   "a": "<p>Preverite, ali ste te predavtorizacije tudi zajeli (capture). Če jih niste, tudi prilivov na račun ne morete dobiti.</p><p>Za pomoč si preberite <a data-doc=\"card\" data-to=\"5-2\" data-anchor=\"s-5-2-2\">poglavje 8.1.2 Zajemi in stornacije transakcij</a> v navodilih, lahko pa se obrnete tudi na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-uncaptured-overview",
+   "cat": "transactions",
+   "q": "Kako lahko na portalu vidim, katere predavtorizacije smo že zajeli in katerih še ne? Vsak dan jih je veliko in jih je težko spremljati.",
+   "a": "<p>Pomagate si lahko tako, da na zavihku Transactions izberete Data Export in glede na nastavljeni filter izvozite vse (uspešne) transakcije v določenem obdobju.</p><p>Datoteko nato uvozite v Excel in transakcije uparite po parametru <code>purchaseId</code> – predavtorizacija ter capture ali void imajo isti <code>purchaseId</code>. Ta stolpec v tabeli razvrstite naraščajoče, da bodo zapisi z istim <code>purchaseId</code> drug za drugim. Če je zapis le eden, pomeni, da niste naredili zajema (capture), stornacije (void) ali vračila (refund).</p><p>Druga možnost (če imate pogodbo pri NLB ali OTP) je pregled preko Trgovskega portala.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-4"
+    },
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-refund-how",
+   "cat": "transactions",
+   "q": "Kako na vašem portalu naredimo vračilo sredstev (refund)?",
+   "a": "<p>Vračilo sredstev nakupa (refund) lahko uredite neposredno na portalu, če imate to omogočeno v pogodbi z banko. Postopek je opisan v navodilih, <a data-doc=\"card\" data-to=\"5-2\" data-anchor=\"s-5-2-3\">poglavje 8.1.3 Povračilo zneska transakcij (refund)</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-refund-enable",
+   "cat": "transactions",
+   "q": "Kako lahko omogočimo vračila (refund)?",
+   "a": "<p>Za uporabo vračil (refund) morate imeti to možnost omogočeno v pogodbi z vašo banko. Ko jo banka omogoči, vam jo dodamo tudi na portalu.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-refund-postback-options",
+   "cat": "transactions",
+   "q": "Kakšna je razlika med možnostma »Refund with Postback« in »Refund without Postback«?",
+   "a": "<p>Razlika je le v tem, da pri možnosti »Refund with Postback« pošljemo nov status transakcije na trgovčev <code>callbackUrl</code>, zato morate to tudi ustrezno implementirati, sicer ne bo delovalo in transakcija ne bo uspešno zaključena.</p><p>Načeloma ni pravila, katero možnost izbrati. Uporabljate lahko »Refund without Postback«, pri kateri omenjenega callbacka ne bo, status transakcije pa boste videli na portalu.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-3"
+    },
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-refund"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-money-back-timing",
+   "cat": "transactions",
+   "q": "Kdaj kupec dobi denar nazaj in kako se to vidi? Kupci pravijo, da denarja niso dobili.",
+   "a": "<p>Ko naredite void ali refund, ki je nato na portalu označen kot uspešen, se ta transakcija v ozadju izvede in poravna v nekaj dneh. Ali in kdaj je to imetniku oz. kupcu prikazano v njegovi bančni aplikaciji, je odvisno od njegove banke, na katero se mora obrniti za informacije.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-2"
+    },
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-refund-wrong-amount",
+   "cat": "transactions",
+   "q": "Kupcu smo že naredili vračilo (refund), a smo uporabili napačen znesek. Ali lahko to vračilo prekličemo?",
+   "a": "<p>Ne – če ste vračilo (refund) že opravili in je njegov status uspešen, je bilo že posredovano naprej v knjiženje. V tem primeru se morate obrniti na svojo banko in sprožiti reklamacijo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-refund-second",
+   "cat": "transactions",
+   "q": "Kupcu smo izvedli vračilo (refund) v premajhnem znesku. Ali lahko za razliko opravimo še eno delno vračilo?",
+   "a": "<p>Ne – vračilo (refund) lahko izvedete le enkrat. Za rešitev se morate obrniti na svojo banko, kjer sprožite reklamacijo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-card-storage-offer",
+   "cat": "transactions",
+   "q": "V naši aplikaciji oz. spletni trgovini želimo omogočiti shranjevanje kartic. Ali to omogočate?",
+   "a": "<p>Shranjevanje kartic (CoF) omogočamo, vendar morate pri svoji banki preveriti, ali tudi ona omogoča to storitev.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-recurring-offer",
+   "cat": "transactions",
+   "q": "Želimo ponujati ponavljajoče se transakcije (recurring) za plačevanje naročnin ali bremenitve glede na porabo kupca. Ali to omogočate?",
+   "a": "<p>Ponavljajoče se transakcije (CIT/MIT) – tako za naročnine kot za bremenitve kupcev glede na porabo – vsekakor omogočamo, vendar morate pri svoji banki preveriti, ali tudi ona omogoča to storitev.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-3-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-tx-cof-mit-recurring",
+   "cat": "transactions",
+   "q": "Kaj so transakcije CoF, MIT in Recurring in kako jih označimo?",
+   "a": "<p><strong>CoF</strong> (Card on File) transakcije omogočajo ponovno uporabo shranjenih podatkov kartice, ne da bi imetnik ponovno vnašal številko kartice. Prvo transakcijo vedno sproži imetnik kartice (CIT) z močno avtentikacijo. <strong>MIT</strong> (Merchant Initiated Transactions) sproži trgovec: to so ponavljajoča se plačila (<strong>Recurring</strong>) z vsakokrat enakim zneskom, npr. naročnina, in nenačrtovana CoF plačila (unscheduled COF) z variabilnim zneskom.</p><p>Transakcije se označijo s polji <code>transactionIndicator</code>, <code>withRegister</code> in <code>referenceTransactionId</code> ter s polji <code>authenticationIndicator</code>, <code>recurringFrequency</code> in <code>challengeIndicator</code> v <code>ThreeDSecureData</code>:</p><ul><li><strong>CoF:</strong> začetna transakcija <code>SINGLE</code> z <code>withRegister</code> = <code>TRUE</code> (ali <code>REGISTER</code> brez nakupa), nadaljnje s <code>CARDONFILE</code> in UUID začetne transakcije.</li><li><strong>MIT:</strong> začetna <code>INITIAL</code>, <code>withRegister</code> = <code>TRUE</code>, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> 1; nadaljnje <code>DEBIT</code> s <code>CARDONFILE-MIT</code> in UUID začetne transakcije.</li><li><strong>Recurring:</strong> kot MIT, a <code>recurringFrequency</code> različen od 1 (število plačil v seriji); nadaljnje z <code>RECURRING</code>.</li></ul><p>Pred tem morate z banko podpisati pogodbo, ki vam omogoča transakcije s shranjeno kartico.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-3-1"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-3-2"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-tx-cof-recurring-implement",
+   "cat": "transactions",
+   "q": "Kako lahko implementiramo shranjevanje kartic in ponavljajoče se transakcije (recurring)?",
+   "a": "<p>Shranjevanje kartic in ponavljajoča se plačila morate imeti najprej omogočena v pogodbi z vašo banko.</p><p>Za pomoč pri sami implementaciji uporabite navodila, kjer v <a data-doc=\"card\" data-to=\"3-5\" data-anchor=\"s-3-5-2\">poglavju 4.3.2 Tipi podprtih transakcij z možnostjo hranjenja kartice</a> in <a data-doc=\"card\" data-to=\"3-5\" data-anchor=\"s-3-5-3\">poglavju 4.3.3 Shranjevanje kartice</a> najdete primere API klicev ter parametre, ki jih morate pošiljati glede na tip transakcije (CoF, MIT, Recurring). Podrobnejšo razlago in primere kode, s katerimi si lahko pomagate, najdete v <a href=\"https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v30\" target=\"_blank\" rel=\"noopener\">API dokumentaciji</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-5",
+     "anchor": "s-3-5-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-err-status-redirected",
+   "cat": "errors",
+   "q": "Transakcija je pri poskusu plačila v statusu »redirected«. Kaj to pomeni?",
+   "a": "<p>Status <code>redirected</code> pomeni, da je kupec začel postopek plačila, vendar ga še ni dokončal. Vsak poskus ima na voljo skupaj 30 minut, nato se njegov status spremeni v <code>success</code> (če ga kupec uspešno dokonča) ali <code>error</code> (če je neuspešen).</p><p>Šele takrat boste vedeli, ali je bilo plačilo dejansko uspešno ali ne; status boste prejeli tudi na <code>callbackUrl</code> v vaš sistem.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "2-1"
+    },
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-err-2xxx",
+   "cat": "errors",
+   "q": "Kupcu so plačila zavrnjena, na portalu pa vidimo, da so njegovi poskusi označeni z napako 2xxx. Kaj to pomeni?",
+   "a": "<p>Večina napak pri plačilih, ki se začnejo z 2xxx, je povezanih z zavrnitvijo zaradi težave na imetnikovi strani (neuspešna avtentikacija, potečena kartica, nepravilna številka CVV itd.).</p><p>V takih primerih zaradi varstva podatkov kupcu ne smete podajati informacij o razlogih zavrnitve, ampak ga napotite na njegovo banko, kjer mu bodo razložili razloge.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-7"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-err-2003",
+   "cat": "errors",
+   "q": "Kaj pomeni napaka 2003?",
+   "a": "<p>Zavrnitev z napako 2003 v večini primerov pomeni, da ima kartica neko omejitev za tovrstno transakcijo. Svetujemo, da kupca napotite na njegovo banko za preverbo, saj vam informacij o razlogih zavrnitve zaradi varovanja podatkov ne moremo podati.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-7"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-err-2005",
+   "cat": "errors",
+   "q": "Kaj pomeni napaka 2005?",
+   "a": "<p>Zavrnitev z napako 2005 pomeni, da je čas, namenjen za izvedbo transakcije (30 minut), potekel in da plačilo ni bilo uspešno.</p><p>Razlogov za potek časa je lahko več (kupec je zapustil stran pred zaključkom nakupa, kupec se ni vrnil na stran trgovca idr.). Za pomoč se lahko obrnete na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "2-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-err-2021",
+   "cat": "errors",
+   "q": "Kaj pomeni napaka 2021?",
+   "a": "<p>Zavrnitev z napako 2021 pomeni neuspešno 3DS avtentikacijo, za kar je lahko več razlogov. Svetujemo, da kupca napotite na njegovo banko za preverbo, saj vam informacij o razlogih zavrnitve zaradi varovanja podatkov ne moremo podati.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "2-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-err-3005",
+   "cat": "errors",
+   "q": "Kaj pomeni napaka 3005?",
+   "a": "<p>Zavrnitev z napako 3005 pomeni, da je med izvajanjem transakcije prišlo do komunikacijske motnje, zaradi česar je stanje transakcije neznano. Take primere nemudoma posredujte na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, da preverimo, ali je bila transakcija dejansko uspešna ali ne.</p><p>Če je do te napake prišlo pri vašem poskusu zajema (capture), stornacije (void) ali vračila (refund), transakcije ne poskušajte ponoviti, dokler vam tega ne potrdimo.</p>",
+   "links": [],
+   "source": "support"
+  },
+  {
+   "id": "q-err-decline-reason",
+   "cat": "errors",
+   "q": "Kaj moramo narediti, ko v callbacku prejmemo razlog zavrnitve v polju »psp:fn.respCdeCat«?",
+   "a": "<p>V nekaterih primerih trgovec v postback zahtevi na Callback URL v objektu <code>extraData</code> prejme tudi razlog zavrnitve v polju <code>psp:fn.respCdeCat</code>. Glede na vrednost mora ustrezno ukrepati:</p><ul><li><strong>1</strong> – vnesen je bil en ali več napačnih podatkov; kupec mora ponovno vnesti pravilne podatke.</li><li><strong>2</strong> – transakcija trenutno ne bo odobrena; kupec naj poskusi kasneje. Lahko sta priloženi še polji <code>psp:fn.retryTim</code> (0–99) in <code>psp:fn.retryPrd</code> (enota: <code>0</code> minute, <code>1</code> ure, <code>2</code> dnevi), ki določata, koliko je treba počakati pred ponovnim poskusom.</li><li><strong>3</strong> – kartica je blokirana na strani kartične sheme in transakcija ne bo nikoli odobrena; kupec naj s to kartico ne poskuša več.</li></ul><p>Za te primere pripravite statusne strani z obvestili, ki jasno odražajo pomen posameznega statusa zavrnitve. Kode se pojavijo le pri transakcijah s karticami tujih bank.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-7"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-pb-callback-url",
+   "cat": "postback",
+   "q": "Kaj je callbackUrl in zakaj ga moramo poslati?",
+   "a": "<p><code>callbackUrl</code> je naslov v vašem sistemu, na katerega Payment Gateway pošlje rezultat transakcije, ko je ta zaključena. Zato ga ob iniciaciji transakcije z API klicem ne smete pozabiti poslati – pri Flik plačilih je obvezen pri vsakem klicu. Povratni (callback) klici so podpisani, tako da lahko preverite verodostojnost prejete vsebine.</p><p>Gateway prvi poskus posredovanja rezultata na callback naslov naredi pred preusmeritvijo kupca na <code>successUrl</code>, <code>errorUrl</code> ali <code>cancelUrl</code>. Če prejema ne potrdite uspešno, status periodično pošilja ponovno. Odgovor z zahtevkom uparite po <code>merchantTransactionId</code> ali <code>uuid</code>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    },
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-payment-result"
+    },
+    {
+     "doc": "card",
+     "page": "7-6"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-pb-visible-not-in-system",
+   "cat": "postback",
+   "q": "Pri testiranju smo naredili testno plačilo, ki je vidno na portalu, a v našem sistemu ni zapisa o njem.",
+   "a": "<p>Če testno transakcijo vidite na našem portalu, ni pa je v vašem zalednem sistemu (oz. nimate statusa transakcije), je težava verjetno v postback response z vaše strani. To lahko preverite na portalu: odprite transakcijo in na desni strani odprite log postback response.</p><p>Vaš postback response mora imeti vedno status <code>200</code>, v body pa mora biti <code>OK</code> (brez narekovajev, <code>{}</code> ali <code>[]</code>).</p><p>Če odgovorite kakorkoli drugače, se proces transakcije ne bo pravilno zaključil, v svoj zaledni sistem morda ne boste prejeli končnega statusa transakcije, kupec pa ne bo preusmerjen na stran success/error/cancelUrl. Za pomoč se lahko obrnete tudi na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-1"
+    },
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-201-202",
+   "cat": "postback",
+   "q": "V postback response smo poslali status 201 – Created ali 202 – Accepted, a transakcija ni bila zaključena. Kje je težava?",
+   "a": "<p>Ko vam posredujemo postback na vaš <code>callbackUrl</code>, ki ste ga navedli v transaction requestu, morate ta API klic z naše strani sprejeti, ga obdelati in nato odgovoriti v postback response.</p><p>Če odgovorite kakorkoli drugače kot s statusom <code>200</code> in z <code>OK</code> v body, se proces transakcije na naši strani ne bo zaključil pravilno.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-301",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako 301 – Moved Permanently.",
+   "a": "<p>Ko vam posredujemo postback na vaš <code>callbackUrl</code>, mora biti ta še vedno na tej lokaciji, preden odgovorite v postback response.</p><p>Če odgovorite kakorkoli drugače kot s statusom <code>200</code> in z <code>OK</code> v body, se proces transakcije na naši strani ne bo zaključil pravilno.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-401-403",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako 403 – Forbidden ali 401 – Unauthorized.",
+   "a": "<p>Ko vam posredujemo postback na vaš <code>callbackUrl</code>, morate ta API klic z naše strani sprejeti, ga obdelati in nato odgovoriti v postback response.</p><p>Postback request pošiljamo z IP območja <code>185.57.49.32/27</code> (= <code>185.57.49.32 - 185.57.49.63</code>).</p><p>Če odgovorite kakorkoli drugače kot s statusom <code>200</code> in z <code>OK</code> v body, se proces transakcije na naši strani ne bo zaključil pravilno.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-405",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako 405 – Method Not Allowed.",
+   "a": "<p>Ko vam posredujemo postback na vaš <code>callbackUrl</code>, uporabimo metodo <code>POST</code>, ki jo morate omogočiti, API klic obdelati in nato odgovoriti v postback response.</p><p>Če odgovorite kakorkoli drugače kot s statusom <code>200</code> in z <code>OK</code> v body, se proces transakcije na naši strani ne bo zaključil pravilno.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-404",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako 404 – Not Found.",
+   "a": "<p>Ko vam posredujemo postback na vaš <code>callbackUrl</code>, ki ste ga navedli v transaction requestu, morate ta API klic z naše strani sprejeti, ga obdelati in nato odgovoriti v postback response.</p><p>Če <code>callbackUrl</code> ni pravilen ali pa uporabljate localhost IP, postback ne bo uspešen.</p><p>Če odgovorite kakorkoli drugače kot s statusom <code>200</code> in z <code>OK</code> v body, se proces transakcije na naši strani ne bo zaključil pravilno.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-500-502",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako 500 – Internal Server Error ali 502 – Bad Gateway.",
+   "a": "<p>Ko vam posredujemo postback na vaš <code>callbackUrl</code>, ki ste ga navedli v transaction requestu, morate ta API klic z naše strani sprejeti, ga obdelati in nato odgovoriti v postback response.</p><p>Če <code>callbackUrl</code> ni pravilen ali pa uporabljate localhost IP, postback ne bo uspešen.</p><p>Preverite tudi pri vašem ponudniku gostovanja (hosting), da pregleda nastavitve strežnika in loge.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-dns",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako »Target domain DNS lookup failed«.",
+   "a": "<p>Če ste v tem času posodabljali ali menjali kaj v zvezi z domeno, je mogoče, da strežniki DNS v času te transakcije še niso imeli zadnje preslikave domena:IP. To običajno lahko traja tudi 48–72 ur. Preslikavo najprej dobi operater domene, nato država, regija itd.</p><p>Ta čas lahko skrajšate z zmanjšanjem TTL (Time To Live) pri ponudniku internetnih storitev (ISP), najboljša rešitev pa je seveda pravočasna registracija domene.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pb-ssl",
+   "cat": "postback",
+   "q": "V postback response smo dobili napako »SSL certificate problem: unable to get local issuer certificate«.",
+   "a": "<p>Preverite svojo stran (domeno) z orodjem <a href=\"https://www.ssllabs.com/ssltest/\" target=\"_blank\" rel=\"noopener\">https://www.ssllabs.com/ssltest/</a>.</p><p>Vse certifikatske verige morajo biti označene kot »sent by server« ali »in trust store« in ne »extra download«. Certifikat, ki je označen kot »extra download«, manjka v vašem trust storu in ga morate dodati vanj.</p><p>Za dodatno pomoč si oglejte tudi: <a href=\"https://serverfault.com/questions/808080/iis-not-sending-intermediate-ssl-certificate\" target=\"_blank\" rel=\"noopener\">https://serverfault.com/questions/808080/iis-not-sending-intermediate-ssl-certificate</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-3"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-xpays-availability",
+   "cat": "xpays",
+   "q": "Ali omogočate tudi spletna plačila z Google Pay in Apple Pay?",
+   "a": "<p>Da – omogočamo tudi ta način plačila, trenutno preko bank NLB in OTP. Za več informacij se obrnite na banko.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-6"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-xpays-integration",
+   "cat": "xpays",
+   "q": "Kaj moramo narediti, da kupcem ponudimo Google Pay in Apple Pay?",
+   "a": "<p>Podpirati morate klasičen tip transakcije (debit ali predavtorizacijo), saj se le tako lahko prikaže HPP, kjer kupec izbere plačilno metodo s klikom na gumb.</p><ul><li><strong>Preko Bankartove HPP:</strong> registracijo, certifikate in implementacijo uredita banka in Bankart. Vi funkcionalnost preverite s testno transakcijo, na zaslonu za izbiro plačilne metode jasno prikažete možnost (npr. »Kartično plačilo / Google Pay / Apple Pay«) in prilagodite statusne strani, da prikažejo, da je bilo plačilo izvedeno z Google Pay ali Apple Pay.</li><li><strong>Ločen terminal</strong> za Google Pay ali Apple Pay preko prilagojene HPP – vsaka metoda se prikaže kot poseben način plačila.</li><li><strong>Pri payment.js integraciji</strong> je mogoče neposredno na vaši strani (v iFrameu) prikazati le Google Pay; Apple Pay mora delovati kot ločen terminal preko HPP.</li><li><strong>V mobilni aplikaciji</strong> priporočamo ločena terminala in prikaz Bankartove plačilne maske v WebView.</li></ul><p>Katera metoda je bila uporabljena, razberete v callbacku iz polja <code>cardHolder</code>. Ti načini plačila niso na voljo trgovcem, ki uporabljajo integratorje oz. povezavo server-to-server.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-6",
+     "anchor": "s-3-6-1"
+    },
+    {
+     "doc": "card",
+     "page": "3-6",
+     "anchor": "s-3-6-2"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-xpays-testing",
+   "cat": "xpays",
+   "q": "Kako testiramo Google Pay in Apple Pay?",
+   "a": "<p>Pri integraciji preko Bankartove HPP so gumbi za plačilne metode že vključeni v simulacijski konektor: kliknete gumb, izberete kartico in preverite, ali integracija deluje (pri Google Pay se testne kartice prikažejo samodejno). Dodatno testiranje je potrebno pri integraciji z ločenimi plačilnimi terminali. Rezultat transakcije mora biti uspešen, zaslon z rezultatom pa mora omenjati, da je bilo plačilo izvedeno z Google Pay ali Apple Pay.</p><p>Za Apple Pay pišite Bankartovemu Customer Supportu (najbolje z odgovorom na prejeto e-pošto) in pošljite e-poštni naslov, ki ni povezan z nobenim Apple ID. Ko ga dodamo med testne uporabnike, se z njim prijavite na napravo Apple, v Apple Wallet dodate testni kartici Mastercard in Visa (<a href=\"https://developer.apple.com/apple-pay/sandbox-testing/\" target=\"_blank\" rel=\"noopener\">testne kartice Apple</a>) in izvedete plačilo. Nato testirate še na napravi, ki ni Applova, kjer skenirate QR kodo z iPhonom.</p><p>Ko so testi uspešni, to sporočite Customer Supportu, ki terminal vklopi v produkciji.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-5",
+     "anchor": "s-4-5-1"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-xpays-billing-data",
+   "cat": "xpays",
+   "q": "Ali moramo pri Google Pay, Apple Pay in Click to Pay pošiljati naslov za račun in e-pošto kupca?",
+   "a": "<p>Da. Podatke o kupcu (<code>customer.billingAddress1</code>, <code>customer.billingCity</code>, <code>customer.billingPostcode</code>, <code>customer.billingCountry</code>, <code>customer.email</code>) pošljete enako kot pri kartičnem plačilu in iz enakih razlogov: banka izdajateljica jih uporabi pri oceni tveganja in avtorizaciji, kartične sheme pa jih zahtevajo.</p><p>Podatki se ne pridobijo iz denarnice (Google Pay, Apple Pay, Click to Pay), ampak jih pošljete vi – praviloma iz kupčevega uporabniškega računa v spletni trgovini ali jih kupec ročno vpiše na blagajni. Če drugih podatkov ni, so lahko polja prednapolnjena z nadomestnimi (dummy) vrednostmi; izpolnjena in v pravilni obliki morajo biti v vsakem primeru.</p><p>Pri Click to Pay mora biti <code>customer.email</code> vedno pravi e-poštni naslov kupca, saj se z njim poišče kupčeva C2P denarnica – nadomestne vrednosti so dovoljene le za polja naslova.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-6",
+     "anchor": "xpays-podatki-kupca"
+    },
+    {
+     "doc": "card",
+     "page": "3-6",
+     "anchor": "c2p-podatki-kupca"
+    },
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "zakaj-podatki-kupca"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-xpays-click-to-pay",
+   "cat": "xpays",
+   "q": "Kaj je Click to Pay (C2P) in kako ga uporabljamo?",
+   "a": "<p>Click to Pay je digitalna kartična denarnica, ki kupcem omogoča hitro in varno spletno plačevanje s predhodno registriranimi karticami. Predpogoj je, da imate urejeno pogodbo z banko, ki vam to plačilno metodo omogoča.</p><p>C2P denarnica se prikaže na vrhu Bankartove HPP; zaenkrat je podprta samo preko HPP oz. preusmeritve nanjo, ne pa pri payment.js integraciji. V mobilni aplikaciji HPP prikažete z WebView. E-poštni naslov, ki ga pošljete ob iniciaciji transakcije, se uporabi za preverjanje, ali ima kupec C2P denarnico, zato mora biti v pravilni obliki in pripadati kupcu.</p><p>Posebnih testov za C2P ni treba izvajati, le splošne teste API klicev. Transakcije C2P najdete na zavihku Transactions/List s filtrom »CC token type« = ClickToPay.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "3-6",
+     "anchor": "s-3-6-3"
+    },
+    {
+     "doc": "card",
+     "page": "4-5",
+     "anchor": "s-4-5-2"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-pbl-no-website",
+   "cat": "pbl",
+   "q": "Nimamo spletne strani, a bi radi kupcem omogočili plačevanje s kartico preko e-pošte. Ali ponujate kakšne možnosti plačil tudi v tem primeru?",
+   "a": "<p>Kadar trgovec nima lastne spletne strani, v sodelovanju z banko NLB ponujamo storitev Pay by Link. Trgovec na našem portalu izpolni podatke o plačilu in kupcu pošlje povezavo do plačilne maske, kjer kupec plačilo avtenticira, s čimer je skladno z zahtevami 3DS/SCA kartičnih shem.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "6-1"
+    },
+    {
+     "doc": "card",
+     "page": "6-4"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pbl-customer-data",
+   "cat": "pbl",
+   "q": "Katere podatke o kupcu moramo poslati v zahtevku Pay by Link?",
+   "a": "<p>Kartične sheme zahtevajo naslednje podatke o kupcu: <code>customer.billingAddress1</code>, <code>customer.billingCity</code>, <code>customer.billingPostcode</code>, <code>customer.billingCountry</code> in <code>customer.email</code>. Ime imetnika kartice vpiše kupec ob vnosu kartičnih podatkov.</p><p>Pri ročnem ustvarjanju povezave te podatke ter znesek, identifikacijo in e-poštni naslov vsakič vpišete v obrazec na portalu, pri PBL API klicu pa jih pošljete v objektu <code>customer</code>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "6-5",
+     "anchor": "s-6-5-3"
+    },
+    {
+     "doc": "card",
+     "page": "6-5",
+     "anchor": "s-6-5-5"
+    },
+    {
+     "doc": "card",
+     "page": "7-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pbl-language",
+   "cat": "pbl",
+   "q": "Kako lahko pri plačilu Pay by Link kupcu ponudimo plačilno masko v njegovem jeziku?",
+   "a": "<p>Če je kupčev jezik podprt na naši HPP (preverite v navodilih, <a data-doc=\"card\" data-to=\"3-4\" data-anchor=\"s-3-4-1\">poglavje 4.2.1 Oblikovanje plačilne strani z vnosno masko</a>), morate pri izpolnjevanju podatkov izbrati želeni jezik.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "6-5",
+     "anchor": "s-6-5-2"
+    },
+    {
+     "doc": "card",
+     "page": "3-4",
+     "anchor": "s-3-4-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pbl-validity",
+   "cat": "pbl",
+   "q": "Kako dolgo velja povezava Pay by Link?",
+   "a": "<p>Povezava Pay by Link, ki jo pošljete kupcu, velja 72 ur. V tem času mora kupec opraviti plačilo, sicer povezava poteče in morate ustvariti novo.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "6-5",
+     "anchor": "s-6-5-2"
+    },
+    {
+     "doc": "card",
+     "page": "7-2",
+     "anchor": "s-7-2-2"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pbl-await-redirect",
+   "cat": "pbl",
+   "q": "Transakcija Pay by Link je v statusu »await-redirect«. Kaj to pomeni?",
+   "a": "<p>Status <code>await-redirect</code> pri transakciji Pay by Link pomeni, da ste povezavo ustvarili, kupec pa je še ni odprl oz. uporabil za poskus plačila.</p><p>Povezava velja 72 ur, nato se status samodejno spremeni v <code>error</code> (če kupec postopka nikoli ne nadaljuje).</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "7-5"
+    },
+    {
+     "doc": "card",
+     "page": "6-4"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-pbl-declined-retry",
+   "cat": "pbl",
+   "q": "Kupec se je pri plačilu Pay by Link zmotil in plačilo je bilo zavrnjeno. Kaj zdaj?",
+   "a": "<p>Če je plačilo Pay by Link zavrnjeno, lahko kupec z isto povezavo opravi tri poskuse plačila. Če se je zmotil pri vnosu podatkov, lahko poskusi ponovno.</p><p>Če je plačilo še vedno zavrnjeno, v sami transakciji preverite razlog zavrnitve. Obrnete se lahko tudi na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "7-5"
+    },
+    {
+     "doc": "card",
+     "page": "5-2",
+     "anchor": "s-5-2-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-connect-difference",
+   "cat": "flik",
+   "q": "Kakšna je razlika med Flik P2eM na Payment Gatewayu in Flik Connect?",
+   "a": "<p>Obe rešitvi omogočata Flik plačila na spletu, razlikujeta pa se v načinu integracije in v obsegu funkcionalnosti:</p><ul><li><strong>Flik P2eM na Payment Gatewayu</strong> – Flik je dodatna plačilna metoda v Bankartovem Payment Gatewayu. Uporabljate isti API, portal in postopke kot pri kartičnih plačilih; podprta so spletna Flik plačila s preusmeritvijo kupca ali brez nje.</li><li><strong>Flik Connect</strong> – samostojni Flik API, do katerega dostopate prek Bankartovega Developer portala (developer.bankart.si). Poleg spletnih plačil podpira tudi plačila na fizičnem prodajnem mestu (In-Person) in Out-of-Band plačila, vračila in izplačila (B2P) prek API-ja ter soglasja in Flik Express plačila brez potrjevanja vsake transakcije.</li></ul>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "what-is-flik"
+    },
+    {
+     "doc": "flikc",
+     "page": "1-1"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-connect-which",
+   "cat": "flik",
+   "q": "Katero Flik rešitev naj izberemo?",
+   "a": "<p><strong>Flik P2eM na Payment Gatewayu</strong> je primerna, če že uporabljate Bankartov Payment Gateway (npr. za kartična plačila) in želite kupcem na spletu ponuditi še plačilo s Flikom – vse imate na enem mestu, v enem portalu.</p><p><strong>Flik Connect</strong> je primeren, če želite neposredno Flik integracijo, izplačila strankam prek API-ja, plačila s kartico zvestobe na prodajnem mestu, ponavljajoča se plačila ali plačila na podlagi soglasja (Flik Express).</p><p>Katera rešitev je na voljo za vaše poslovanje, je odvisno od pogodbe z banko, zato se za več informacij obrnite na svojo banko.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "what-is-flik"
+    },
+    {
+     "doc": "flikc",
+     "page": "2"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-connect-access",
+   "cat": "flik",
+   "q": "Kje dobimo podatke za povezavo pri posamezni Flik rešitvi?",
+   "a": "<ul><li><strong>Flik P2eM na Payment Gatewayu:</strong> podatke za povezavo (API ključ, Shared Secret …) prevzamete v Payment Gateway portalu, dostop do portala pa prejmete po e-pošti in SMS-u.</li><li><strong>Flik Connect:</strong> sami ustvarite račun na Bankartovem Developer portalu, v njem aplikacijo (<code>ClientID</code> in <code>ClientSecret</code>), se naročite na Flik Connect API (sandbox ali produkcija) in generirate Hash Key za podpisovanje zahtevkov.</li></ul>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "test-credentials"
+    },
+    {
+     "doc": "flikc",
+     "page": "3-2"
+    },
+    {
+     "doc": "flikc",
+     "page": "3-4"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-connect-refunds",
+   "cat": "flik",
+   "q": "Kako se pri obeh rešitvah izvajajo vračila in izplačila?",
+   "a": "<ul><li><strong>Flik P2eM na Payment Gatewayu:</strong> vračilo kupnine (refund) izvedete v Payment Gateway portalu, če imate to možnost omogočeno.</li><li><strong>Flik Connect:</strong> vračila in izplačila izvajate s klici API-ja. Pri vračilu kupnine (Refund) potrebujete referenco na prvotni nakup, znesek pa ne sme presegati zneska nakupa. Izplačilo (Payout) je takojšnje nakazilo na alias stranke, brez reference in brez zgornje omejitve zneska.</li></ul>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-refund"
+    },
+    {
+     "doc": "flikc",
+     "page": "5-3"
+    },
+    {
+     "doc": "flikc",
+     "page": "7-1"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-connect-testing",
+   "cat": "flik",
+   "q": "Kako se razlikuje testiranje pri obeh rešitvah?",
+   "a": "<ul><li><strong>Flik P2eM na Payment Gatewayu:</strong> plačila testirate s simulatorjem v Payment Gatewayu, s testnimi aliasi, s preusmeritvijo in brez nje.</li><li><strong>Flik Connect:</strong> testirate v sandbox okolju, kjer izid zahtevka (uspešen, zavrnjen, napaka) določite z glavo <code>X-State</code>. Zahtevki se le shranijo in ne gredo v plačilni sistem.</li></ul>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "test-simulator"
+    },
+    {
+     "doc": "flikc",
+     "page": "8-1"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-connect-switch",
+   "cat": "flik",
+   "q": "Ali lahko z obstoječe Flik integracije na Payment Gatewayu preidemo na Flik Connect?",
+   "a": "<p>Flik Connect je ločen API z drugačnimi naslovi klicev, drugačnim načinom dostopa (Developer portal, <code>ClientID</code>/<code>ClientSecret</code>) in podpisovanjem s Hash Key. Prehod zato pomeni novo integracijo in ponovno testiranje – obstoječe integracije s Payment Gatewayom ni mogoče preprosto preklopiti.</p><p>O prehodu se predhodno dogovorite s svojo banko in Bankartom.</p>",
+   "links": [
+    {
+     "doc": "flikc",
+     "page": "2"
+    },
+    {
+     "doc": "flikc",
+     "page": "6-1"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-connect-express",
+   "cat": "flik",
+   "q": "Kaj je Flik Express in ali je na voljo pri obeh rešitvah?",
+   "a": "<p>Flik Express so plačila brez potrjevanja vsake posamezne transakcije, ki temeljijo na predhodnem soglasju kupca (izjeme za plačila malih vrednosti in za ponavljajoča se plačila). Kupec soglasje enkrat potrdi v Flik aplikaciji, nato se plačila izvajajo samodejno, dokler soglasja ne prekine trgovec ali kupec.</p><p>Soglasja in Flik Express plačila so opisani v navodilih za <strong>Flik Connect</strong>; navodila za Flik P2eM na Payment Gatewayu jih ne vključujejo.</p>",
+   "links": [
+    {
+     "doc": "flikc",
+     "page": "9-1"
+    },
+    {
+     "doc": "flikc",
+     "page": "9-3"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-identify-payer",
+   "cat": "flik",
+   "q": "S katerimi podatki se identificira plačnika?",
+   "a": "<p>Plačnika se identificira s t.i. aliasom (kontaktnim podatkom), s katerim se je kot uporabnik registriral v Flik shemi to je telefonska številka in/ali email naslov.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "glossary"
+    },
+    {
+     "doc": "flik",
+     "page": "production",
+     "anchor": "s-alias-validation"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-payment-process",
+   "cat": "flik",
+   "q": "Kakšen je postopek vplačila/nakupa s Flikom?",
+   "a": "<p>Ko plačnik pri izbiri možnosti plačila izbere Flik, se v Bankart, s strani trgovca, pošlje API klic, ki trgovcu vrne Bankartovo dinamično stran z vnosno masko in kupcu pokaže možnost vnosa aliasa (telefonska številka ali email), s katerim ima aktiviran Flik pri svoji banki. Po vnosu aliasa, stranka na telefon prejme potisno obvestilo v svojo Flik aplikacijo, kjer mora potrditi zahtevek za plačilo. Ko plačnik potrdi spletno plačilo, ga payment gateway preusmeri na stran, kjer je obveščen o uspešnosti plačila. Prav tako se plačniku v aplikaciji pokaže stanje uspešnosti transakcije.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "basic-info",
+     "anchor": "s-message-flow"
+    },
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-redirect-response"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-refund-possible",
+   "cat": "flik",
+   "q": "Ali je na voljo možnost vračila zneska začetnega nakupa z metodo Flik?",
+   "a": "<p>Da, na voljo je tudi možnost vračila. Za vračilo je potrebna referenca na prvotni nakup, prav tako pa znesek vračila ne more presegati zneska iz prvotne transakcije, je pa lahko nižji.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-refund"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-technology",
+   "cat": "flik",
+   "q": "Katera tehnologija se uporablja pri izmenjavi podatkov?",
+   "a": "<p>Pri izmenjavi podatkov se uporabljajo API klici, specifikacije so na voljo na spodnjih naslovih:</p><ul><li><a href=\"https://gateway.bankart.si/documentation/apiv3\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/apiv3</a></li><li><a href=\"https://gateway.bankart.si/documentation/gateway\" target=\"_blank\" rel=\"noopener\">https://gateway.bankart.si/documentation/gateway</a></li></ul>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "api-calls"
+    },
+    {
+     "doc": "flik",
+     "page": "test-credentials"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-in-person",
+   "cat": "flik",
+   "q": "Kaj je Flik In-Person?",
+   "a": "<p>Flik In-Person (P2eM) je namenjen plačevanju na fizičnih terminalih (npr. s karticami zvestobe ali na avtomatih).</p><p>Primer uporabe: trgovec, ki svojim kupcem nudi kartico zvestobe, lahko z integracijo Flik P2eM poveže kartico zvestobe s Flik aliasom posameznega plačnika. Ko kupec na blagajni predloži kartico zvestobe, se mu v Flik aplikacijo samodejno posreduje zahtevek za plačilo, ki je veljaven 90 sekund. Podobno je pri avtomatih, kjer se kupcu v Flik aplikacijo posreduje zahtevek za plačilo, ki velja 90 sekund.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "what-is-flik"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-oob",
+   "cat": "flik",
+   "q": "Kaj je Flik OOB (Out-of-Band)?",
+   "a": "<p>Flik OOB je namenjen plačevanju računov in polnjenju denarnic. Trgovec oz. top-up denarnica sproži zahtevek za plačilo na podlagi predhodnega dogovora s plačnikom. Plačnik ima nato 72 ur časa, da zahtevek potrdi v svoji Flik aplikaciji. Primeri uporabe so naročnine, mesečni računi in polnjenje denarnic.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "what-is-flik"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-payout",
+   "cat": "flik",
+   "q": "Kaj je Flik Payout?",
+   "a": "<p>Flik Payout je možnost izplačila kupcu. Ta tip transakcije se uporablja, ko želi trgovec neposredno in takoj izplačati denar na račun stranke. Pri izplačilu se uporabi strankin alias, denar pa je na računu v nekaj sekundah.</p><p>Od vračila (refund) se ta tip transakcije razlikuje po tem, da nima zgornje omejitve zneska in ne potrebuje reference na originalno transakcijo.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "what-is-flik"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-refund-portal",
+   "cat": "flik",
+   "q": "Ali lahko za Flik transakcijo vračilo (refund) uredim preko portala?",
+   "a": "<p>Vračilo sredstev nakupa (refund) lahko uredite neposredno na portalu, če imate to omogočeno v pogodbi z banko. Postopek je opisan v Flik navodilih, v <a data-doc=\"flik\" data-to=\"ui-overview\" data-anchor=\"s-refund\">poglavju »Povračilo zneska transakcij (refund)«</a>.</p><p>Če tega nimate omogočenega, se obrnite na svojo banko, kjer lahko vračilo uredite preko reklamacije. Pri banki lahko uredite tudi dodajanje te storitve.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-refund"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-refund-enable",
+   "cat": "flik",
+   "q": "Kako omogočim vračila (refund) za Flik plačila?",
+   "a": "<p>Možnost vračil (refund) morate imeti omogočeno v pogodbi z banko, zato se za ureditev obrnite nanjo.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "ui-overview",
+     "anchor": "s-refund"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-complaint",
+   "cat": "flik",
+   "q": "Na koga se lahko obrnemo za reklamacijo oz. vračilo Flik plačila?",
+   "a": "<p>Obrnite se na svojo banko, kjer lahko vračilo uredite preko reklamacije.</p>",
+   "links": [],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-redirect-modes",
+   "cat": "flik",
+   "q": "Kakšna je razlika med Flik plačilom s preusmeritvijo in brez nje?",
+   "a": "<ul><li><strong>Brez preusmeritve:</strong> če razpolagate s plačnikovim aliasom (in ga pošljete v API klicu), plačnik takoj po klicu prejme zahtevek za plačilo v Flik aplikacijo. Na inicialni klic prejmete status »PENDING«. To je privzeti način za In-Person, Out-of-Band in Payout.</li><li><strong>S preusmeritvijo:</strong> če aliasa nimate, v odgovoru prejmete <code>redirectUrl</code>, na katerega preusmerite kupca (celostransko ali v iFrameu). Tam kupec vnese alias, vidi odštevalnik in po potrditvi ali zavrnitvi zahtevka je preusmerjen nazaj na vaš <code>successUrl</code>, <code>cancelUrl</code> ali <code>errorUrl</code>. To je privzeti način za spletni nakup (e-commerce).</li></ul><p>V obeh primerih rezultat plačila prejmete na <code>callbackUrl</code>. Po dogovoru z banko lahko način delovanja določite tudi s parametrom <code>enableWaitingScreen</code> (<code>yes</code>/<code>no</code>) v <code>extraData</code>.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-redirect-response"
+    },
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-no-redirect-response"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-customer-data",
+   "cat": "flik",
+   "q": "Katera polja moramo pri Flik plačilih pošiljati v podatkih o kupcu (customer data)?",
+   "a": "<p>Pri Flik spletnih plačilih ni obveznih podatkov o kupcu. Le če uporabljate storitev Flik Out-of-Band, morate pošiljati <code>alias</code> v objektu <code>extraData</code>.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-initial-api-call"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-json-structure",
+   "cat": "flik",
+   "q": "Kakšna je struktura zahtevka in odgovora, ki se uporablja v sporočilih zalednega sistema?",
+   "a": "<p>Zahtevki in odgovori v zalednem sistemu so v formatu JSON.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-initial-api-call"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-payment-reference",
+   "cat": "flik",
+   "q": "Kako dosežemo, da bo referenčna številka plačila, ki jo nastavimo, vidna tudi na bančnem izpisku?",
+   "a": "<p>Da bo referenčna številka plačila vidna tudi na bančnem izpisku, morate najprej pravilno implementirati vnos strukturirane oz. nestrukturirane reference v API klicu transaction request, kot je opisano v navodilih, v <a data-doc=\"flik\" data-to=\"api-calls\" data-anchor=\"s-payment-reference\">poglavju »Strukturirana in nestrukturirana referenca plačila«</a>.</p><p>Obenem morate to sporočiti tudi vaši banki, saj morajo tam vedeti, da boste ta podatek pošiljali.</p><p>V primeru težav pri implementaciji se obrnite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a>, če pa podatka kljub temu ne bo na bančnem izpisku, na vašo banko.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "api-calls",
+     "anchor": "s-payment-reference"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-test-scenarios",
+   "cat": "flik",
+   "q": "Katere testne scenarije moramo izvesti pri implementaciji Flik spletnih plačil?",
+   "a": "<p>Zahteve glede testiranja so odvisne od tipov transakcij, ki vam jih omogoči vaša banka. Osnovni testi, ki jih morate opraviti, so uspešno, neuspešno in preklicano plačilo.</p><p>Če vam je banka v pogodbi omogočila tudi vračila (refund), morate testirati tudi scenarija uspešno plačilo za uspešno vračilo ter uspešno plačilo za neuspešno vračilo.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "test-simulator"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-test-aliases",
+   "cat": "flik",
+   "q": "Kje dobimo testne aliase?",
+   "a": "<p>Za testiranje uporabite testne aliase, ki jih najdete v navodilih, v <a data-doc=\"flik\" data-to=\"test-simulator\">poglavju »Testiranje plačil s simulatorjem«</a>.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "test-simulator"
+    },
+    {
+     "doc": "flik",
+     "page": "test-simulator",
+     "anchor": "s-without-redirection"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-simulator",
+   "cat": "flik",
+   "q": "Kako poteka testiranje Flik plačil s simulatorjem?",
+   "a": "<p>V testnem okolju je definiran testni trgovec, odziv na plačnikovi strani pa je simuliran. Preverjate, ali vaš sistem pravilno prejema rezultate plačil na <code>callbackUrl</code>.</p><ul><li><strong>S preusmeritvijo:</strong> uporabite alias <code>redirect@bankart.flik</code> ali <code>0038670999999</code> (ali aliasa ne pošljete in ga kupec vnese v obrazec). Namesto odštevalnika se prikaže stran, kjer izberete scenarij: uspešno, preklicano ali neuspešno plačilo ter – če imate omogočena vračila – uspešno plačilo za naknadno uspešno oz. neuspešno vračilo.</li><li><strong>Brez preusmeritve</strong> (In-Person, Out-of-Band ali e-commerce brez odštevalnika): za vsak scenarij je določen svoj alias, npr. <code>success.debit@bankart.flik</code> / <code>0038670999000</code> za uspešno plačilo ali <code>success.payout@bankart.flik</code> za uspešno izplačilo.</li></ul><p>Pri scenarijih z vračilom zaradi delovanja simulatorja pričakujte asinhroni odgovor v roku dveh minut.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "test-simulator"
+    },
+    {
+     "doc": "flik",
+     "page": "test-simulator",
+     "anchor": "s-without-redirection"
+    },
+    {
+     "doc": "flik",
+     "page": "test-basic-info"
+    }
+   ],
+   "source": "added"
+  },
+  {
+   "id": "q-flik-test-app",
+   "cat": "flik",
+   "q": "Ali lahko dobimo tudi testno Flik aplikacijo, da preizkusimo še postopek na strani plačnika?",
+   "a": "<p>Da – tudi to je mogoče, vendar se morate za to obrniti na banko, pri kateri imate sklenjeno pogodbo, da vam omogoči testno Flik aplikacijo.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "test-basic-info"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-alias-format",
+   "cat": "flik",
+   "q": "Flik transakcija je zavrnjena, čeprav smo (oz. je kupec) vnesli pravi alias.",
+   "a": "<p>Vse telefonske številke v Flik shemi so registrirane v formatu <code>00386********</code>, zato morate poskrbeti, da se podatek posreduje v tej obliki.</p><p>Če imate možnost, svetujemo, da na svoji strani uvedete validacijo vnosa aliasa. Pomagate si lahko z navodili, kjer so v <a data-doc=\"flik\" data-to=\"production\" data-anchor=\"s-alias-validation\">poglavju »Validacija formata vnosa aliasa«</a> tudi vzorci kode.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "production",
+     "anchor": "s-alias-validation"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-flik-2007-alias",
+   "cat": "flik",
+   "q": "Kupec je želel opraviti Flik plačilo, a je bilo zavrnjeno z napako 2007 – Alias does not exist.",
+   "a": "<p>Če kupec, ki želi plačati s Flikom, nima registriranega aliasa (še ni uporabnik Flika) ali pa se je pri vnosu aliasa zatipkal, trgovec v rezultatu transakcije prejme napako <code>2007 – Alias does not exist</code>.</p><p>Priporočamo, da v takih primerih kupcu v sporočilu o zavrnitvi podate informacijo o načinu registracije, kot je navedeno v navodilih, v <a data-doc=\"flik\" data-to=\"production\" data-anchor=\"s-declined-alias\">poglavju »Zavrnitev transakcije zaradi neobstoječega aliasa«</a>.</p>",
+   "links": [
+    {
+     "doc": "flik",
+     "page": "production",
+     "anchor": "s-declined-alias"
+    }
+   ],
+   "source": "support"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+<p>For testing purposes, we will set up your test merchant account, with which you can verify the operation of your system. On the payer's side, the response will be simulated.</p>
+<p>Once you trigger a transaction, the entry mask is displayed (as shown in the image) if you use redirection to the HPP, or the integrated entry mask is shown in your store if you use the payment.js integration. In both cases, you need to enter the details of the test card that you received from Bankart or the bank.</p>
+<figure><img src="img/card-en/p37-1.png" alt="Bankart HPP entry mask for card data" loading="lazy"><figcaption>Figure 32: Bankart's new entry mask</figcaption></figure>
+<p>After entering the data and clicking the "Pay" button, the test environment (this is not shown in production) displays a screen for simulating 3D Secure authentication, along with the option to choose the authentication result. Card schemes use the value ECI 05 as an indicator that strong authentication (SCA) was performed, so in most cases you will select this option or the "Failed" option.</p>
+<figure><img src="img/card-en/p37-2.png" alt="3-D Secure Verification simulation screen with a drop-down of verification results" loading="lazy"><figcaption>Figure 33: Option to choose the authentication result at the simulation connector</figcaption></figure>
+<ul>
+<li><strong>ECI 05:</strong> The transaction is authenticated</li>
+<li><strong>ECI 06:</strong> The authentication attempt for the transaction was unsuccessful</li>
+<li><strong>ECI 07:</strong> The transaction was not authenticated</li>
+<li><strong>Failed:</strong> Authentication is not carried out, the transaction is aborted</li>
+</ul>
+<p>After clicking the submit button, the transaction is fully processed, after which a screen showing the transaction outcome is displayed.</p>

@@ -1,0 +1,39 @@
+<p>Tako kot v produkciji je tudi v sandbox okolju potrebno zahtevke podpisati. V nadaljevanju je priložena skripta za uporabo v aplikaciji Postman, ki jo lahko uporabite tudi kot izhodišče za pripravo lastne skripte v jeziku, ki ga uporabljate:</p>
+<div class="code-sample" data-title="Podpisovanje zahtevkov – Postman skripta">
+<pre data-label="JavaScript" data-lang="javascript">// Include the CryptoJS library
+const CryptoJS = require('crypto-js');
+
+// Define the hash key
+// Svoj hash key generirate na Developer portalu, v zavihku Connect Settings
+const hashKey = "&lt;vaš-hash-key&gt;";
+
+// Get request details
+const method = pm.request.method;
+const payload = pm.request.body.raw;
+const uri = pm.request.url.getPathWithQuery();
+const contentType = pm.request.headers.has('Content-Type')
+  ? pm.request.headers.get('Content-Type')
+  : "application/json";
+
+// Uporabi X-Date, sicer Date, sicer trenutni čas
+const timestamp = pm.request.headers.has('X-Date')
+  ? pm.request.headers.get('X-Date')
+  : pm.request.headers.has('Date')
+    ? pm.request.headers.get('Date')
+    : new Date().toUTCString();
+
+// Izračun SHA512 zgoščene vrednosti telesa
+const payloadHash = CryptoJS.SHA512(payload).toString(CryptoJS.enc.Hex);
+
+// Sestavi vhodni niz za podpis
+const input = `${method}\n${payloadHash}\n${contentType}\n${timestamp}\n${uri}`;
+
+// Izračun HMAC SHA512 podpisa
+const signature = CryptoJS.enc.Base64.stringify(
+  CryptoJS.HmacSHA512(input, hashKey)
+);
+
+// Dodaj glave zahtevku
+pm.request.headers.add({ key: "X-Signature", value: signature });
+pm.request.headers.add({ key: "Date", value: timestamp });</pre>
+</div>

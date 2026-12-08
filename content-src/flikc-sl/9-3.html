@@ -1,0 +1,334 @@
+<!--api--><div class="apicard"><p class="api-desc">Ustvari soglasje za samodejna plačila (npr. Flik Express s kartico zvestobe). Po potrditvi kupca z <code>consentId</code> v <code>customField</code> izvajate plačila brez potrjevanja.</p><div class="ep"><span class="m post">POST</span><code>https://api.bankart.si/psd2/hub/v1/fc/consents</code><button type="button" class="cp" data-copy="https://api.bankart.si/psd2/hub/v1/fc/consents">Kopiraj</button></div><div class="facts"><span>Avtentikacija: <b>ClientID in ClientSecret</b></span><span>Podpis: <b>Hash Key</b></span><span>Format: <b>JSON</b></span><span>Okolje: <b>sandbox in produkcija</b></span></div><p class="api-h">Odgovori in rezultat</p><div class="resp"><div><span class="code c2">RQST</span><span>Soglasje čaka na potrditev kupca – <a data-to="4-3">5.1</a></span></div><div><span class="code c2">callback</span><span>Rezultat in <code>consentId</code> na <code>callbackUrl</code> – <a data-to="6-4">5.2</a></span></div></div><p class="api-h">Potek statusov</p><div class="sflow"><span class="">RQST</span><i>→</i><span class="ok">ACCP</span><i>ali</i><span class="bad">RJCT</span><i>ali</i><span class="bad">ERRR</span><i>· rezultat na callbackUrl</i></div><div class="code-sample" data-title="Primer klica: consents"><pre data-label="cURL" data-lang="bash"># Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+curl -X POST "https://api.bankart.si/psd2/hub/v1/fc/consents" \
+  -H "X-Request-ID: $(uuidgen)" \
+  -H "X-IBM-Client-Id: {clientId}" \
+  -H "X-IBM-Client-Secret: {clientSecret}" \
+  -H "X-State: success" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0004",
+  "instructionId": "my-instruction-0004",
+  "description": "Soglasje za Flik Express",
+  "alias": "0038630717166",
+  "customField": {
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0004",
+  "instructionId": "my-instruction-0004",
+  "description": "Soglasje za Flik Express",
+  "alias": "0038630717166",
+  "customField": {
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+JSON;
+$ch = curl_init("https://api.bankart.si/psd2/hub/v1/fc/consents");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+    'X-Request-ID: ' . bin2hex(random_bytes(16)),
+    'X-IBM-Client-Id: ' . $clientId,
+    'X-IBM-Client-Secret: ' . $clientSecret,
+    'X-State: ' . 'success',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+const body = {
+  "merchantTransactionId": "flik-0004",
+  "instructionId": "my-instruction-0004",
+  "description": "Soglasje za Flik Express",
+  "alias": "0038630717166",
+  "customField": {
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+};
+const res = await fetch(`https://api.bankart.si/psd2/hub/v1/fc/consents`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Request-ID': crypto.randomUUID(),
+    'X-IBM-Client-Id': clientId,
+    'X-IBM-Client-Secret': clientSecret,
+    'X-State': 'success',
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+String body = """
+  {
+    "merchantTransactionId": "flik-0004",
+    "instructionId": "my-instruction-0004",
+    "description": "Soglasje za Flik Express",
+    "alias": "0038630717166",
+    "customField": {
+      "loyaltyId": "100"
+    },
+    "callbackData": {
+      "successUrl": "https://example.com/redirect/success",
+      "errorUrl": "https://example.com/redirect/error",
+      "cancelUrl": "https://example.com/redirect/cancel",
+      "callbackUrl": "https://example.com/redirect/callback"
+    }
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.bankart.si/psd2/hub/v1/fc/consents"))
+    .header("Content-Type", "application/json")
+    .header("X-Request-ID", UUID.randomUUID().toString())
+    .header("X-IBM-Client-Id", clientId)
+    .header("X-IBM-Client-Secret", clientSecret)
+    .header("X-State", "success")
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://api.bankart.si/psd2/hub/v1/fc/consents");
+request.Headers.Add("X-Request-ID", Guid.NewGuid().ToString());
+request.Headers.Add("X-IBM-Client-Id", clientId);
+request.Headers.Add("X-IBM-Client-Secret", clientSecret);
+request.Headers.Add("X-State", "success");
+var body = """
+{
+  "merchantTransactionId": "flik-0004",
+  "instructionId": "my-instruction-0004",
+  "description": "Soglasje za Flik Express",
+  "alias": "0038630717166",
+  "customField": {
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<h2 id="s-9-3-1">9.3.1 Vzpostavitev povezave (soglasje)</h2>
+<p>Za uporabo transakcij z izjemami stranka pri trgovcu najprej shrani svoj alias v trgovčevi aplikaciji. Za vzpostavitev povezave se izvede klic na endpoint <code>/consents</code>, in sicer pred uporabo na blagajni, v trgovčevi aplikaciji ali na spletni strani – uporabi se API klic s preusmeritvijo.</p>
+<p>Ob izvedbi klica za vzpostavitev povezave plačnik v Flik aplikaciji prejme obvestilo, da trgovec želi vzpostaviti povezavo s Flik računom; ta zahtevek lahko potrdi ali zavrne.</p>
+<p>Ob uspešno kreiranem soglasju Flik Connect v odgovoru vrne <code>endToEndId</code>. Trgovec mora to vrednost shraniti, saj se pri kasnejših Flik Express plačilih in pri ukinitvi soglasja uporablja kot vrednost polja <code>consentId</code>.</p>
+
+<h3 id="s-9-3-1-request">Inicialni API klic</h3>
+<p>Zahtevek za vzpostavitev soglasja se pošlje na naslednji endpoint:</p>
+<p><code>POST https://api.bankart.si/psd2/hub/v1/fc/consents</code></p>
+<p>Primer klica za generiranje soglasja:</p>
+<div class="code-sample" data-title="Vzpostavitev soglasja – inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://api.bankart.si/psd2/hub/v1/fc/consents</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "{{merchantTransactionId}}",
+  "instructionId": "my-instruction-111d5653",
+  "description": "Soglasje za Flik Express",
+  "alias": "0038630717166",
+  "customField": {
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}</pre>
+</div>
+<p><strong>Vsebinski napotki za posredovanje ključnih podatkov:</strong></p>
+<table>
+  <thead><tr><th>Polje</th><th>Tip</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unikatni ID transakcije, ki ga določi trgovec.</td></tr>
+    <tr><td><code>alias</code></td><td>string</td><td>Alias kupca, za katerega bo kreirana izjema.</td></tr>
+    <tr><td><code>loyaltyId</code></td><td>string</td><td>Vrednost znotraj <code>customField</code>, ki jo definira banka in jo trgovec uporablja za povezavo s kartico zvestobe.</td></tr>
+    <tr><td><code>callbackData</code></td><td>object</td><td>Naslovi, na katere se prejme rezultat plačila oz. izvede preusmeritev uporabnika. Podatek je pri vsakem klicu obvezen.</td></tr>
+  </tbody>
+</table>
+<figure><img src="img/flikc-sl/p35-1.png" alt="Sekvenčni diagram »Kreiranje izjeme – kreiranje soglasja« med Kupcem, Merchantom in Bankartom: vprašanje »Shrani Flik alias?«, odgovor Da, (1) POST /consents s client-ID, Client-Secret in APIKey, (2) interne kontrole in postopki, (3) preusmeritev na URL za nalaganje (čakanje na potrditev/zavrnitev kupca), (4) obvestilo na Callback z EndToEndID za hranjenje, (5) preusmeritev na statusni success/error URL" loading="lazy"></figure>
+<p>Trgovec ob uspešno zaključeni transakciji na svoji strani shrani unikatni ID (<code>endToEndId</code>) te transakcije, saj ga vključi pri kasnejših transakcijah (polje <code>consentId</code>), da se upošteva izjema plačil male vrednosti. Podatek trgovec dobi v odgovoru na RTP zahtevek in v callbacku na callback URL. Po uspešno shranjenem soglasju je odločitev o dovoljevanju samodejnega potrjevanja transakcij pod 50 EUR v Flik aplikaciji na strani uporabnika.</p>
+<div class="callout note"><p><strong>OPOMBA</strong></p><p>Postopek za izjemo za ponavljajoča se plačila je enak, razlikuje se le v tem, da trgovec posreduje dodaten identifikator, ki označuje, da gre za ponavljajoči se tip plačila. Točen identifikator bo posredovan, ko bo razvoj na strani Bankarta zaključen.</p></div>
+
+<h3 id="s-9-3-1-response">Odgovor na API klic</h3>
+<div class="code-sample" data-title="Vzpostavitev soglasja – odgovor">
+<pre data-label="Response" data-lang="json">{
+  "responseData": {
+    "paymentId": "ad60f218-e451-49b7-8f45-57c0b3a57c39",
+    "merchantTransactionId": "flik-20260810121844-qc38j",
+    "endToEndId": "FMTASI2020260810141845T7n18mmfItVyU",
+    "transactionId": "35621",
+    "transactionStatus": "RQST",
+    "flikTypeDescription": "AliasConsent"
+  },
+  "customData": {
+    "expireDateTime": "2026-08-13T14:18:45+02:00"
+  }
+}</pre>
+</div>
+<p>Če transakcija za shranjevanje aliasa ni potrjena s strani kupca, povezava med trgovčevim sistemom zvestobe in Flik uporabnikom ni vzpostavljena. Trgovec plačniku v tem primeru ponudi druge možnosti plačila, ali pa na blagajni oziroma v lastnih sistemih prikaže masko za vnos Flik aliasa, da lahko stranka prejme zahtevek za plačilo v Flik aplikacijo.</p>
+
+<h2 id="s-9-3-2">9.3.2 Flik Express plačilo</h2>
+<p>Po vzpostavitvi povezave trgovec ob strankini predložitvi kartice zvestobe na blagajni – na podlagi povezave ID uporabnika s Flik uporabnikom – pokliče API za proženje Flik zahtevka za plačilo. Zahtevek za plačilo pod 50 EUR je samodejno odobren. Če je znesek višji od 50 EUR, se stranki na telefonu prikaže zahtevek za plačilo, ki ga ta potrdi ali zavrne.</p>
+<p>V API klicu (debetna transakcija) je poleg aliasa potrebno poslati dodatno polje, ki označuje, da gre za transakcijo z izjemo za samodejno potrjevanje transakcije pod 50 EUR:</p>
+<ul>
+  <li><code>consentId</code> – referenca na transakcijo, pri kateri je bil shranjen alias.</li>
+</ul>
+
+<h3 id="s-9-3-2-request">Inicialni API klic</h3>
+<p>Zahtevek za plačilo se pošlje na naslednji endpoint:</p>
+<p><code>POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</code></p>
+<p>Primer klica za izvedbo Flik Express plačila:</p>
+<div class="code-sample" data-title="Flik Express plačilo – inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "{{merchantTransactionId}}",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-111d5651"
+  },
+  "amount": 12.25,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Flik Express plačilo",
+  "alias": "0038630717166",
+  "customField": {
+    "consentId": "{{consentId}}",
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}</pre>
+</div>
+<p><strong>Vsebinski napotki za posredovanje ključnih podatkov:</strong></p>
+<table>
+  <thead><tr><th>Polje</th><th>Tip</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unikatni ID transakcije, ki ga določi trgovec.</td></tr>
+    <tr><td><code>consentId</code></td><td>string</td><td><code>endToEndId</code> transakcije, pri kateri je bilo kreirano soglasje za pripadajoči alias. Pošlje se znotraj <code>customField</code>.</td></tr>
+    <tr><td><code>loyaltyId</code></td><td>string</td><td>Vrednost znotraj <code>customField</code>, ki jo definira banka in jo trgovec uporablja.</td></tr>
+    <tr><td><code>alias</code></td><td>string</td><td>Alias kupca, za katerega se izvede Flik Express plačilo.</td></tr>
+    <tr><td><code>callbackData</code></td><td>object</td><td>Naslovi, na katere se prejme rezultat plačila oz. izvede preusmeritev uporabnika. Podatek je pri vsakem klicu obvezen.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s-9-3-2-response">Odgovor na API klic</h3>
+<p>Privzeti način delovanja pri tipu plačila Out-of-Band: trgovec na inicialni API klic prejme status <code>RQST</code> (Requested).</p>
+<div class="code-sample" data-title="Flik Express plačilo – odgovor">
+<pre data-label="Response" data-lang="json">{
+  "responseData": {
+    "paymentId": "47957c21-3f24-414f-80e4-6726b6b47fa4",
+    "merchantTransactionId": "flik-20260810133015-0xcyj",
+    "endToEndId": "FMTASI2020260810153016tfVNYhXGUnQoc",
+    "transactionId": "35623",
+    "transactionStatus": "RQST",
+    "flikTypeDescription": "Outofbounds"
+  },
+  "customData": {
+    "expireDateTime": "2026-08-13T15:30:15+02:00",
+    "consentId": "FMTASI2020260810141845T7n18mmfItVyU"
+  }
+}</pre>
+</div>
+<!-- Izpuščena interna uredniška opomba iz PDF (»ZA PREVERITI«): V primeru odgovora zgoraj se flikTypeDescription vrne kot Outofbounds, čeprav je Flik Express v poglavju 9.2.1 opisan kot scenarij In-Person P2eM (veljavnost 90 sekund). To razhajanje glede na definicije v poglavju 1.1 velja preveriti z razvojno ekipo Bankart pred objavo dokumenta. -->
+<p><strong>Razlaga polj v zgornjem odgovoru:</strong></p>
+<table>
+  <thead><tr><th>Polje</th><th>Tip</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Enolični transactionId, ki ga določi trgovec.</td></tr>
+    <tr><td><code>endToEndId</code></td><td>string</td><td>Enolična vrednost za sledenje transakcije skozi različne sisteme.</td></tr>
+    <tr><td><code>transactionId</code></td><td>string</td><td>Enolična interna vrednost, prek katere je mogoče pridobiti informacijo o zahtevku.</td></tr>
+    <tr><td><code>transactionStatus</code></td><td>string</td><td>Status zahtevka (glej <a data-to="4-3">poglavje 5.1</a>).</td></tr>
+    <tr><td><code>flikTypeDescription</code></td><td>string</td><td>Tip Flik zahtevka (glej slovar pojmov, <a data-to="1-2">poglavje 1.2</a>).</td></tr>
+    <tr><td><code>expireDateTime</code></td><td>datetime</td><td>Čas, ko zahtevek poteče.</td></tr>
+    <tr><td><code>redirectUrl</code></td><td>string</td><td>URL, na katerega je potrebno preusmeriti uporabnika, kadar odgovor vključuje preusmeritev.</td></tr>
+  </tbody>
+</table>
+<p>Ključnega pomena za delovanje izjem je relacija <code>alias</code> – <code>consentId</code> – <code>loyaltyId</code>.</p>
+<figure><img src="img/flikc-sl/p38-1.png" alt="Sekvenčni diagram »Uporaba na blagajni – klic brez preusmeritve« med Kupcem, Merchantom in Bankartom: kupec uporabi kartico zvestobe, (1) inicializacija transakcije z API klicem (alias + shranjen referenceException), (2) interne kontrole in postopki, (3) rezultat Pending, (4) obvestilo na Callback, (5) preusmeritev na statusni success/error URL" loading="lazy"></figure>
+<p>Če je bila relacija posredovana pravilno, odgovor pa vseeno javi, da par ne obstaja, je bila na strani kupca v Flik aplikaciji odstranjena izjema za tega trgovca. V tem primeru lahko trgovec kupcu ponovno posreduje Flik zahtevek za plačilo, brez navedenega <code>consentId</code>, kupec pa ga potrdi oziroma se s trgovcem uskladi glede načina plačila.</p>
+
+<h2 id="s-9-3-3">9.3.3 Prekinitev povezave pri trgovcu</h2>
+<p>Za ukinitev soglasja se uporablja isti endpoint <code>/consents</code> kot pri vzpostavitvi soglasja. Sistem namen zahtevka prepozna na podlagi prisotnosti vrednosti <code>consentId</code> v polju <code>customField</code>, ki se nanaša na predhodno vzpostavljeno soglasje.</p>
+<figure><img src="img/flikc-sl/p38-2.png" alt="Sekvenčni diagram »Brisanje izjeme – preklic soglasja« med Kupcem (brez aktivnosti), Merchantom in Bankartom: (1) POST /consents s client-ID, Client-Secret, APIKey in consentID, (2) interne kontrole in postopki, (3) 200 OK z EndToEndID" loading="lazy"></figure>
+
+<h3 id="s-9-3-3-request">Inicialni API klic</h3>
+<p>Zahtevek za ukinitev soglasja se pošlje na naslednji endpoint:</p>
+<p><code>POST https://api.bankart.si/psd2/hub/v1/fc/consents</code></p>
+<p>Primer klica za izbris soglasja:</p>
+<div class="code-sample" data-title="Ukinitev soglasja – inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://api.bankart.si/psd2/hub/v1/fc/consents</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "{{merchantTransactionId}}",
+  "instructionId": "my-instruction-111d5653",
+  "description": "Ukinitev soglasja za kartico zvestobe",
+  "alias": "0038630717166",
+  "customField": {
+    "consentId": "FMTASI2020260810141845T7n18mmfItVyU",
+    "loyaltyId": "100"
+  },
+  "callbackData": {
+    "successUrl": "https://example.com",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}</pre>
+</div>
+<p><strong>Vsebinski napotki za posredovanje ključnih podatkov:</strong></p>
+<table>
+  <thead><tr><th>Polje</th><th>Tip</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unikatni ID transakcije, ki ga določi trgovec.</td></tr>
+    <tr><td><code>consentId</code></td><td>string</td><td><code>endToEndId</code> soglasja, ki je bilo generirano za določen alias. Pošlje se znotraj <code>customField</code>.</td></tr>
+    <tr><td><code>loyaltyId</code></td><td>string</td><td>Vrednost, definirana ob kreiranju soglasja.</td></tr>
+    <tr><td><code>alias</code></td><td>string</td><td>Alias kupca, za katerega bo izbrisana izjema.</td></tr>
+    <tr><td><code>callbackData</code></td><td>object</td><td>Naslovi, na katere se prejme rezultat plačila oz. izvede preusmeritev uporabnika. Podatek je pri vsakem klicu obvezen.</td></tr>
+  </tbody>
+</table>
+
+<h3 id="s-9-3-3-response">Odgovor na API klic</h3>
+<div class="code-sample" data-title="Ukinitev soglasja – odgovor">
+<pre data-label="Response" data-lang="json">{
+  "responseData": {
+    "paymentId": "2c6d2954-d33d-43d5-9407-a7d01591fa2f",
+    "merchantTransactionId": "flik-20260810134300-sgv2y",
+    "endToEndId": "FMTASI20202608101543010l3dRjHcXPrLA",
+    "transactionId": "35624",
+    "transactionStatus": "RQST",
+    "flikTypeDescription": "AliasConsent"
+  },
+  "customData": {
+    "expireDateTime": "2026-08-13T15:43:00+02:00",
+    "consentId": "FMTASI2020260810141845T7n18mmfItVyU"
+  }
+}</pre>
+</div>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Uporabo soglasij in Flik Express plačil predhodno uskladite s svojo banko, tehnična vprašanja naslovite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. Vsi kontakti: <a data-to="contacts">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->

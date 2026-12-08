@@ -1,0 +1,189 @@
+<!--api--><div class="apicard"><p class="api-desc">Ustvari zahtevek za Flik plačilo (P2eM). Če pošljete <code>alias</code>, kupec prejme potisno obvestilo; sicer v odgovoru prejmete <code>redirectUrl</code>.</p><div class="ep"><span class="m post">POST</span><code>https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</code><button type="button" class="cp" data-copy="https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp">Kopiraj</button></div><div class="facts"><span>Avtentikacija: <b>ClientID in ClientSecret</b></span><span>Podpis: <b>Hash Key</b></span><span>Format: <b>JSON</b></span><span>Okolje: <b>sandbox in produkcija</b></span></div><p class="api-h">Odgovori in rezultat</p><div class="resp"><div><span class="code c2">200</span><span>S preusmeritvijo – <code>redirectUrl</code> za kupca – <a data-to="6-2">4.6</a></span></div><div><span class="code c2">200</span><span>Brez preusmeritve – zahtevek poslan na alias – <a data-to="6-3">4.7</a></span></div><div><span class="code c4">4xx</span><span>Napaka v zahtevku – <a data-to="errors">5.3</a></span></div></div><p class="api-h">Potek statusov</p><div class="sflow"><span class="">RQST</span><i>→</i><span class="ok">ACCP</span><i>ali</i><span class="bad">RJCT</span><i>ali</i><span class="bad">ERRR</span><i>· rezultat na callbackUrl</i></div><div class="code-sample" data-title="Primer klica: requests-for-payments/rtp"><pre data-label="cURL" data-lang="bash"># Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+curl -X POST "https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp" \
+  -H "X-Request-ID: $(uuidgen)" \
+  -H "X-IBM-Client-Id: {clientId}" \
+  -H "X-IBM-Client-Secret: {clientSecret}" \
+  -H "X-State: success" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+JSON;
+$ch = curl_init("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+    'X-Request-ID: ' . bin2hex(random_bytes(16)),
+    'X-IBM-Client-Id: ' . $clientId,
+    'X-IBM-Client-Secret: ' . $clientSecret,
+    'X-State: ' . 'success',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+const body = {
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+};
+const res = await fetch(`https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Request-ID': crypto.randomUUID(),
+    'X-IBM-Client-Id': clientId,
+    'X-IBM-Client-Secret': clientSecret,
+    'X-State': 'success',
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+String body = """
+  {
+    "merchantTransactionId": "flik-0001",
+    "paymentIdentification": {
+      "instructionId": "my-instruction-0001"
+    },
+    "amount": 10,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Ref Number Merchant 1",
+    "alias": "0038630717166",
+    "customField": { },
+    "callbackData": {
+      "successUrl": "https://example.com/redirect/success",
+      "errorUrl": "https://example.com/redirect/error",
+      "cancelUrl": "https://example.com/redirect/cancel",
+      "callbackUrl": "https://example.com/redirect/callback"
+    }
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp"))
+    .header("Content-Type", "application/json")
+    .header("X-Request-ID", UUID.randomUUID().toString())
+    .header("X-IBM-Client-Id", clientId)
+    .header("X-IBM-Client-Secret", clientSecret)
+    .header("X-State", "success")
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Zahtevek podpišite s Hash Key po specifikaciji Flik Connect API – glej 4.1. X-State uporabite samo v sandboxu.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp");
+request.Headers.Add("X-Request-ID", Guid.NewGuid().ToString());
+request.Headers.Add("X-IBM-Client-Id", clientId);
+request.Headers.Add("X-IBM-Client-Secret", clientSecret);
+request.Headers.Add("X-State", "success");
+var body = """
+{
+  "merchantTransactionId": "flik-0001",
+  "paymentIdentification": {
+    "instructionId": "my-instruction-0001"
+  },
+  "amount": 10,
+  "currency": "EUR",
+  "purposeCode": "OTHR",
+  "description": "Ref Number Merchant 1",
+  "alias": "0038630717166",
+  "customField": { },
+  "callbackData": {
+    "successUrl": "https://example.com/redirect/success",
+    "errorUrl": "https://example.com/redirect/error",
+    "cancelUrl": "https://example.com/redirect/cancel",
+    "callbackUrl": "https://example.com/redirect/callback"
+  }
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>Zahtevek za plačilo se pošlje na naslednji endpoint:</p>
+<p><code>POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</code></p>
+<p>Primer vsebine klica:</p>
+<div class="code-sample" data-title="Inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp</pre>
+<pre data-label="Request" data-lang="json">{
+    "merchantTransactionId": "{{merchantTransactionId}}",
+    "paymentIdentification": {
+        "instructionId": "my-instruction-111d5651"
+    },
+    "amount": 10,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Ref Number Merchant 1",
+    "alias": "0038630717166",
+    "customField": { },
+    "callbackData": {
+        "successUrl": "https://example.com/redirect/success",
+        "errorUrl": "https://example.com/redirect/error",
+        "cancelUrl": "https://example.com/redirect/cancel",
+        "callbackUrl": "https://example.com/redirect/callback"
+    }
+}</pre>
+</div>
+<p><strong>Vsebinski napotki za posredovanje ključnih podatkov:</strong></p>
+<table>
+  <thead><tr><th>Polje</th><th>Tip</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unikatni ID transakcije, ki ga določi trgovec.</td></tr>
+    <tr><td><code>instructionId</code></td><td>string</td><td>ID navodila za plačilo znotraj objekta <code>paymentIdentification</code>; določi ga trgovec.</td></tr>
+    <tr><td><code>amount</code></td><td>number</td><td>Znesek. Uporabite decimalno piko in največ dve decimalni mesti.</td></tr>
+    <tr><td><code>currency</code></td><td>string</td><td>Valuta je vedno EUR.</td></tr>
+    <tr><td><code>purposeCode</code></td><td>string</td><td>Namen plačila po standardu ISO 20022 (npr. <code>OTHR</code> za splošni namen).</td></tr>
+    <tr><td><code>description</code></td><td>string</td><td>Sporočilo, ki se prikaže kupcu v Flik aplikaciji. Vidno je tudi kot opis transakcije v bančnih izpiskih.</td></tr>
+    <tr><td><code>alias</code></td><td>string</td><td>Plačnikov kontaktni podatek. Če ga trgovec ne pošlje, prejme v odgovoru Redirect URL, na katerega preusmeri kupca za vnos aliasa.</td></tr>
+    <tr><td><code>customField</code></td><td>object</td><td>Pri standardnih P2eM plačilih je polje prosto oblikovano – če ga ne potrebujete, pošljite prazen objekt <code>{ }</code>. Pri soglasjih in Flik Express plačilih (<a data-to="9-1">poglavje 9</a>) so znotraj tega polja po dogovoru pričakovani določeni ključi (<code>loyaltyId</code>, <code>consentId</code>).</td></tr>
+    <tr><td><code>callbackData</code></td><td>object</td><td>Naslovi, na katere se prejme rezultat plačila oz. izvede preusmeritev uporabnika. Podatek je pri vsakem klicu obvezen.</td></tr>
+  </tbody>
+</table>

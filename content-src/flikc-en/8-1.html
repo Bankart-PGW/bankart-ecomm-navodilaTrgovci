@@ -1,0 +1,44 @@
+<!--illo--><figure class="illo illo-seq"><div class="seq"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>Your test call</b></div><div class="msgs"><div class="msg"><span><code>X-State</code> header: <code>success</code> · <code>cancel</code> · <code>error</code></span></div><div class="msg back"><span>the chosen outcome + redirect to the matching URL</span></div></div><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/><circle cx="16" cy="9" r="1.5"/></svg></span><b>Flik Connect sandbox</b></div></div><figcaption>In the sandbox you choose the outcome of a request yourself with the <code>X-State</code> header – requests are only stored and never reach the payment system.</figcaption></figure><!--/illo-->
+<p>To support implementation of the Flik Connect solution, we have prepared a simulation environment. Its behaviour and checks are the same as in the production environment, except that requests are only saved to the database, without being forwarded to the payment system.</p>
+<p>To support testing of different flows, an <code>X-State</code> header has been added, with which you can determine the outcome of the request:</p>
+<table>
+<thead>
+<tr><th>X-State value</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td><code>success</code></td><td>The request is successful.</td></tr>
+<tr><td><code>cancel</code></td><td>The request is rejected.</td></tr>
+<tr><td><code>error</code></td><td>An error occurs with the request.</td></tr>
+</tbody>
+</table>
+<p>Depending on the configured result, a redirect to the appropriate callback URL is then performed.</p>
+<div class="callout note"><p><strong>NOTE</strong></p><p>Subscribing to the sandbox API follows the same procedure as subscribing to the production API – see <a data-to="3-1">chapter 3</a> (Preparing an account and access).</p></div>
+
+<p>For faster implementation, you can use the following example call:</p>
+<div class="code-sample" data-title="Test call (cURL)">
+<pre data-label="cURL" data-lang="bash">curl --location 'https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp' \
+  --header 'X-Request-ID: {{$guid}}' \
+  --header 'X-IBM-Client-Id: {{client-id}}' \
+  --header 'X-IBM-Client-Secret: {{client-secret}}' \
+  --header 'X-State: success' \
+  --header 'X-Delay: 15' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "merchantTransactionId": "flik-202510252050-s113",
+    "paymentIdentification": {
+       "instructionId": "my-instruction-111d5651"
+    },
+    "amount": 2.05,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Ref Number Merchant",
+    "alias": "",
+    "customField": { },
+    "callbackData": {
+       "successUrl": "https://example.com/redirect/success",
+       "errorUrl": "https://example.com/redirect/error",
+       "cancelUrl": "https://example.com/redirect/cancel",
+       "callbackUrl": "https://example.com/redirect/callback"
+    }
+  }'</pre>
+</div>

@@ -1,0 +1,42 @@
+<!--illo--><figure class="illo illo-seq"><div class="seq"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>Vaš testni klic</b></div><div class="msgs"><div class="msg"><span>glava <code>X-State</code>: <code>success</code> · <code>cancel</code> · <code>error</code></span></div><div class="msg back"><span>izbrani izid + preusmeritev na ustrezni URL</span></div></div><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/><circle cx="16" cy="9" r="1.5"/></svg></span><b>Sandbox Flik Connect</b></div></div><figcaption>V sandbox okolju izid zahtevka izberete sami z glavo <code>X-State</code> – zahtevki se le shranijo, v plačilni sistem ne gredo.</figcaption></figure><!--/illo-->
+<p>Za potrebe implementacije rešitve Flik Connect smo pripravili simulacijsko okolje. Delovanje in kontrole so enake kot v produkcijskem okolju, z izjemo, da se zahtevki zgolj shranijo v bazo, brez posredovanja naprej v plačilni sistem.</p>
+<p>Za potrebe testiranja različnih potekov je bila dodana glava <code>X-State</code>, s katero določite izid zahtevka:</p>
+<table>
+  <thead><tr><th>Vrednost X-State</th><th>Rezultat</th></tr></thead>
+  <tbody>
+    <tr><td><code>success</code></td><td>Zahtevek je uspešen.</td></tr>
+    <tr><td><code>cancel</code></td><td>Zahtevek je zavrnjen.</td></tr>
+    <tr><td><code>error</code></td><td>Pri zahtevku pride do napake.</td></tr>
+  </tbody>
+</table>
+<p>Odvisno od nastavljenega rezultata se nato izvede preusmeritev na ustrezen callback URL.</p>
+<div class="callout note"><p><strong>OPOMBA</strong></p><p>Naročanje na sandbox API poteka po enakem postopku kot naročanje na produkcijski API – glej <a data-to="3-1">poglavje 3</a> (Priprava računa in dostopa).</p></div>
+
+<p>Za hitrejšo implementacijo lahko uporabite naslednji primer klica:</p>
+<div class="code-sample" data-title="Testni klic (sandbox)">
+<pre data-label="cURL" data-lang="bash">curl --location 'https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp' \
+  --header 'X-Request-ID: {{$guid}}' \
+  --header 'X-IBM-Client-Id: {{client-id}}' \
+  --header 'X-IBM-Client-Secret: {{client-secret}}' \
+  --header 'X-State: success' \
+  --header 'X-Delay: 15' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "merchantTransactionId": "flik-202510252050-s113",
+    "paymentIdentification": {
+       "instructionId": "my-instruction-111d5651"
+    },
+    "amount": 2.05,
+    "currency": "EUR",
+    "purposeCode": "OTHR",
+    "description": "Ref Number Merchant",
+    "alias": "",
+    "customField": { },
+    "callbackData": {
+       "successUrl": "https://example.com/redirect/success",
+       "errorUrl": "https://example.com/redirect/error",
+       "cancelUrl": "https://example.com/redirect/cancel",
+       "callbackUrl": "https://example.com/redirect/callback"
+    }
+  }'</pre>
+</div>

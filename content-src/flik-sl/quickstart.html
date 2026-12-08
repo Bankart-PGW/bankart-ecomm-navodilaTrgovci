@@ -1,0 +1,142 @@
+<p>Od prejetih podatkov za povezavo do prvega Flik testnega plačila na simulatorju v petih korakih.</p>
+<h2 id="qs-need">Kaj potrebujete</h2><div class="need"><div><b>API uporabniško ime in geslo</b><span>dostop do API vmesnika</span></div><div><b>API Key</b><span>ključ Flik simulacijskega konektorja</span></div><div><b>Shared Secret</b><span>za podpis klicev</span></div><div><b>Callback URL</b><span>naslov na vašem strežniku</span></div></div>
+<h2 id="qs-steps">Koraki</h2><ol class="steps">
+<li><h3>Prevzemite podatke za povezavo</h3><p>V Payment Gateway portalu pod »Connectors« prevzemite API Key in Shared Secret Flik simulacijskega konektorja, pod »Users« pa API uporabniško ime in geslo.</p><p class="more">→ <a data-to="test-credentials">3.2 Prevzem podatkov za povezavo</a></p></li>
+<li><h3>Pošljite debit klic s testnim aliasom</h3><p>V <code>extraData</code> pošljite alias <code>success.debit@bankart.flik</code>. V odgovoru prejmete <code>returnType</code> <code>PENDING</code>.</p><p class="more">→ <a data-to="api-calls" data-anchor="s-no-redirect-response">4.1.3 Odgovor brez preusmeritve</a></p></li>
+<li><h3>Prejmite rezultat na callbackUrl</h3><p>Simulator potrdi plačilo, rezultat pa prejmete na <code>callbackUrl</code>.</p><p class="more">→ <a data-to="api-calls" data-anchor="s-payment-result">4.1.4 Rezultat plačila</a></p></li>
+<li><h3>Preizkusite še preusmeritev</h3><p>Pošljite klic z aliasom <code>redirect@bankart.flik</code> (ali brez aliasa), kupca preusmerite na <code>redirectUrl</code> in na simulatorju izberite scenarij.</p><p class="more">→ <a data-to="test-simulator">6.2 Testiranje s simulatorjem</a></p></li>
+<li><h3>Preverite transakcijo v portalu</h3><p>Transakcijo poiščite v portalu po <code>merchantTransactionId</code>.</p><p class="more">→ <a data-to="ui-overview" data-anchor="s-transaction-logs">8.1.1 Pregled podrobnosti transakcij</a></p></li>
+</ol>
+<div class="done"><p><b>Uspelo?</b> Osnovni potek plačila deluje. Nadaljujte z naslednjimi poglavji:</p></div><div class="next"><a data-to="test-scenarios"><b>Testni scenariji</b><span>6.3 – vsi testni aliasi</span></a><a data-to="errors"><b>Napake in ukrepanje</b><span>5.2</span></a><a data-to="production"><b>Prehod v produkcijo</b><span>7 – kontrolni seznam</span></a></div>
+<div class="code-sample" data-title="Prvo testno plačilo"><pre data-label="cURL" data-lang="bash"># Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+const body = {
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+String body = """
+  {
+    "merchantTransactionId": "flik-0001",
+    "amount": "11.11",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "description": "sporočilo kupcu",
+    "extraData": {
+      "alias": "success.debit@bankart.flik"
+    },
+    "customer": {
+      "ipAddress": "46.123.232.123"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div>

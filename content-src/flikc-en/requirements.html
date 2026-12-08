@@ -1,0 +1,10 @@
+<table><thead><tr><th>Requirement</th><th>Description</th></tr></thead><tbody>
+<tr><td>Interface</td><td>REST API, content in JSON format; an OpenAPI v3 specification is available (<a href="https://openbanking.bankart.si/hub/product/2285/api/1941" target="_blank" rel="noopener">openbanking.bankart.si</a>).</td></tr>
+<tr><td>Protocol</td><td>HTTPS</td></tr>
+<tr><td>API address</td><td><code>https://api.bankart.si/psd2/hub/v1/fc/…</code> (see <a data-to="6-1">4.5</a>)</td></tr>
+<tr><td>Call headers</td><td><code>X-IBM-Client-Id</code> and <code>X-IBM-Client-Secret</code> (from the application on the Developer portal, <a data-to="3-2">3.2</a>), <code>X-Request-ID</code> (unique request ID)</td></tr>
+<tr><td>Signing</td><td>You sign every request with the Hash Key; callback calls are signed too (<a data-to="4-1">4.1</a>).</td></tr>
+<tr><td>Callback endpoint</td><td>A reachable address on your server to which Flik Connect sends the payment result (<a data-to="6-4">5.2</a>).</td></tr>
+<tr><td>Amount and currency</td><td>The currency is always EUR; the amount uses a decimal point and at most two decimal places.</td></tr>
+</tbody></table>
+<div class="callout todo"><p><strong>To be completed:</strong> Any additional network requirements (e.g. TLS version, callback IP addresses) will be added.</p></div>

@@ -1,0 +1,32 @@
+<p>This is the default behaviour for the Out-of-Band payment type: the merchant receives the status <code>RQST</code> (Requested) in response to the initial API call, without a redirect address.</p>
+<div class="code-sample" data-title="API call response – without redirect">
+<pre data-label="Response" data-lang="json">{
+  "responseData": {
+    "merchantTransactionId": "flik-2075758116121-44",
+    "endToEndId": "FMTASI2020251021131618Xvz1cPrDXoXgU",
+    "transactionId": "5281",
+    "transactionStatus": "RQST",
+    "flikTypeDescription": "Outofbounds"
+  },
+  "customData": {
+    "expireDateTime": "2025-10-24T13:16:18+02:00"
+  }
+}</pre>
+</div>
+<p>The payment result is returned to the <code>callbackUrl</code> provided in the initial API call (see <a data-to="6-4">chapter 5.2</a>).</p>
+<p><strong>Explanation of the fields in the responses above (<a data-to="6-2">4.6</a> and 6.3):</strong></p>
+<table>
+<thead>
+<tr><th>Field</th><th>Type</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><code>paymentId</code></td><td>string</td><td>Unique identifier of the payment request in Flik Connect; you can use it to check the payment status (see <a data-to="6-5">chapter 4.8</a>).</td></tr>
+<tr><td><code>merchantTransactionId</code></td><td>string</td><td>Unique transactionId assigned by the merchant.</td></tr>
+<tr><td><code>endToEndId</code></td><td>string</td><td>Unique value for tracking the transaction across different systems.</td></tr>
+<tr><td><code>transactionId</code></td><td>string</td><td>Unique internal value through which information about the request can be obtained.</td></tr>
+<tr><td><code>transactionStatus</code></td><td>string</td><td>Request status (see <a data-to="4-3">chapter 5.1</a>).</td></tr>
+<tr><td><code>flikTypeDescription</code></td><td>string</td><td>Type of Flik request (see glossary of terms, <a data-to="1-2">chapter 1.2</a>).</td></tr>
+<tr><td><code>expireDateTime</code></td><td>datetime</td><td>Time when the request expires.</td></tr>
+<tr><td><code>redirectUrl</code></td><td>string</td><td>URL to which the user needs to be redirected. Present only when the response includes a redirect (<a data-to="6-2">chapter 4.6</a>).</td></tr>
+</tbody>
+</table>

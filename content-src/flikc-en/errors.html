@@ -1,0 +1,9 @@
+<table><thead><tr><th>Case</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Status <code>RJCT</code> – the request was rejected by the user</td><td>Show the customer that the payment was not made and offer another attempt or another payment method (<a data-to="4-3">5.1</a>).</td></tr>
+<tr><td>Status <code>ERRR</code> – error in the payment system</td><td>The payment was not made. If the error repeats, contact support (<a data-to="contacts">2.3</a>).</td></tr>
+<tr><td>The result did not arrive on the <code>callbackUrl</code></td><td>Check the status with the status check call (<a data-to="6-5">4.8</a>).</td></tr>
+<tr><td>The request is rejected because of the signature</td><td>Check that you build the signature according to the specification and with a valid Hash Key (<a data-to="4-1">4.1</a>, <a data-to="3-4">3.4</a>).</td></tr>
+<tr><td>Testing errors in the sandbox</td><td>Use the <code>X-State</code> header with the value <code>cancel</code> or <code>error</code> (<a data-to="8-1">6.1</a>).</td></tr>
+</tbody></table>
+<div class="callout todo"><p><strong>To be completed:</strong> A list of HTTP codes and error messages of the Flik Connect API will be added.</p></div>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Unexpected statuses or errors: write to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> and include the <code>merchantTransactionId</code>, <code>paymentId</code>, the date and time, and the environment. All contacts: <a data-to="contacts">2.3 Contacts and support</a>.</p></div><!--/contact-->

@@ -1,0 +1,22 @@
+<!--illo--><figure class="illo illo-flow"><div class="fork"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Payment request</b><small>from your store</small></div></div><div class="br"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><b>With redirection</b><small>the customer sees a countdown</small></div><span class="ar" aria-hidden="true"></span><div class="n goal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 16h6"/><circle cx="16" cy="9" r="1.5"/></svg></span><b>Simulator</b><small>you choose the payment outcome</small></div></div><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><b>Without redirection</b><small>payment to an alias</small></div><span class="ar" aria-hidden="true"></span><div class="n goal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><b>Assigned test aliases</b><small>one for each scenario</small></div></div></div></div><figcaption>Two ways of testing Flik payments – with redirection (simulator) or without it (test aliases).</figcaption></figure><!--/illo-->
+<p>Before Flik payment method can be used in a production environment, it is necessary to successfully pass a test that confirms the correct operation of the merchant's system. The payment flow for an online purchase is initiated by a request to pay with a customer's purchase through the merchant's system.</p>
+
+<p><strong>The payment flow can be carried out by redirecting the customer to the timer (for example: e-commerce transaction type) or without redirection. In the case of testing with redirection, the use of a simulator is available. In the case of testing without redirection, the assigned aliases are given below in the table to cover each test scenario (in the section <a data-to="test-simulator" data-anchor="s-without-redirection">Testing payments without redirection</a>).</strong></p>
+
+<p>Before the start of the test, Bankart provided you with a username and passwordwith which you will connect to the Bankart Payment Gateway, where you will be able to access other important data and thus you can start the test (described in the next subsection). The table below describes all the main information a merchant needs to connect. The data marked in red must be downloaded separately for each of the defined connectors or terminals, both simulation and production. In your current case this relates to the Flik connector(s).</p>
+
+<table>
+  <thead>
+    <tr><th>Naziv</th><th>Opis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>API username</strong></td><td>Access to the API interface - the developer uses this in the code.</td></tr>
+    <tr><td><strong>API password</strong></td><td>Access to the API interface.</td></tr>
+    <tr><td><strong style="color:#d00">API Key</strong></td><td>Key for the payment method.</td></tr>
+    <tr><td><strong style="color:#d00">Shared Secret)</strong></td><td>Shared secret for signing and authenticating the content of API calls.</td></tr>
+    <tr><td colspan="2"><strong><em>Web access to download data and access to review transactions:</em></strong></td></tr>
+    <tr><td><strong>URL</strong></td><td>Web address to access the portal and review transactions</td></tr>
+    <tr><td><strong>Username</strong></td><td>Assigned username to access the portal</td></tr>
+    <tr><td><strong>Password</strong></td><td>Assigned password for first login (must be changed after first login!)</td></tr>
+  </tbody>
+</table>

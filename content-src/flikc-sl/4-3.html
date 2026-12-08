@@ -1,0 +1,13 @@
+<!--illo--><figure class="illo illo-flow"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>RQST</b><small>zahtevek ustvarjen – čaka na potrditev plačnika</small></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><b>Plačnik v Flik aplikaciji</b><small>potrdi ali zavrne zahtevek</small></div><span class="ar" aria-hidden="true"></span><div class="n goal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><b>ACCP</b><small>potrjeno – praviloma v končnem callbacku</small></div></div><div class="chips"><span class="chip warn">RJCT – zahtevek je zavrnil uporabnik</span><span class="chip warn">ERRR – napaka v plačilnem sistemu</span><span class="chip">SENT – zahtevek za vračilo ali izplačilo poslan v obdelavo</span></div><figcaption>Pot plačilnega zahtevka skozi statuse.</figcaption></figure><!--/illo-->
+<p>V odgovorih API klicev se pojavljajo naslednji statusi:</p>
+<p><strong>TransactionStatus</strong></p>
+<table>
+  <thead><tr><th>Status</th><th>Pomen</th></tr></thead>
+  <tbody>
+    <tr><td><code>RQST</code></td><td>Zahtevek je bil uspešno sprejet in ustvarjen v sistemu. Pri plačilnih zahtevkih praviloma pomeni, da zahtevek čaka na nadaljnjo obdelavo oziroma potrditev plačnika.</td></tr>
+    <tr><td><code>ACCP</code></td><td>Zahtevek oziroma transakcija je bila uspešno sprejeta/potrjena. Ta status se praviloma prejme v končnem callback odgovoru.</td></tr>
+    <tr><td><code>RJCT</code></td><td>Zahtevek oziroma transakcija je bila zavrnjena s strani uporabnika.</td></tr>
+    <tr><td><code>ERRR</code></td><td>Zahtevek je bil neuspešen, saj je prišlo do napake v plačilnem sistemu.</td></tr>
+    <tr><td><code>SENT</code></td><td>Zahtevek za vračilo kupnine ali izplačilo (B2P) je bil poslan v obdelavo. Končni status prejmete na <code>callbackUrl</code> (glej <a data-to="7-1" data-anchor="s-7-1-result">rezultat zahtevka</a>).</td></tr>
+  </tbody>
+</table>

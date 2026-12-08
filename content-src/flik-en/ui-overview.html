@@ -1,0 +1,60 @@
+<p>After entering the data and login, the home page or dashboard of the portal opens.</p>
+
+<p>On the left side, in the dark gray part, there are various tabs where you can choose to display the desired details.</p>
+
+<p>At the top, in the area marked in yellow, the time zone is given (Europe/Ljubljana is appropriate), which is important for the proper display of transactions.<br>The most important tabs are <strong>Dashboard &amp; Summary and Transactions</strong>.</p>
+
+<figure><img src="img/flik-en/p25-3.png" alt="Portal dashboard with the time zone marked in yellow, filters marked in red and the menu tabs on the left" loading="lazy"></figure>
+
+<p>By default, the <strong>Dashboard &amp; Summary</strong> tab is opened.<br>The <strong>Dashboard</strong> subtab displays graphical and numerical statistics of transactions for a certain period. This page can be customized with various filters in the top row (marked in red), which the user can also personalize. On the right side next to the "Refresh" button, you can select the time interval in which the data is refreshed.</p>
+
+<p>In the <strong>Connectors</strong> tab, all sales points of merchants are visible (for example, for easier pickup or delivery), if a merchant has more than one. If the merchant has only one online store/sales point through which all transactions are triggered, there will be only one connector.<br>The data for the individual connector/point of sale is input by Bankart and sent to the merchant as described in the chapters above. The connector definition requires: merchant name, payment method, API call name, status and enrollment date.</p>
+
+<figure><img src="img/flik-en/p26-2.png" alt="Connectors tab with a list of the merchant's connectors" loading="lazy"></figure>
+
+<p>After clicking on the "Show" option (blue button on the right), basic information about each connector/sales point is displayed, such as the name, the mode in which it works (test or production), the payment method (Flik or card), the name of the API key and connection passwords.</p>
+
+<figure><img src="img/flik-en/p26-3.png" alt="Basic information of a connector" loading="lazy"></figure>
+
+<h2 id="s-transaction-logs">8.1.1 Review of transaction details (logs)</h2>
+
+<p>In the <strong>Transactions</strong> tab, the All subtab displays the history of all enabled transactions in the online store.</p>
+
+<figure><img src="img/flik-en/p26-4.png" alt="Transactions tab with the Transaction Data filters marked in red and the Customer Data filters marked in yellow" loading="lazy"></figure>
+
+<p>In the upper part, there are filters for simplified search of desired transactions. In the "Transaction Data" section (highlighted in red) there are fields to limit the set of searched transactions.</p>
+
+<p>In the "Customer Data" section (highlighted in yellow), you can filter transactions based on debtor's information. Fields from both sections can be filled in at once.<br>You can activate the filters by pressing the "Apply" button.</p>
+
+<p>In the lower part, in the "Transactions" section, all activated transactions are displayed.</p>
+
+<figure><img src="img/flik-en/p27-2.png" alt="List of transactions in the Transactions section" loading="lazy"></figure>
+
+<p>The most important fields in the transaction list are:</p>
+<ul>
+  <li><strong><em>Transaction ID</em></strong>: transaction identifier specified by the merchant. Transaction ID must be unique for each transaction.</li>
+  <li><strong><em>Purchase ID/UUID:</em></strong> UUID is a unique transaction ID set by the payment gateway itself.</li>
+  <li><strong><em>Type:</em></strong> Transaction type. Debit means an online purchase, and Refund means a refund linked to an individual transaction.</li>
+  <li><strong><em>Status:</em></strong> the result of the transaction</li>
+  <li><strong><em>Amount:</em></strong> the amount paid in the transaction</li>
+</ul>
+
+<p>Clicking on the number in the UUID field opens a more detailed view for the individual transaction, where some messages exchanged between the merchant and the Payment Gateway (Logs section) are also displayed - displayed on the next page.</p>
+
+<figure><img src="img/flik-en/p28-2.png" alt="Detailed view of a transaction with transaction data, status history and logs" loading="lazy"></figure>
+
+<h2 id="s-refund">8.1.2 Refund of the transaction amount</h2>
+
+<p>Merchants who have the option of refunding the amount for purchases can initiate it via the user interface with the button located at the top right (<em>marked in green</em>).</p>
+
+<figure><img src="img/flik-en/p28-3.png" alt="Transaction details with the Refund Transaction button marked in green" loading="lazy"></figure>
+
+<p>When a refund is initiated via the user interface, a pop-up opens that offers two options: "Refund without Postback" and "Refund with Postback".</p>
+
+<p>The "with Postback" option sends the new transaction status to the merchant's Callback URL. If this option is not selected, the merchant does NOT get a change in the status of the transaction when making a refund via the Payment gateway user interface.</p>
+
+<figure><img src="img/flik-en/p29-2.png" alt="Refund pop-up with the Refund without Postback and Refund with Postback buttons" loading="lazy"></figure>
+
+<p>If a refund has already been made for an individual transaction, this is shown in the "Transaction status" section, where there is also a link to the refunded transaction.</p>
+
+<figure><img src="img/flik-en/p29-3.png" alt="Transaction Status section showing a refunded transaction with a link to the refund" loading="lazy"></figure>

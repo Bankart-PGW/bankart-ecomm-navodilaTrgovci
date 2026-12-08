@@ -1,0 +1,52 @@
+<p>This document is intended for <strong>merchants</strong> using the Bankart <strong>Payment Gateway</strong> to accept <strong>card payments</strong>. The document provides the information needed to integrate the Payment Gateway, and also gives general information on card transactions and testing instructions.</p>
+<p>Below is a diagram showing the approximate flow of an online transaction; for easier understanding, a description of each step of the online transaction follows the image.</p>
+<figure class="flowfig"><img src="img/card-en/flow-card.webp" alt="Online card transaction flow: customer, merchant, Payment Gateway, authentication (3DS) with the ACS, card scheme and customer's bank, with steps 1–5" loading="lazy"><figcaption>Figure 1: Online card transaction flow</figcaption></figure>
+<h2 id="flow-steps">Steps in the online transaction flow</h2>
+<ol class="steps flow-steps">
+  <li><h3>Purchase in the online store</h3>
+    <p class="actors"><span>Customer</span><span>Merchant</span><span>Payment Gateway</span></p>
+    <ol type="a">
+      <li>The customer browses the online store and adds products to the <strong>cart</strong>.</li>
+      <li>They select a <strong>payment card</strong> as the payment method and confirm the purchase.</li>
+      <li>The merchant calls the Bankart <strong>Payment Gateway</strong> with an <strong>API call</strong>, and the Payment Gateway shows the customer the <strong>entry mask for card data</strong>.</li>
+    </ol>
+  </li>
+  <li><h3>Card check <em>(Card Enrollment)</em></h3>
+    <p class="actors"><span>Payment Gateway</span><span>Card scheme</span></p>
+    <p>After the card data is entered, its <strong>authenticity</strong> is verified:</p>
+    <ol type="a">
+      <li>The Payment Gateway connects to the <strong>card scheme</strong> and obtains data about the card, the <strong>3DS protocol version</strong> and whether the card is <strong>enrolled in the 3DS system</strong> at all.</li>
+      <li>The card scheme sends the data back to the Payment Gateway.</li>
+    </ol>
+  </li>
+  <li><h3>Customer authentication <em>(3-D Secure)</em></h3>
+    <p class="actors"><span>Payment Gateway</span><span>ACS</span><span>Customer</span></p>
+    <p>The Payment Gateway connects to the <strong>payment authentication system</strong>:</p>
+    <ol type="a">
+      <li>If <strong>strong customer authentication is not required</strong> for the transaction, the transaction is carried out without it.</li>
+      <li>If strong authentication <strong>is required</strong>, the <strong>ACS</strong> sends an authentication request to the customer's <strong>payment confirmation app</strong> (usually as a push notification) or sends a <strong>one-time password (OTP)</strong> to the customer's phone number.</li>
+      <li>The customer <strong>performs the authentication</strong>.</li>
+      <li>The authentication system forwards the authentication result to the <strong>ACS</strong>.</li>
+      <li>The ACS forwards the authentication result to the <strong>Payment Gateway</strong>.</li>
+    </ol>
+  </li>
+  <li><h3>Authorization</h3>
+    <p class="actors"><span>Payment Gateway</span><span>Card scheme</span><span>Customer's bank</span></p>
+    <ol type="a">
+      <li>The Payment Gateway sends an <strong>authorization request</strong> to the card scheme.</li>
+      <li>The card scheme forwards the request to the <strong>customer's bank</strong>, which <strong>authorizes</strong> the purchase.</li>
+      <li>The customer's bank returns a response to the card scheme. At the same time, a <strong>security SMS</strong> (if the service is enabled) and an <strong>instalment SMS</strong> (for an instalment purchase) are sent to the customer.</li>
+      <li>The card scheme returns the response to the Payment Gateway.</li>
+    </ol>
+  </li>
+  <li><h3>Transaction result</h3>
+    <p class="actors"><span>Payment Gateway</span><span>Merchant</span><span>Customer</span></p>
+    <p>The Payment Gateway calls the <strong>URL for the transaction result screen</strong>:</p>
+    <ol type="a">
+      <li>The Payment Gateway <strong>returns the transaction result to the merchant</strong>.</li>
+      <li>The merchant <strong>confirms receipt of the result</strong>.</li>
+      <li>The customer is shown the transaction <strong>success or failure</strong> screen.</li>
+    </ol>
+  </li>
+</ol>
+<div class="callout note"><p><strong>What does the merchant do?</strong> In this flow the merchant takes care of the <strong>API call</strong> (step 1c) and of <strong>receiving and confirming the result</strong> (step 5b). The card check, authentication and authorization are carried out by the Payment Gateway, the card scheme and the customer's bank. How the merchant receives the result is described in <a data-to="statuses">5.1 Transaction statuses and notifications (callback)</a>.</p></div>

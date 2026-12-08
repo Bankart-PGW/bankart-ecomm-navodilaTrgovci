@@ -1,0 +1,15 @@
+<!--illo--><figure class="illo illo-flow"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>Link created</b></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Valid until <code>expiresAt</code></b><small>at most 4320 min (3 days)</small></div><span class="ar" aria-hidden="true"></span><div class="n warn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><b>Cancel via <code>cancelUrl</code></b><small>before it expires</small></div></div><div class="chips"><span class="chip warn">If the customer has already opened the link, they may still complete the payment</span></div><figcaption>The lifetime of a Pay by Link link.</figcaption></figure><!--/illo-->
+<p>The data in the payByLinkData array is important because it tells the merchant until when the transaction will be active and which URL they need to call if they want to cancel the transaction before that time.</p>
+<p><strong>Example of the API JSON response, showing the array in question:</strong></p>
+<div class="code-sample" data-title="PBL API – response (payByLinkData)">
+<pre data-label="Response" data-lang="json">"payByLinkData ": {
+  "expiresAt": "2025-04-03 12:34:56 UTC",
+  "cancelUrl": "cancelUrl": " https://primer.si/en/finalize/CANCEL=1"
+}</pre>
+</div>
+<h2 id="s-7-3-1">10.3.1 expiresAt field</h2>
+<p>If the merchant sends the value "<code>expirationInMinute</code>" in the API Request, the API Response call returns the "<code>expiresAt</code>" parameter, which shows the date and time until which the link remains valid.</p>
+<h2 id="s-7-3-2">10.3.2 cancelUrl field</h2>
+<p>The merchant also has the option to cancel the execution of a triggered Pay by Link transaction by calling "<code>cancelUrl</code>" via an API call, which is received in the API response (the same one sent by the merchant).</p>
+<div class="callout note"><p>Note: For technical reasons, cancelling a payment via the Pay by Link link does not always guarantee that the transaction will not be completed. If the customer has already opened the link to the payment page, they may still be able to carry out and complete the payment despite the cancellation.</p>
+<p>The transaction can only be cancelled as long as the customer has not yet opened the link and started the payment process. To avoid this, we recommend that you use the "<code>expirationInMinute</code>" parameter to appropriately limit the transaction's validity according to your needs.</p></div>

@@ -1,0 +1,52 @@
+<p>Dokument je namenjen <strong>trgovcem</strong>, ki uporabljajo Bankartov <strong>Payment Gateway</strong> za sprejem <strong>kartičnih plačil</strong>. Dokument podaja informacije potrebne za integracijo Payment Gateway-a, poleg katerih podaja tudi splošne informacije o kartičnih transakcijah in navodila za testiranje.</p>
+<p>Spodaj je slika sheme okvirnega poteka spletne transakcije, za lažje razumevanje pa je pod sliko opis posameznega koraka spletne transakcije.</p>
+<figure class="flowfig"><img src="img/card-sl/flow-card.webp" alt="Potek spletne transakcije s plačilno kartico: kupec, trgovec, Payment Gateway, avtentikacija (3DS) z ACS, kartična shema in banka kupca, s koraki 1–5" loading="lazy"><figcaption>Slika 1: Potek spletne transakcije s plačilno kartico</figcaption></figure>
+<h2 id="flow-steps">Koraki poteka spletne transakcije</h2>
+<ol class="steps flow-steps">
+  <li><h3>Nakup v spletni trgovini</h3>
+    <p class="actors"><span>Kupec</span><span>Trgovec</span><span>Payment Gateway</span></p>
+    <ol type="a">
+      <li>Kupec brska po spletni trgovini in doda izdelke v <strong>košarico</strong>.</li>
+      <li>Kot način plačila izbere <strong>plačilno kartico</strong> in potrdi nakup.</li>
+      <li>Trgovec s <strong>klicem API-ja</strong> pokliče Bankartov <strong>Payment Gateway</strong>, ki kupcu prikaže <strong>vnosno masko za kartične podatke</strong>.</li>
+    </ol>
+  </li>
+  <li><h3>Preverjanje kartice <em>(Card Enrollment)</em></h3>
+    <p class="actors"><span>Payment Gateway</span><span>Kartična shema</span></p>
+    <p>Po vnosu kartičnih podatkov se preveri njihova <strong>istovetnost</strong>:</p>
+    <ol type="a">
+      <li>Payment Gateway se poveže s <strong>kartično shemo</strong> in pridobi podatke o kartici, o <strong>verziji protokola 3DS</strong> ter o tem, ali je kartica sploh <strong>vključena v sistem 3DS</strong>.</li>
+      <li>Kartična shema podatke vrne Payment Gateway-u.</li>
+    </ol>
+  </li>
+  <li><h3>Avtentikacija kupca <em>(3-D Secure)</em></h3>
+    <p class="actors"><span>Payment Gateway</span><span>ACS</span><span>Kupec</span></p>
+    <p>Payment Gateway se poveže s <strong>sistemom za avtentikacijo plačila</strong>:</p>
+    <ol type="a">
+      <li>Če za transakcijo <strong>močna avtentikacija kupca ni zahtevana</strong>, se transakcija izvede brez nje.</li>
+      <li>Če je močna avtentikacija <strong>potrebna</strong>, <strong>ACS</strong> pošlje zahtevo v kupčevo <strong>aplikacijo za potrjevanje plačil</strong> (običajno kot potisno obvestilo) ali pa na kupčevo telefonsko številko pošlje <strong>enkratno geslo (OTP)</strong>.</li>
+      <li>Kupec <strong>opravi avtentikacijo</strong>.</li>
+      <li>Sistem za avtentikacijo rezultat avtentikacije posreduje <strong>ACS-u</strong>.</li>
+      <li>ACS rezultat avtentikacije posreduje <strong>Payment Gateway-u</strong>.</li>
+    </ol>
+  </li>
+  <li><h3>Avtorizacija</h3>
+    <p class="actors"><span>Payment Gateway</span><span>Kartična shema</span><span>Banka kupca</span></p>
+    <ol type="a">
+      <li>Payment Gateway pošlje <strong>zahtevo po avtorizaciji</strong> kartični shemi.</li>
+      <li>Kartična shema zahtevo posreduje <strong>banki kupca</strong>, ki nakup <strong>avtorizira</strong>.</li>
+      <li>Banka kupca vrne odgovor kartični shemi. Hkrati se kupcu pošlje <strong>varnostni SMS</strong> (če je storitev vklopljena) in <strong>obročni SMS</strong> (pri nakupu na obroke).</li>
+      <li>Kartična shema vrne odgovor Payment Gateway-u.</li>
+    </ol>
+  </li>
+  <li><h3>Rezultat transakcije</h3>
+    <p class="actors"><span>Payment Gateway</span><span>Trgovec</span><span>Kupec</span></p>
+    <p>Payment Gateway pokliče <strong>URL za prikaz zaslona o uspešnosti transakcije</strong>:</p>
+    <ol type="a">
+      <li>Payment Gateway <strong>vrne rezultat transakcije trgovcu</strong>.</li>
+      <li>Trgovec <strong>potrdi prejem rezultata</strong>.</li>
+      <li>Kupcu se prikaže zaslon o <strong>uspehu ali neuspehu</strong> transakcije.</li>
+    </ol>
+  </li>
+</ol>
+<div class="callout note"><p><strong>Kaj je naloga trgovca?</strong> V tem poteku trgovec poskrbi za <strong>klic API-ja</strong> (korak 1c) ter za <strong>sprejem in potrditev rezultata</strong> (korak 5b). Preverjanje kartice, avtentikacijo in avtorizacijo opravijo Payment Gateway, kartična shema in banka kupca. Kako trgovec prejme rezultat, je opisano v poglavju <a data-to="statuses">5.1 Statusi transakcij in obvestila (callback)</a>.</p></div>

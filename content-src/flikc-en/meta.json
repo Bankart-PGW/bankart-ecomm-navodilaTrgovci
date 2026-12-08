@@ -1,0 +1,274 @@
+{
+ "title": "Flik Connect – technical documentation for integrating online Flik payments",
+ "short": "Flik Connect",
+ "chapters": [
+  {
+   "num": "",
+   "title": "Quick start",
+   "pages": [
+    {
+     "id": "quickstart",
+     "num": "",
+     "title": "Quick start",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "1",
+   "title": "Overview",
+   "pages": [
+    {
+     "id": "1-1",
+     "num": "1.1",
+     "title": "Flik online via the Flik Connect interface",
+     "aud": "all"
+    },
+    {
+     "id": "1-2",
+     "num": "1.2",
+     "title": "Glossary of terms",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "2",
+   "title": "Before you start",
+   "pages": [
+    {
+     "id": "2",
+     "num": "2.1",
+     "title": "What you need",
+     "aud": "all"
+    },
+    {
+     "id": "requirements",
+     "num": "2.2",
+     "title": "Technical requirements",
+     "aud": "all"
+    },
+    {
+     "id": "contacts",
+     "num": "2.3",
+     "title": "Contacts and support",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "3",
+   "title": "Access and connection data",
+   "pages": [
+    {
+     "id": "3-1",
+     "num": "3.1",
+     "title": "Creating an account",
+     "aud": "dev"
+    },
+    {
+     "id": "3-2",
+     "num": "3.2",
+     "title": "Creating an application",
+     "aud": "dev"
+    },
+    {
+     "id": "3-3",
+     "num": "3.3",
+     "title": "Subscribing to the API",
+     "aud": "dev"
+    },
+    {
+     "id": "3-4",
+     "num": "3.4",
+     "title": "Generating a Hash Key",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "4",
+   "title": "Technical integration",
+   "pages": [
+    {
+     "id": "4-1",
+     "num": "4.1",
+     "title": "Signing requests",
+     "aud": "dev"
+    },
+    {
+     "id": "4-2",
+     "num": "4.2",
+     "title": "Identifiers",
+     "aud": "dev"
+    },
+    {
+     "id": "5-1",
+     "num": "4.3",
+     "title": "Payment flow – without an available alias (with redirection)",
+     "aud": "dev"
+    },
+    {
+     "id": "5-2",
+     "num": "4.4",
+     "title": "Payment flow – with an available alias (without redirection)",
+     "aud": "dev"
+    },
+    {
+     "id": "6-1",
+     "num": "4.5",
+     "title": "Initial API call",
+     "aud": "dev"
+    },
+    {
+     "id": "6-2",
+     "num": "4.6",
+     "title": "API call response – with customer redirect",
+     "aud": "dev"
+    },
+    {
+     "id": "6-3",
+     "num": "4.7",
+     "title": "API call response – without redirect",
+     "aud": "dev"
+    },
+    {
+     "id": "6-5",
+     "num": "4.8",
+     "title": "Checking the payment status",
+     "aud": "dev"
+    },
+    {
+     "id": "5-3",
+     "num": "4.9",
+     "title": "Refund and payout flow (Refund / Payout)",
+     "aud": "dev"
+    },
+    {
+     "id": "7-1",
+     "num": "4.10",
+     "title": "Refund",
+     "aud": "dev"
+    },
+    {
+     "id": "7-2",
+     "num": "4.11",
+     "title": "Payout",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "5",
+   "title": "Statuses, errors and notifications",
+   "pages": [
+    {
+     "id": "4-3",
+     "num": "5.1",
+     "title": "Request statuses",
+     "aud": "dev"
+    },
+    {
+     "id": "6-4",
+     "num": "5.2",
+     "title": "Payment result (callback)",
+     "aud": "dev"
+    },
+    {
+     "id": "errors",
+     "num": "5.3",
+     "title": "Errors and what to do",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "6",
+   "title": "Testing",
+   "pages": [
+    {
+     "id": "8-1",
+     "num": "6.1",
+     "title": "Test call",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "8-2",
+     "num": "6.2",
+     "title": "Signing test requests",
+     "aud": "dev",
+     "env": "test"
+    },
+    {
+     "id": "test-scenarios",
+     "num": "6.3",
+     "title": "Test scenarios",
+     "aud": "dev",
+     "env": "test"
+    }
+   ]
+  },
+  {
+   "num": "7",
+   "title": "Moving to the production environment",
+   "pages": [
+    {
+     "id": "production",
+     "num": "7",
+     "title": "Moving to the production environment",
+     "aud": "all",
+     "env": "prod"
+    }
+   ]
+  },
+  {
+   "num": "8",
+   "title": "Monitoring transactions",
+   "pages": [
+    {
+     "id": "monitoring",
+     "num": "8",
+     "title": "Monitoring transactions",
+     "aud": "all"
+    }
+   ]
+  },
+  {
+   "num": "9",
+   "title": "Exceptions (consents for automatic payments)",
+   "pages": [
+    {
+     "id": "9-1",
+     "num": "9.1",
+     "title": "Functionality overview",
+     "aud": "all"
+    },
+    {
+     "id": "9-2",
+     "num": "9.2",
+     "title": "User experience",
+     "aud": "all"
+    },
+    {
+     "id": "9-3",
+     "num": "9.3",
+     "title": "Technical integration of exceptions",
+     "aud": "dev"
+    }
+   ]
+  },
+  {
+   "num": "",
+   "title": "Change log",
+   "pages": [
+    {
+     "id": "changelog",
+     "num": "",
+     "title": "Change log"
+    }
+   ]
+  }
+ ]
+}

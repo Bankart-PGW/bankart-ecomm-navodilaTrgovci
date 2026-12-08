@@ -1,0 +1,38 @@
+<p>This section describes all the sections relevant to triggering a Pay by Link transaction. If a section is not described, the fields it contains do not need to be filled in, since they are not relevant for triggering the transaction.</p>
+<h2 id="s-6-5-1">9.5.1 Transaction section</h2>
+<p>In this section, the fields already mentioned above must be filled in. First, the merchant must select one of the Transaction Types (Transaction Type*) that the bank has allowed for the merchant.</p>
+<p>It is also mandatory to specify the Amount for payment and the Currency of the merchant's country (EUR, MKD, BAM). If a transaction type or currency that is not supported is selected, a corresponding pop-up warning is displayed. There is also an additional Description field, where data for the merchant's own records can be entered as desired, such as the name of the product or service being sold.</p>
+<p>It is also possible to have the transaction ID generated automatically, if this is checked (marked in red in the image). If the merchant does not choose an automatically generated purchase ID, they can set it themselves. <em>Example: A merchant creates an automatically generated transaction on 20 September 2023 at 8:45:18, which the system names "VT-23092084518". If the merchant forgot to charge for an additional service and wants to charge for it later, and wants better tracking of "related" transactions, they can add "-01" at the end, naming the additional transaction "VT-23092084518-01", which will be named almost the same as the original transaction. The merchant can also set this according to their own convention used for such an ID.</em></p>
+<figure><img src="img/card-en/p52-1.png" alt="Transaction section with the automatically generated transaction ID checkbox marked in red" loading="lazy"><figcaption>Figure 39: The Transaction section, field by field</figcaption></figure>
+<h2 id="s-6-5-2">9.5.2 Additional Transaction Data section</h2>
+<p>There are no mandatory fields in this section, but there are still fields that can affect the transaction. One such field is the choice of language in which the entry mask for entering card data is loaded on the customer's side. This mask is supported in more than 15 different languages.</p>
+<p>The other fields are less important and do not need to be filled in for the purposes of triggering transactions, and are not currently intended to be filled in. The exception is the last field, "Expiration in Minute".</p>
+<p>If the merchant wants to limit how long the created link remains accessible, it is important to limit the link's availability in the "Expiration in Minutes" field to the desired number of minutes. The merchant should enter a duration shorter than or equal to the default setting: 4320 minutes (i.e. 72 hours/3 days). If this field is left empty, the link will be valid for 72 hours by default.</p>
+<p><em>Example: if the merchant enters "60" in this field, the link will be valid for 60 minutes, not 4320 minutes (i.e. 72 hours).</em></p>
+<figure><img src="img/card-en/p53-1.png" alt="Additional Transaction Data section with language and expiration fields" loading="lazy"><figcaption>Figure 40: The Additional Transaction Data section, field by field</figcaption></figure>
+<h2 id="s-6-5-3">9.5.3 Customer section</h2>
+<p>In this section, the merchant enters the data for identifying the customer. First name and Last name are not mandatory fields. The mandatory field is the customer Identification, in other words also the customer's reference code. Letters, numbers, and symbols can be entered in this field. If the merchant does not use the Pay by Link API solution and does not need this value for their internal use, they can enter any value.</p>
+<p>The field for entering the e-mail address (Email) is also mandatory. This field is also used for automatically sending the transaction link, and is likewise used for correctly processing the transaction with the card schemes.</p>
+<figure><img src="img/card-en/p53-2.png" alt="Customer section with first name, last name, identification and e-mail fields" loading="lazy"><figcaption>Figure 41: The Customer section, field by field</figcaption></figure>
+<h2 id="s-6-5-4">9.5.4 Customer Billing Data section</h2>
+<p>The data in this section is optional. This section allows the merchant to enter customer data in case the merchant wants to record or link a particular transaction to a customer. This data is visible in the details (logs) review of an individual transaction (section <a data-to="5-2" data-anchor="s-5-2-1">8.1.1.</a>) in the "Customer Data" section.</p>
+<figure><img src="img/card-en/p54-1.png" alt="Additional customer data section with date of birth, gender, company and identification fields" loading="lazy"><figcaption>Figure 42: The Customer section, field by field</figcaption></figure>
+<h2 id="s-6-5-5">9.5.5 Billing Address section (angl. Customer Billing Data)</h2>
+<p>Here you need to fill in the fields specifying the customer's residence. Within this section, certain fields are mandatory, even though they are not marked with "*", since this data is important for correctly processing transactions with the card schemes and differs between regions.</p>
+<p>The mandatory fields that must be entered in Slovenia for the transaction to be processed successfully are:</p>
+<ul>
+<li>the customer's address (Address 1),</li>
+<li>city (City),</li>
+<li>postal code (Post Code),</li>
+<li>country (Country).</li>
+</ul>
+<p>The merchant can also (optionally) enter the customer's phone number (Phone).</p>
+<figure><img src="img/card-en/p54-2.png" alt="Billing Address section with address, city, postal code, country and phone fields" loading="lazy"><figcaption>Figure 43: The Billing Address section, field by field</figcaption></figure>
+<h2 id="s-6-5-6">9.5.6 Shipping Address section (Customer Shipping Data)</h2>
+<p>All fields in this section are optional. These are filled in if delivery is addressed to a different person or to a company, rather than to the details provided in the "Billing Address" section.</p>
+<figure><img src="img/card-en/p55-1.png" alt="Shipping Address section with name, company, address and phone fields" loading="lazy"><figcaption>Figure 44: The Shipping Address section, field by field</figcaption></figure>
+<h2 id="s-6-5-7">9.5.7 Items section</h2>
+<p>All fields in this section are also optional. In this section, some basic data about the products/services sold can be added. You can enter the product ID number (Item Identification), the product name (Item name), the product description (Item description), the quantity (Item Quantity) for each individual product purchased, the product price (Item Price), and again also the currency (Item Currency). Clicking the "<em>Add Item</em>" button allows you to add several additional items.</p>
+<p>The data entered in this section is currently not displayed to the customer anywhere, and is only shown to the merchant within the user interface on the transaction review page; later, once supported, it will also be shown in the automatically generated e-mail sent when the payment link is created.</p>
+<figure><img src="img/card-en/p55-2.png" alt="Items section with item identification, name, description, quantity, price and currency fields" loading="lazy"><figcaption>Figure 45: The Items section, field by field</figcaption></figure>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Arrange enabling the Pay by Link service with your bank; address technical questions to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. All contacts: <a data-to="contacts">2.3 Contacts and support</a>.</p></div><!--/contact-->

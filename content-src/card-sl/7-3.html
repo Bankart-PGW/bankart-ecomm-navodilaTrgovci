@@ -1,0 +1,17 @@
+<!--illo--><figure class="illo illo-flow"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><b>Povezava ustvarjena</b></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Veljavna do <code>expiresAt</code></b><small>največ 4320 min (3 dni)</small></div><span class="ar" aria-hidden="true"></span><div class="n warn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><b>Preklic prek <code>cancelUrl</code></b><small>pred potekom veljavnosti</small></div></div><div class="chips"><span class="chip warn">Če je kupec povezavo že odprl, lahko plačilo kljub preklicu zaključi</span></div><figcaption>Življenjska doba povezave Pay by Link.</figcaption></figure><!--/illo-->
+<p>Podatki v <code>payByLinkData</code> arrayu so pomembni zato, ker trgovcu povejo do kdaj bo transakcija aktivna in kater URL naslov morajo klicati, če želijo transakcijo prekiniti pred tem časom.</p>
+<p><strong>Primer API JSON odgovora, kjer je izpostavljen omenjen array:</strong></p>
+<div class="code-sample" data-title="Pay by Link – odgovor (payByLinkData)">
+<pre data-label="Response" data-lang="json">"payByLinkData ": {
+  "expiresAt": "2025-04-03 12:34:56 UTC",
+  "cancelUrl": "cancelUrl": " https://primer.si/en/finalize/CANCEL=1"
+}</pre>
+</div>
+
+<h2 id="s-7-3-1">10.3.1 Polje expiresAt</h2>
+<p>V primeru, da trgovec v API Requestu pošlje vrednost <code>"expirationInMinute"</code>, dobi v API Response klicu parameter <code>"expiresAt"</code>, ki pokaže datum in čas, do kdaj je veljavnost povezave aktivna.</p>
+
+<h2 id="s-7-3-2">10.3.2 Polje cancelUrl</h2>
+<p>Trgovec ima prav tako možnost preklicati izvedbo prožene Pay by Link transakcije na način, da z API klicom pokliče <code>"cancelUrl"</code>, ki ga dobi v API responsu (enak, kot ga je poslal trgovec).</p>
+<div class="callout note"><p>V vednost: Iz tehničnih razlogov preklic plačila prek povezave Pay by Link ne zagotavlja vedno preprečitve zaključka transakcije. Če je kupec že odprl povezavo do plačilne strani, lahko kljub preklicu še vedno izvede in zaključi plačilo.</p></div>
+<p>Transakcijo je mogoče preklicati le, dokler kupec še ni odprl povezave in sprožil procesa plačila. Da bi se temu izognili, priporočamo, da z uporabo parametra <code>"expirationInMinute"</code> ustrezno omejite veljavnost transakcije glede na vaše potrebe.</p>

@@ -1,0 +1,77 @@
+<p>In the test environment, a test merchant is defined, that is used to test the configuration and if it's backend systems for processing the Flik messages work as they should. On the debtor's side, the response will be simulated. For an example of payment confirmation on the debtor's side, the merchant selects "Successful payment" from the scenario. "Canceled payment" represents the response that the system receives in the event that the debtor rejects the purchase in their application. "Failed Payment" is a payment that has failed due to technical issues. If the merchant is granted the right by the bank to trigger "Refund" transactions (that is, the return of money to the customer's account), the additional scenarios "Successful payment for a subsequent successful refund" and "Successful payment for a subsequent unsuccessful refund" are performed, where after a successful payment the merchant subsequently initiates a refund, once with a successful outcome and the second with an unsuccessful outcome.</p>
+
+<p>The merchant checks the operation of it's system - receiving the payment result on the <code>callbackUrl</code> via test scenarios:</p>
+<ul>
+  <li><strong>Successful payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Canceled payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Failed payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Successful payment for subsequent successful refund</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+  <li><strong>A successful payment for a subsequent unsuccessful refund</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+</ul>
+
+<p>To use the simulator for testing purposes, the test aliases below are available.</p>
+
+<table class="alias-t">
+<caption>Test aliases for payments with redirection (simulator)</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – phone number</th><th>Scenario (you choose it in the simulator)</th></tr></thead>
+<tbody>
+<tr><td><code>redirect@bankart.flik</code></td><td><code>0038670999999</code></td><td>Successful payment<br>Canceled payment<br>Payment failed<br>Successful payment for subsequent successful refund<br>Successful payment for a subsequent unsuccessful refund</td></tr>
+</tbody>
+</table>
+<p>Send the alias in the <code>alias</code> field (in the <code>extraData</code> element).</p>
+<!--sample--><div class="code-sample" data-title="Test alias in the initial call"><pre data-label="With redirection" data-lang="json">{
+  "extraData": {
+    "alias": "redirect@bankart.flik"
+  }
+}</pre><pre data-label="Without redirection (e-mail)" data-lang="json">{
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  }
+}</pre><pre data-label="Without redirection (phone)" data-lang="json">{
+  "extraData": {
+    "alias": "0038670999000"
+  }
+}</pre></div><!--/sample-->
+<p>In the event that the initial call to the Payment Gateway does not contain an alias value, the debtor is redirected and asked to enter contact information via the form to perform the Flik payment:</p>
+
+<figure><img src="img/flik-en/p19-2.png" alt="Simulator form for entering the Flik e-mail or phone number" loading="lazy"></figure>
+
+<p>After entering the alias and it's confirmation, in the production environment, the debtor will receive a push message to confirm the online purchase (RTP) in their Flik application. The image below shows an example of a timer page.</p>
+
+<figure><img src="img/flik-en/p19-3.png" alt="Example of a timer page asking the customer to confirm the request to pay in the Flik application" loading="lazy"></figure>
+
+<p>In test mode there is no possibilty to perform a validation in the Flik application. For testing purposes, this timer is replaced by a page with a set of test scenarios.</p>
+
+<figure><img src="img/flik-en/p20-2.png" alt="Simulator page with buttons for the test scenarios" loading="lazy"></figure>
+
+<ul>
+  <li><strong>Successful payment</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed.</li>
+  <li><strong>Canceled payment</strong> – The debtor refuses the payment in their Flik application.</li>
+  <li><strong>Unsuccessful payment</strong> – Unsuccessful payment due to technical problems on the system, overdue claim.</li>
+  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call with answer about the completion of the payment within two minutes.</li>
+  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response within two minutes.</li>
+</ul>
+
+<h2 id="s-without-redirection">6.2.1 Testing payments without redirection</h2>
+
+<p>The set of aliases below is used to initiate In-Person or Out-of-Band transactions, or in the case of payments without redirecting the debtor to the alias input page in the case of an E-Commerce transactions.</p>
+
+<table class="alias-t">
+<caption>Test aliases for payments without redirection</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – phone number</th><th>Scenario</th></tr></thead>
+<tbody>
+<tr><td><code>success.debit@bankart.flik</code></td><td><code>0038670999000</code></td><td>Successful payment</td></tr>
+<tr><td><code>cancel.debit@bankart.flik</code></td><td><code>0038670999111</code></td><td>Canceled payment</td></tr>
+<tr><td><code>error.debit@bankart.flik</code></td><td><code>0038670999222</code></td><td>Failed payment</td></tr>
+<tr><td><code>success.debit_success.refund@bankart.flik</code></td><td><code>0038670999333</code></td><td>Successful payment for a subsequent successful refund</td></tr>
+<tr><td><code>success.debit_error.refund@bankart.flik</code></td><td><code>0038670999444</code></td><td>Successful payment for a subsequent unsuccessful refund</td></tr>
+<tr><td><code>success.payout@bankart.flik</code></td><td><code>0038670999555</code></td><td>Successful payout</td></tr>
+<tr><td><code>error.payout@bankart.flik</code></td><td><code>0038670999666</code></td><td>Unsuccessful payout</td></tr>
+</tbody>
+</table>
+
+<ul>
+  <li><strong>Successful payment</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed.</li>
+  <li><strong>Canceled payment</strong> – The debtor refuses the payment in their Flik application.</li>
+  <li><strong>Unsuccessful payment</strong> – Unsuccessful payment due to technical problems on the system, overdue claim.</li>
+  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call to answer about the completion of the payment within two minutes.</li>
+  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response within two minutes.</li>
+</ul>

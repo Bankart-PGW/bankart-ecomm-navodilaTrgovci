@@ -1,0 +1,7 @@
+<p>Na inicialni API klic prejmete takojšnji odgovor, končni rezultat plačila pa Payment Gateway pošlje na <code>callbackUrl</code>, ki ga navedete v klicu.</p>
+<table><thead><tr><th>Odgovor (<code>returnType</code>)</th><th>Pomen in naslednji korak</th><th>Opis</th></tr></thead><tbody>
+<tr><td><code>REDIRECT</code></td><td>Kupca preusmerite na prejeti <code>redirectUrl</code>, kjer vnese svoj alias.</td><td><a data-to="api-calls" data-anchor="s-redirect-response">4.1.2</a></td></tr>
+<tr><td><code>PENDING</code></td><td>Zahtevek je poslan na kupčev alias; kupec ga potrdi v Flik aplikaciji. Rezultat prejmete na <code>callbackUrl</code>.</td><td><a data-to="api-calls" data-anchor="s-no-redirect-response">4.1.3</a></td></tr>
+</tbody></table>
+<p>Končni rezultat plačila je opisan v <a data-to="api-calls" data-anchor="s-payment-result">4.1.4 Rezultat plačila</a>, posamezno transakcijo pa lahko preverite tudi v portalu (<a data-to="ui-overview" data-anchor="s-transaction-logs">8.1.1</a>).</p>
+<div class="callout todo"><p><strong>V dopolnitvi:</strong> Seznam vseh končnih statusov v callback sporočilu bo dodan.</p></div>

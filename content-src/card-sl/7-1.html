@@ -1,0 +1,220 @@
+<!--api--><div class="apicard"><p class="api-desc">Ustvari plačilno povezavo, ki jo pošljete kupcu. Debit klic dopolnite z objektom <code>payByLink</code>.</p><div class="ep"><span class="m post">POST</span><code>https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</code><button type="button" class="cp" data-copy="https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit">Kopiraj</button></div><div class="facts"><span>Avtentikacija: <b>API uporabniško ime in geslo (Basic)</b></span><span>Podpis: <b>Shared Secret</b></span><span>Format: <b>JSON</b></span><span>Okolje: <b>simulacijski in produkcijski konektor</b></span></div><p class="api-h">Odgovori in rezultat</p><div class="resp"><div><span class="code c2">payByLinkData</span><span>Odgovor s povezavo in rokom veljavnosti – <a data-to="7-3">10.3</a></span></div><div><span class="code c2">callback</span><span>Status plačila prejmete na <code>callbackUrl</code> – <a data-to="7-6">10.6</a></span></div><div><span class="code c2">status</span><span>Uspešne, neuspešne in preklicane transakcije – <a data-to="7-5">10.5</a></span></div></div><div class="code-sample" data-title="Primer klica: Pay by Link"><pre data-label="cURL" data-lang="bash"># Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "pbl-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "pbl-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+const body = {
+  "merchantTransactionId": "pbl-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+String body = """
+  {
+    "merchantTransactionId": "pbl-0001",
+    "amount": "9.99",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "customer": {
+      "firstName": "Janez",
+      "lastName": "Novak",
+      "billingAddress1": "Testni naslov 1",
+      "billingCity": "Ljubljana",
+      "billingPostcode": "1000",
+      "billingCountry": "SI",
+      "email": "janez.novak@kupec.si",
+      "ipAddress": "98.765.432.10"
+    },
+    "language": "sl",
+    "payByLink": {
+      "sendByEmail": false,
+      "expirationInMinute": 120
+    }
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "pbl-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>Za uspešno implementacijo storitve Pay by Link API (v nadaljevanju PBL API) na strani trgovcev je potrebno imeti osnovno znanje o uporabi Payment Gateway vmesnika, storitve Pay by Link ter razumevanje delovanja API-jev. V tem dokumentu bomo podrobno in postopno predstavili navodila za uporabo storitve PBL API.</p>
+<p>Pri iniciaciji PBL transakcije preko API klica gre za debit transakcijo, kar pomeni, da se uporablja POST klic, sproži debit transakcijo (opisano v dokumentaciji na Payment Gateway <a data-to="3-2">zgoraj</a>). Ključna razlika v API klicu je, da je vključen dodatni array <em><code>payByLink</code></em>, ki vsebuje nove parametre (v tabeli označena z modro barvo), s čimer se ta klic razlikuje od običajnega debit klica.</p>
+<table>
+  <thead>
+    <tr><th>Ime polja</th><th>Opis</th><th>Obvezen podatek</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>amount</code></td><td>Znesek transakcije</td><td>DA</td></tr>
+    <tr><td><code>currency</code></td><td>Valuta uporabljena za transakcijo</td><td>DA</td></tr>
+    <tr><td><code>successUrl</code></td><td>Stran, ki se prikaže kupcu v primeru, da je transakcija uspešno izvedena</td><td>DA</td></tr>
+    <tr><td><code>cancelUrl</code></td><td>Stran, ki se prikaže kupcu v primeru, da je bila transakcija prekinjena iz strani kupca</td><td>DA</td></tr>
+    <tr><td><code>errorUrl</code></td><td>Stran, ki se prikaže kupcu v primeru, da je transakcija neuspešna iz kakršnegakoli razloga</td><td>DA</td></tr>
+    <tr><td><code>callbackUrl</code></td><td>URL, kamor trgovec dobi rezultat in podatke o transakciji</td><td>DA</td></tr>
+    <tr><td><strong><code>sendByEmail</code></strong></td><td>V osnovi je »false«. Več <a data-to="7-2" data-anchor="s-7-2-1">spodaj</a> v podpoglavju</td><td>DA</td></tr>
+    <tr><td><code>merchantTransactionId</code></td><td>ID transakcije pri trgovcu</td><td>DA</td></tr>
+    <tr><td><code>billingAddress1</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
+    <tr><td><code>billingCity</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
+    <tr><td><code>billingPostcode</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
+    <tr><td><code>billingCountry</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 3.4</td><td>DA</td></tr>
+    <tr><td><code>email</code></td><td>Email naslov kupca</td><td>DA</td></tr>
+    <tr><td><code>firstName</code></td><td>Ime kupca</td><td>NE</td></tr>
+    <tr><td><code>lastName</code></td><td>Priimek kupca</td><td>NE</td></tr>
+    <tr><td><code>language</code></td><td>Jezik v katerem se prikaže vnosna maska</td><td>NE</td></tr>
+    <tr><td><strong><code>expirationInMinute</code></strong></td><td>Omejitev veljavnosti transakcije. Več info <a data-to="7-2" data-anchor="s-7-2-2">spodaj</a> v podpoglavju.</td><td>NE</td></tr>
+  </tbody>
+</table>
+<p><strong>Primer API klica v JSON formatu:</strong></p>
+<div class="code-sample" data-title="Pay by Link – API klic (debit s payByLink)">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "20250425123456",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/en/finalize/SUCCESS=1",
+  "cancelUrl": " https://primer.si/en/finalize/CANCEL=1",
+  "errorUrl": " https://primer.si/en/finalize/ERROR=1",
+  "callbackUrl": " https://primer.si/en/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "en",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+}</pre>
+</div>
