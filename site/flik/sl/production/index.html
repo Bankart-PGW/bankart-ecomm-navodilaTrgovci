@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-sl-production"));})();</script>
+<title>7 Prehod v produkcijsko okolje – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="Kontrolni seznam Testi na simulatorju pokrivajo nakup, vračilo, prikaz odštevalnika in prejem rezultata – 6.3 . Vnos aliasa preverja format – 7.1 . Zavrnitev …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/production/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="7 Prehod v produkcijsko okolje – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="Kontrolni seznam Testi na simulatorju pokrivajo nakup, vračilo, prikaz odštevalnika in prejem rezultata – 6.3 . Vnos aliasa preverja format – 7.1 . Zavrnitev …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7 Prehod v produkcijsko okolje", "description": "Kontrolni seznam Testi na simulatorju pokrivajo nakup, vračilo, prikaz odštevalnika in prejem rezultata – 6.3 . Vnos aliasa preverja format – 7.1 . Zavrnitev …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementacija Flik plačilne metode na spletu", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "7 Prehod v produkcijsko okolje", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/sl/quickstart/">Hiter začetek</a></li><li><a href="flik/sl/what-is-flik/">1.1 Kaj je Flik?</a></li><li><a href="flik/sl/glossary/">1.2 Slovar pojmov</a></li><li><a href="flik/sl/main-steps/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="flik/sl/basic-info/">2.2 Osnovne informacije</a></li><li><a href="flik/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="flik/sl/ui-access/">3.1 Dostop do portala</a></li><li><a href="flik/sl/test-credentials/">3.2 Prevzem podatkov za povezavo s Payment Gatewayom</a></li><li><a href="flik/sl/api-calls/">4.1 Kako izgledajo klici med sistemi?</a></li><li><a href="flik/sl/statuses/">5.1 Statusi in rezultat plačila</a></li><li><a href="flik/sl/errors/">5.2 Napake in ukrepanje</a></li><li><a href="flik/sl/test-basic-info/">6.1 Osnovne informacije</a></li><li><a href="flik/sl/test-simulator/">6.2 Testiranje plačil s simulatorjem</a></li><li><a href="flik/sl/test-scenarios/">6.3 Testni scenariji</a></li><li><a href="flik/sl/production/">7 Prehod v produkcijsko okolje</a></li><li><a href="flik/sl/ui-overview/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="flik/sl/ui-export/">8.2 Izvoz seznama izvedenih transakcij</a></li><li><a href="flik/sl/changelog/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">7. Prehod v produkcijsko okolje</div>
+    <h1 id="h1">Prehod v produkcijsko okolje</h1>
+    <article class="content" id="content"><!--ck--><div class="ckbox"><p class="api-h">Kontrolni seznam</p><ol class="checklist"><li>Testi na simulatorju pokrivajo nakup, vračilo, prikaz odštevalnika in prejem rezultata – <a data-to="test-scenarios" href="flik/sl/test-scenarios/">6.3</a>.</li><li>Vnos aliasa preverja format – <a data-to="production" data-anchor="s-alias-validation" href="flik/sl/production/">7.1</a>.</li><li>Zavrnitev zaradi neobstoječega aliasa je obravnavana – <a data-to="production" data-anchor="s-declined-alias" href="flik/sl/production/">7.2</a>.</li><li>Rezultat na <code>callbackUrl</code> se obdela – <a data-to="statuses" href="flik/sl/statuses/">5.1</a>.</li><li>Bankart ste obvestili o uspešno izvedenih testih.</li><li>V sistem ste vnesli podatke produkcijskega Flik konektorja.</li></ol></div><!--/ck-->
+<div class="prod-grid"><div class=""><span class="pg-ic">1</span><b>Bankart preveri vaše teste</b><p>Pred odobritvijo produkcijskega dostopa podpora za stranke <strong>preveri loge Payment Gatewaya</strong> – ali so bili poteki plačil na simulacijskem adapterju pravilno izvedeni in označeni.</p><p>Če je vse v redu, Bankartova ekipa <strong>ročno vklopi produkcijski terminal</strong>.</p><p><strong>Payout:</strong> če želite uporabljati transakcije tipa Payout, se pred tem <strong>uskladite z Bankartom</strong>.</p></div><div class=""><span class="pg-ic">2</span><b>Podpora le ob delavnikih, 8:00–15:00</b><p>Tehnična podpora je na voljo <strong>samo v delovnem času</strong>. Upoštevajte to, če vaši razvijalci delajo zvečer ali med vikendom.</p></div><div class="bad"><span class="pg-ic">!</span><b>V produkciji ne testirajte</b><p>Mnogi trgovci imajo le en primerek trgovine (npr. WooCommerce) in spremembe delajo kar v produkciji. Zato pred produkcijskim dostopom <strong>strogo preverimo testne transakcije</strong> – ob prejemu dostopa vaša integracija deluje, kot mora.</p></div></div>
+<div class="callout warn"><p><strong>Pozor:</strong> Če naknadno spreminjate produkcijsko okolje <strong>BREZ dodatnega testiranja</strong>, <strong>odgovornost za morebitne težave</strong> pri izvedbi transakcij <strong>prevzema trgovec</strong>. Pri pomembnih spremembah nastavitev, zlasti izven delovnega časa, vam <strong>takojšnje tehnične pomoči ne moremo zagotoviti</strong>.</p></div>
+
+<h2 id="s-alias-validation">7.1 Validacija formata vnosa aliasa</h2>
+<p>Ker je Flik najnovejši tip plačila na spletu, smo opazili, da se lahko na strani stranke, pri vnosu aliasa lahko hitro zgodi napaka pri formatu vnosa le tega.</p>
+<p>Da bi se izognili tej težavi, že vnaprej svetujemo, da je v primeru, uporabe <strong>integriranega polja za vnos aliasa</strong> v sami spletni trgovini, za to polje <strong>potrebno urediti validacijo formata vnosa</strong> v polje. V primeru, da je v uporabi <strong>Bankartova vnosna maska, ta validacija ni potrebna</strong>.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Vse telefonske številke v Flik shemi so registrirane po formatu <code>00386********</code>, tako da je <strong>potrebno poskrbeti, da se podatek naprej pošlje v tej obliki</strong>.</p></div>
+<p><!--atab--><table class="alias-t">
+<caption>Oblike vnosa aliasa in kako jih pretvori spodnji primer kode</caption><colgroup><col style="width:38%"><col style="width:26%"><col style="width:36%"></colgroup><thead><tr><th>Vnos kupca</th><th>Primer vnosa</th><th>Pošlje se kot</th></tr></thead>
+<tbody>
+<tr><td>Številka v pravilni obliki</td><td><code>0038641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Mednarodna oblika s +</td><td><code>+38641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Mednarodna oblika brez +</td><td><code>38641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Domača oblika (9 števk, začne se z 0)</td><td><code>041147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>Z oklepaji ali vezaji</td><td><code>(041)147-148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>E-mail</td><td><code>moj@mail.si</code></td><td>moj@mail.si (preveri se le oblika)</td></tr>
+<tr><td>Druge oblike</td><td><code>41147148</code></td><td>neveljaven vnos – kupca pozovite k popravku</td></tr>
+</tbody>
+</table><!--/atab-->
+Če je izbrana prva opcija (integrirano polje za vnos na spletni strani), spodaj prilagamo še primer kode iz naše strani, ki je pri izvedbi validacije aliasa lahko v pomoč.</p>
+<div class="code-sample" data-title="Validacija aliasa (JavaScript)">
+<pre data-label="JavaScript" data-lang="javascript">function validateAlias(alias) {
+    if (alias == '') {
+        return 'empty';
+    }
+    var testCase = "";
+    var aliasError = "";
+
+    if (alias.indexOf("@") == -1) {
+        testCase = checkAndFormatNumber(alias);
+    } else if (alias.indexOf("@") &gt; -1) {
+        aliasError = !alias.match(/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/g);
+    }
+    if (testCase == 'invalid' || aliasError) {
+        return 'invalid';
+    }
+
+    return 'valid';
+}
+
+function checkAndFormatNumber(phoneNumber) {
+    phoneNumber = phoneNumber.split("(").join("");
+    phoneNumber = phoneNumber.split(")").join("");
+    phoneNumber = phoneNumber.split("-").join("");
+
+    if (phoneNumber.match(/\d{13}/g) &amp;&amp; phoneNumber.substring(0, 5) == "00386") {
+        return phoneNumber;
+    } else if (phoneNumber.match(/\+\d{11}/g) &amp;&amp; phoneNumber.substring(0, 4) == "+386") {
+        return phoneNumber.replace("+", "00");
+    } else if (phoneNumber.match(/\d{11}/g) &amp;&amp; phoneNumber.substring(0, 3) == "386") {
+        return "00" + phoneNumber;
+    } else if (phoneNumber.match(/\d{9}/g) &amp;&amp; phoneNumber[0] == "0") {
+        return "00386" + phoneNumber.substring(1, 9);
+    } else {
+        return "invalid";
+    }
+}</pre>
+</div>
+
+<h2 id="s-declined-alias">7.2 Zavrnitev transakcije zaradi neobstoječega aliasa</h2>
+<p>Če kupec, ki želi izvesti plačilo preko Flika, nima registriranega svojega aliasa (še ni Flik uporabnik) ali pa se je zatipkal pri vnosu aliasa trgovec v rezultatu transakcije na <code>callbackURL</code> prejme spodnjo napako:</p>
+<div class="code-sample" data-title="Napaka: alias ne obstaja">
+<pre data-label="Callback" data-lang="xml">&lt;errors&gt;
+&lt;error&gt;
+&lt;message&gt;Alias does not exist&lt;/message&gt;
+&lt;code&gt;2007&lt;/code&gt;
+&lt;adapterMessage&gt;Did not exist&lt;/adapterMessage&gt;
+&lt;adapterCode&gt;03&lt;/adapterCode&gt;
+&lt;/error&gt;
+&lt;/errors&gt;</pre>
+</div>
+<p>V primeru prejema omenjene napake je priporočljivo, da trgovec <strong>informira plačnika o razlogu napake</strong> ter ga <strong>napotijo na stran s podatki o postopku registracije</strong>. To storijo tako, da na <code>errorURL</code> strani, ki nam jo pošljejo v inicialnem klicu, <strong>prikažejo spodnji napis</strong>:</p>
+<div class="code-sample" data-title="Besedilo za prikaz na errorURL strani">
+<pre data-label="Besedilo" data-lang="text">Vnesli ste napačen kontaktni podatek (alias). Svoj alias lahko preverite v nastavitvah v aplikaciji za Flik plačila. Običajno je to telefonska številka ali e-mail.
+
+Če še nimate omogočenega Flik plačevanja, je postopek registracije opisan na sledeči povezavi:
+https://www.flik.si/#zacni-z-uporabo</pre>
+</div>
+<p>Na ta način se plačniku poda popolno informacijo o razlogu neuspešnega plačila in navodilih, če želi nakup opraviti s Flikom.</p>
+<p>Primer pri enem izmed obstoječih trgovcev:</p>
+<figure><img src="img/flik-sl/p24-2.png" alt="Primer strani z napako pri plačilu s Flikom pri trgovcu (2007 Alias does not exist)" loading="lazy"></figure>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Prehod v produkcijo uskladite z Bankartovo podporo (<a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>), pogodbena vprašanja pa s svojo banko. Vsi kontakti: <a data-to="contacts" href="flik/sl/contacts/">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

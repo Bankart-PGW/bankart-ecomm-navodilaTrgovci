@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-en-test-simulator"));})();</script>
+<title>6.2 Testing payments with the simulator – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="In the test environment, a test merchant is defined, that is used to test the configuration and if it&#x27;s backend systems for processing the Flik messages work …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-simulator/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-simulator/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="6.2 Testing payments with the simulator – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="In the test environment, a test merchant is defined, that is used to test the configuration and if it&#x27;s backend systems for processing the Flik messages work …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-simulator/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.2 Testing payments with the simulator", "description": "In the test environment, a test merchant is defined, that is used to test the configuration and if it's backend systems for processing the Flik messages work …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-simulator/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementation of Flik payment method for e-commerce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "6.2 Testing payments with the simulator", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-simulator/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/en/quickstart/">Quick start</a></li><li><a href="flik/en/what-is-flik/">1.1 What is Flik?</a></li><li><a href="flik/en/glossary/">1.2 Glossary of terms</a></li><li><a href="flik/en/main-steps/">2.1 Main steps for introducing support</a></li><li><a href="flik/en/basic-info/">2.2 Basic information</a></li><li><a href="flik/en/contacts/">2.3 Contacts and support</a></li><li><a href="flik/en/ui-access/">3.1 Access to the portal</a></li><li><a href="flik/en/test-credentials/">3.2 Data for the connecting to the Payment Gateway</a></li><li><a href="flik/en/api-calls/">4.1 Specification of API calls for Flik remote payments</a></li><li><a href="flik/en/statuses/">5.1 Statuses and payment result</a></li><li><a href="flik/en/errors/">5.2 Errors and what to do</a></li><li><a href="flik/en/test-basic-info/">6.1 Basic information</a></li><li><a href="flik/en/test-simulator/">6.2 Testing payments with the simulator</a></li><li><a href="flik/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flik/en/production/">7 Transition to production environment</a></li><li><a href="flik/en/ui-overview/">8.1 Overview of the graphical interface</a></li><li><a href="flik/en/ui-export/">8.2 Export of the list of completed transactions</a></li><li><a href="flik/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">6. Testing › Testing payments with the simulator</div>
+    <h1 id="h1">Testing payments with the simulator</h1>
+    <article class="content" id="content"><p>In the test environment, a <strong>test merchant</strong> is defined, that is used to test the configuration and if it's backend systems for processing the Flik messages work as they should. On the debtor's side, the <strong>response will be simulated</strong>.</p>
+<ul>
+  <li>For an example of payment confirmation on the debtor's side, the merchant selects "Successful payment" from the scenario.</li>
+  <li>"Canceled payment" represents the response that the system receives in the event that the debtor rejects the purchase in their application.</li>
+  <li>"Failed Payment" is a payment that has failed due to technical issues.</li>
+</ul>
+
+<p>If the merchant <strong>is granted the right by the bank</strong> to trigger "Refund" transactions (that is, the return of money to the customer's account), the additional scenarios "Successful payment for a subsequent successful refund" and "Successful payment for a subsequent unsuccessful refund" are performed, where after a successful payment the merchant subsequently initiates a refund, once with a successful outcome and the second with an unsuccessful outcome.</p>
+
+<p>The merchant checks the operation of it's system - <strong>receiving the payment result</strong> on the <code>callbackUrl</code> via test scenarios:</p>
+<ul>
+  <li><strong>Successful payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Canceled payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Failed payment</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Successful payment for subsequent successful refund</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+  <li><strong>A successful payment for a subsequent unsuccessful refund</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+</ul>
+
+<p>To use the simulator for testing purposes, the test aliases below are available.</p>
+
+<table class="alias-t">
+<caption>Test aliases for payments with redirection (simulator)</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – phone number</th><th>Scenario (you choose it in the simulator)</th></tr></thead>
+<tbody>
+<tr><td><code>redirect@bankart.flik</code></td><td><code>0038670999999</code></td><td>Successful payment<br>Canceled payment<br>Payment failed<br>Successful payment for subsequent successful refund<br>Successful payment for a subsequent unsuccessful refund</td></tr>
+</tbody>
+</table>
+<p>Send the alias in the <code>alias</code> field (in the <code>extraData</code> element).</p>
+<!--sample--><div class="code-sample" data-title="Test alias in the initial call"><pre data-label="With redirection" data-lang="json">{
+  "extraData": {
+    "alias": "redirect@bankart.flik"
+  }
+}</pre><pre data-label="Without redirection (e-mail)" data-lang="json">{
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  }
+}</pre><pre data-label="Without redirection (phone)" data-lang="json">{
+  "extraData": {
+    "alias": "0038670999000"
+  }
+}</pre></div><!--/sample-->
+<p>In the event that the initial call to the Payment Gateway <strong>does not contain an alias value</strong>, the debtor is redirected and asked to enter contact information via the form to perform the Flik payment:</p>
+
+<figure><img src="img/flik-en/p19-2.png" alt="Simulator form for entering the Flik e-mail or phone number" loading="lazy"></figure>
+
+<p>After entering the alias and it's confirmation, in the production environment, the debtor will receive a push message to confirm the online purchase (RTP) in their Flik application. The image below shows an example of a timer page.</p>
+
+<figure><img src="img/flik-en/p19-3.png" alt="Example of a timer page asking the customer to confirm the request to pay in the Flik application" loading="lazy"></figure>
+
+<div class="callout note"><p><strong>Note:</strong> In test mode there is <strong>no possibilty to perform a validation in the Flik application</strong>. For testing purposes, this timer is replaced by a <strong>page with a set of test scenarios</strong>.</p></div>
+
+<figure><img src="img/flik-en/p20-2.png" alt="Simulator page with buttons for the test scenarios" loading="lazy"></figure>
+
+<ul>
+  <li><strong>Successful payment</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed.</li>
+  <li><strong>Canceled payment</strong> – The debtor refuses the payment in their Flik application.</li>
+  <li><strong>Unsuccessful payment</strong> – Unsuccessful payment due to technical problems on the system, overdue claim.</li>
+  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call with answer about the completion of the payment <strong>within two minutes</strong>.</li>
+  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response <strong>within two minutes</strong>.</li>
+</ul>
+
+<h2 id="s-without-redirection">6.2.1 Testing payments without redirection</h2>
+
+<p>The set of aliases below is used to initiate In-Person or Out-of-Band transactions, or in the case of payments without redirecting the debtor to the alias input page in the case of an E-Commerce transactions.</p>
+
+<table class="alias-t">
+<caption>Test aliases for payments without redirection</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – phone number</th><th>Scenario</th></tr></thead>
+<tbody>
+<tr><td><code>success.debit@bankart.flik</code></td><td><code>0038670999000</code></td><td>Successful payment</td></tr>
+<tr><td><code>cancel.debit@bankart.flik</code></td><td><code>0038670999111</code></td><td>Canceled payment</td></tr>
+<tr><td><code>error.debit@bankart.flik</code></td><td><code>0038670999222</code></td><td>Failed payment</td></tr>
+<tr><td><code>success.debit_success.refund@bankart.flik</code></td><td><code>0038670999333</code></td><td>Successful payment for a subsequent successful refund</td></tr>
+<tr><td><code>success.debit_error.refund@bankart.flik</code></td><td><code>0038670999444</code></td><td>Successful payment for a subsequent unsuccessful refund</td></tr>
+<tr><td><code>success.payout@bankart.flik</code></td><td><code>0038670999555</code></td><td>Successful payout</td></tr>
+<tr><td><code>error.payout@bankart.flik</code></td><td><code>0038670999666</code></td><td>Unsuccessful payout</td></tr>
+</tbody>
+</table>
+
+<ul>
+  <li><strong>Successful payment</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed.</li>
+  <li><strong>Canceled payment</strong> – The debtor refuses the payment in their Flik application.</li>
+  <li><strong>Unsuccessful payment</strong> – Unsuccessful payment due to technical problems on the system, overdue claim.</li>
+  <li><strong>Successful payment for a subsequent successful refund</strong> – The debtor confirms the payment in their Flik application, which is then successfully executed. The refund is made by the merchant subsequently with a call in which he refers to the original transaction. The refund is successfully completed when the merchant receives a response about the success of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator's operation, expect an asynchronous call to answer about the completion of the payment <strong>within two minutes</strong>.</li>
+  <li><strong>Successful payment for a subsequent unsuccessful refund</strong> - The debtor confirms the payment in their Flik application, which is successfully executed. The merchant subsequently makes a refund attempt with a call in which he refers to the original transaction. The refund is completed unsuccessfully when the merchant receives a response about the failure of this transaction to the "callbackUrl" parameter in the Refund API call. Due to the nature of the simulator, expect an asynchronous call for a payment response <strong>within two minutes</strong>.</li>
+</ul></article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

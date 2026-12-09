@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-sl-test-simulator"));})();</script>
+<title>6.2 Testiranje plačil s simulatorjem – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="V testnem okolju je definiran testni trgovec , s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo odziv simuliran . Za primer …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-simulator/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="6.2 Testiranje plačil s simulatorjem – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="V testnem okolju je definiran testni trgovec , s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo odziv simuliran . Za primer …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.2 Testiranje plačil s simulatorjem", "description": "V testnem okolju je definiran testni trgovec , s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo odziv simuliran . Za primer …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementacija Flik plačilne metode na spletu", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "6.2 Testiranje plačil s simulatorjem", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-simulator/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/sl/quickstart/">Hiter začetek</a></li><li><a href="flik/sl/what-is-flik/">1.1 Kaj je Flik?</a></li><li><a href="flik/sl/glossary/">1.2 Slovar pojmov</a></li><li><a href="flik/sl/main-steps/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="flik/sl/basic-info/">2.2 Osnovne informacije</a></li><li><a href="flik/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="flik/sl/ui-access/">3.1 Dostop do portala</a></li><li><a href="flik/sl/test-credentials/">3.2 Prevzem podatkov za povezavo s Payment Gatewayom</a></li><li><a href="flik/sl/api-calls/">4.1 Kako izgledajo klici med sistemi?</a></li><li><a href="flik/sl/statuses/">5.1 Statusi in rezultat plačila</a></li><li><a href="flik/sl/errors/">5.2 Napake in ukrepanje</a></li><li><a href="flik/sl/test-basic-info/">6.1 Osnovne informacije</a></li><li><a href="flik/sl/test-simulator/">6.2 Testiranje plačil s simulatorjem</a></li><li><a href="flik/sl/test-scenarios/">6.3 Testni scenariji</a></li><li><a href="flik/sl/production/">7 Prehod v produkcijsko okolje</a></li><li><a href="flik/sl/ui-overview/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="flik/sl/ui-export/">8.2 Izvoz seznama izvedenih transakcij</a></li><li><a href="flik/sl/changelog/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">6. Testiranje › Testiranje plačil s simulatorjem</div>
+    <h1 id="h1">Testiranje plačil s simulatorjem</h1>
+    <article class="content" id="content"><p>V testnem okolju je definiran <strong>testni trgovec</strong>, s katerim trgovec preveri delovanje svojega sistema. Na plačnikovi strani bo <strong>odziv simuliran</strong>.</p>
+<ul>
+<li>Za primer potrditve plačila na strani plačnika trgovec iz scenarija izbere »<strong>Uspešno plačilo</strong>«.</li>
+<li>»<strong>Preklicano plačilo</strong>« predstavlja odgovor, ki ga sistem prejme v primeru, ko plačnik v svoji aplikaciji nakup zavrne.</li>
+<li>»<strong>Neuspešno plačilo</strong>« je neuspešno plačilo zaradi tehničnih težav.</li>
+</ul>
+<p>Če ima trgovec s strani banke dodeljeno pravico do proženja »Refund« transakcij (to je vračilo denarja na strankin račun), se izvede še dodatna scenarija »<strong>Uspešno plačilo za naknadno uspešno vračilo</strong>« in »<strong>Uspešno plačilo za naknadno neuspešno vračilo</strong>« kjer po uspešnem plačilu trgovec naknadno sproži še vračilo denarja enkrat z uspešnim drugič z neuspešnim izzidom.</p>
+<p>Trgovec preveri delovanje svojega sistema – <strong>prejemanje rezultata plačil</strong> na <em>callbackUrl</em> preko testnih scenarijev:</p>
+<ul>
+  <li><strong>Uspešno plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Preklicano plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Neuspešno plačilo</strong> (E-Commerce, In-Person, Out-of-Band)</li>
+  <li><strong>Uspešno plačilo za naknadno uspešno vračilo</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+  <li><strong>Uspešno plačilo za naknadno neuspešno vračilo</strong> (E-Commerce, In-Person, Out-of-Band, Refund)</li>
+</ul>
+<p>Za uporabo simulatorja za potrebe testiranja so na voljo spodnji testni aliasi.</p>
+<table class="alias-t">
+<caption>Testni aliasi za plačila s preusmeritvijo (simulator)</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – telefonska številka</th><th>Scenarij (izberete ga na simulatorju)</th></tr></thead>
+<tbody>
+<tr><td><code>redirect@bankart.flik</code></td><td><code>0038670999999</code></td><td>Uspešno plačilo<br>Preklicano plačilo<br>Neuspešno plačilo<br>Uspešno plačilo za naknadno uspešno vračilo<br>Uspešno plačilo za naknadno neuspešno vračilo</td></tr>
+</tbody>
+</table>
+<p>Alias pošljete v polju <code>alias</code> (v elementu <code>extraData</code>).</p>
+<!--sample--><div class="code-sample" data-title="Testni alias v inicialnem klicu"><pre data-label="S preusmeritvijo" data-lang="json">{
+  "extraData": {
+    "alias": "redirect@bankart.flik"
+  }
+}</pre><pre data-label="Brez preusmeritve (e-mail)" data-lang="json">{
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  }
+}</pre><pre data-label="Brez preusmeritve (telefon)" data-lang="json">{
+  "extraData": {
+    "alias": "0038670999000"
+  }
+}</pre></div><!--/sample-->
+<p>V primeru, da inicialni klic na Payment Gateway ne vsebuje alias vrednosti, je plačnik preusmerjen in preko forme pozvan k vnosu kontaktnega podatka za izvedbo Flik plačila:</p>
+<figure><img src="img/flik-sl/p19-2.png" alt="Simulator: vnosna maska za Flik e-mail ali telefonsko številko" loading="lazy"></figure>
+<p>Po vnosu aliasa in potrditvi bo v produkcijskem okolju plačnik v svojo Flik aplikacijo prejel potisno sporočilo za potrditev spletnega nakupa (RTP). Spodnja slika prikazuje primer strani z odštevalnikom časa.</p>
+<figure><img src="img/flik-sl/p19-3.png" alt="Stran z odštevalnikom časa za potrditev zahtevka za plačilo" loading="lazy"></figure>
+<p>Za potrebe testiranja se ta odštevalnik nadomesti s stranjo z naborom testnih scenarijev, saj <strong>v testnem načinu ni možnega potrjevanja v aplikaciji</strong>.</p>
+<figure><img src="img/flik-sl/p20-2.png" alt="Simulator: stran z gumbi za izbiro testnega scenarija" loading="lazy"></figure>
+<ul>
+  <li><strong>Uspešno plačilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede.</li>
+  <li><strong>Preklicano plačilo</strong> – Plačnik zavrne plačilo v svoji Flik aplikaciji.</li>
+  <li><strong>Neuspešno plačilo</strong> – Neuspešno plačilo, ki je posledica tehničnih težav na sistemu, zapadli zahtevek.</li>
+  <li><strong>Uspešno plačilo za naknadno uspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede. Vračilo izvede trgovec naknadno s klicem v katerem se sklicuje na originalno transakcijo. Vračilo je uspešno zaključeno, ko na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o uspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o zaključku plačilu pričakujte v roku dveh minut.</li>
+  <li><strong>Uspešno plačilo za naknadno neuspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se uspešno izvede. Poskus vračila izvede trgovec naknadno s klicem v katerem se sklicuje na originalno transakcijo. Vračilo je neuspešno zaključeno, ko na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o neuspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o plačilu pričakujte v roku dveh minut.</li>
+</ul>
+
+<h2 id="s-without-redirection">6.2.1 Testiranje plačil brez preusmeritve</h2>
+<p>Spodnji nabor aliasov se uporabi za iniciiranje tipa In-Person oziroma Out-of-Band transakcij ali v primeru poteka plačil brez preusmeritve plačnika na stran z odštevalnikom v primeru spletnega nakupa tipa E-Commerce.</p>
+<table class="alias-t">
+<caption>Testni aliasi za plačila brez preusmeritve</caption><colgroup><col style="width:44%"><col style="width:24%"><col style="width:32%"></colgroup><thead><tr><th>Alias – e-mail</th><th>Alias – telefonska številka</th><th>Scenarij</th></tr></thead>
+<tbody>
+<tr><td><code>success.debit@bankart.flik</code></td><td><code>0038670999000</code></td><td>Uspešno plačilo</td></tr>
+<tr><td><code>cancel.debit@bankart.flik</code></td><td><code>0038670999111</code></td><td>Preklicano plačilo</td></tr>
+<tr><td><code>error.debit@bankart.flik</code></td><td><code>0038670999222</code></td><td>Neuspešno plačilo</td></tr>
+<tr><td><code>success.debit_success.refund@bankart.flik</code></td><td><code>0038670999333</code></td><td>Uspešno plačilo za naknadno uspešno vračilo</td></tr>
+<tr><td><code>success.debit_error.refund@bankart.flik</code></td><td><code>0038670999444</code></td><td>Uspešno plačilo za naknadno neuspešno vračilo</td></tr>
+<tr><td><code>success.payout@bankart.flik</code></td><td><code>0038670999555</code></td><td>Uspešno izplačilo</td></tr>
+<tr><td><code>error.payout@bankart.flik</code></td><td><code>0038670999666</code></td><td>Neuspešno izplačilo</td></tr>
+</tbody>
+</table>
+<ul>
+  <li><strong>Uspešno plačilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede.</li>
+  <li><strong>Preklicano plačilo</strong> – Plačnik zavrne plačilo v svoji Flik aplikaciji.</li>
+  <li><strong>Neuspešno plačilo</strong> – Neuspešno plačilo, ki je posledica tehničnih težav na sistemu.</li>
+  <li><strong>Uspešno plačilo za naknadno uspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede. Vračilo izvede trgovec naknadno s sklicem v katerem se sklicuje na originalno transakcijo. Vračilo je uspešno. Na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o uspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o zaključku plačilu pričakujte v roku dveh minut.</li>
+  <li><strong>Uspešno plačilo za naknadno neuspešno vračilo</strong> – Plačnik potrdi plačilo v svoji Flik aplikaciji, ki se potem uspešno izvede. Poskus vračila izvede trgovec naknadno s sklicem v katerem se sklicuje na originalno transakcijo. Vračilo je neuspešno. Na parameter »<code>callbackUrl</code>« v API klicu za vračilo (Refund) trgovec prejme odgovor o uspešnosti te transakcije. Zaradi narave delovanja simulatorja asinhron klic za odgovor o plačilu pričakujte v roku dveh minut.</li>
+  <li><strong>Uspešno izplačilo:</strong> Trgovec je preko aliasa uspešno nakazal denar na račun stranke</li>
+  <li><strong>Neuspešno izplačilo:</strong> Trgovec preko aliasa ni uspešno nakazal denarja na račun stranke.</li>
+</ul></article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

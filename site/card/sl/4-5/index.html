@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-sl-4-5"));})();</script>
+<title>6.4 Testiranje xPays plačilnih metod – Kartična plačila | Bankart Payment Gateway</title>
+<meta name="description" content="V primeru plačilnih metod xPays (npr. Apple Pay, Google Pay in C2P) bo v fazi testiranja potrebno izvesti nekaj dodatnih korakov . 6.4.1 Testiranje Google …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-5/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="6.4 Testiranje xPays plačilnih metod – Kartična plačila | Bankart Payment Gateway">
+<meta property="og:description" content="V primeru plačilnih metod xPays (npr. Apple Pay, Google Pay in C2P) bo v fazi testiranja potrebno izvesti nekaj dodatnih korakov . 6.4.1 Testiranje Google …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.4 Testiranje xPays plačilnih metod", "description": "V primeru plačilnih metod xPays (npr. Apple Pay, Google Pay in C2P) bo v fazi testiranja potrebno izvesti nekaj dodatnih korakov . 6.4.1 Testiranje Google …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Kartična plačila", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "6.4 Testiranje xPays plačilnih metod", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Kartična plačila</div><ul><li><a href="card/sl/quickstart/">Hiter začetek</a></li><li><a href="card/sl/2-1/">1.1 Potek spletne transakcije</a></li><li><a href="card/sl/1/">1.2 Slovar</a></li><li><a href="card/sl/3-1/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a></li><li><a href="card/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="card/sl/5-1/">3.1 Dostop do portala</a></li><li><a href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo s Payment Gateway-om</a></li><li><a href="card/sl/3-3/">4.1 Podpora procesiranju transakcij na strani trgovca</a></li><li><a href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a></li><li><a href="card/sl/3-5/">4.3 Tipi podprtih transakcij na Payment Gateway-u</a></li><li><a href="card/sl/3-6/">4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/sl/3-7/">4.5 Podpora spletnemu plačevanju na obroke</a></li><li><a href="card/sl/statuses/">5.1 Statusi transakcij in obvestila (callback)</a></li><li><a href="card/sl/4-7/">5.2 Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom</a></li><li><a href="card/sl/4-1/">6.1 Osnovne informacije</a></li><li><a href="card/sl/4-3/">6.2 Testne kartice</a></li><li><a href="card/sl/4-4/">6.3 Testiranje s simulacijskim konektorjem</a></li><li><a href="card/sl/4-5/">6.4 Testiranje xPays plačilnih metod</a></li><li><a href="card/sl/test-scenarios/">6.5 Testni scenariji</a></li><li><a href="card/sl/4-6/">7 Prehod v produkcijsko okolje</a></li><li><a href="card/sl/5-2/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="card/sl/6-1/">9.1 Opis storitve Pay by Link</a></li><li><a href="card/sl/6-2/">9.2 Prednost storitve Pay by Link</a></li><li><a href="card/sl/6-3/">9.3 Shema delovanja poteka storitve Pay by Link</a></li><li><a href="card/sl/6-4/">9.4 Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala</a></li><li><a href="card/sl/6-5/">9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link</a></li><li><a href="card/sl/7-1/">10.1 Obvezni in neobvezni parametri v PBL API klicu</a></li><li><a href="card/sl/7-2/">10.2 Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije</a></li><li><a href="card/sl/7-3/">10.3 Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije</a></li><li><a href="card/sl/7-4/">10.4 Pošiljanje povezave kupcu</a></li><li><a href="card/sl/7-5/">10.5 Status uspešnih, neuspešnih in preklicanih transakcij</a></li><li><a href="card/sl/7-6/">10.6 Spremljanje statusa plačila preko Callback URL</a></li><li><a href="card/sl/8/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">6. Testiranje › Testiranje xPays plačilnih metod</div>
+    <h1 id="h1">Testiranje xPays plačilnih metod</h1>
+    <article class="content" id="content"><p>V primeru plačilnih metod xPays (npr. Apple Pay, Google Pay in C2P) bo v fazi testiranja potrebno izvesti <strong>nekaj dodatnih korakov</strong>.</p>
+
+<h2 id="s-4-5-1">6.4.1 Testiranje Google Pay in Apple Pay</h2><!--logo--><div class="brandrow"><img class="brand googlepay" src="assets/brands/googlepay.png" alt="Google Pay" style="height:36px"><img class="brand applepay" src="assets/brands/applepay.png" alt="Apple Pay" style="height:36px"></div><!--/logo-->
+<p>V primeru, ko trgovec uporablja integracijo preko Bankartove HPP strani, bodo gumbi za plačilne metode (oz. gumb za tisto metodo, ki jo trgovec podpira) <strong>že vključeni v simulacijski konektor</strong>. Trgovec bo moral le klikniti na gumba za Google Pay in/ali Apple Pay, izbrati kartico ter preveriti, ali integracija deluje pravilno.</p>
+<p>V primeru HPP integracije dodatno testiranje <strong>načeloma ni potrebno</strong>, potrebno pa je <strong>dodatno testiranje integracije v primeru integracije z ločenimi plačilnimi terminali</strong>.</p>
+<p>Pri Google Pay se testne kartice prikažejo samodejno, njihova menjava pa je možna s klikom na trenutno izbrano kartico. Nato trgovec zaključi transakcijo s klikom na gumb »Plačaj«.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Za uspešno testiranje mora biti <strong>rezultat transakcije uspešen</strong>. V skladu s smernicami Googla in Appla, mora biti <strong>pravilno tudi prikazan ekran z rezultatom transakcije</strong>. Torej, da je v primeru uspešne transakcije, na ekranu omenjeno, da je bilo plačilo izvedeno z Google ali Apple Pay.</p></div>
+<p>Če želi trgovec prikazati Google Pay gumb v iFrameu na svoji spletni trgovini, je potrebno <strong>preveriti pravilnost prikaza gumba</strong> in nato iti čez <strong>celotno uporabniško izkušnja plačevanja</strong>.</p>
+<figure><img src="img/card-sl/p38-1.png" alt="Google Pay pojavno okno z označeno izbiro testne kartice" loading="lazy"><figcaption>Slika 36: Prikaz možnosti izbire testnih kartic pri GPay (označeno z rumeno)</figcaption></figure>
+<p>Pri Apple Pay pa je postopek <strong>nekoliko bolj zapleten</strong>. Priporočeno je testiranje na <strong>starejših iPhonih ali na Apple napravah, ki niso v redni uporabi</strong>, je potrebno vpisati se z <strong>namenskim testnim Apple ID-jem</strong>, ki je namenjen izključno dodajanju testnih kartic v Apple Wallet in preizkušanju Apple Pay funkcionalnosti na spletu.</p>
+<p>V tem primeru <strong>mora trgovec kontaktirati Bankartov Customer Support</strong> (najbolje kar z odgovorom na prejeti e-mail) in izraziti željo po testiranju Apple Pay integracije. Bankart bo dodal trgovčev testni e-mail naslov med testne uporabnike.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Poslan e-mail naslov <strong>ne sme biti povezan z nobenim obstoječim Apple ID računom</strong>, saj v nasprotnem primeru testni uporabnik ne bo uspešno kreiran na Applovi strani.</p></div>
+<p>Za ta namen priporočamo uporabo e-mail naslova, ki že obstaja, a ni vezan na Apple ID (npr. službeni e-mail zaposlenega) ali pa ustvaritev novega začasnega e-maila, namenjenega izključno testiranju Apple Pay integracije.</p>
+<p>Ko trgovec prejme povratno informacijo od Bankarta, da je bil njegov račun uspešno dodan med testne uporabnike, se mora <strong>z navedenim Apple ID-jem prijaviti</strong> na eno od Apple naprav (iPhone, iPad ali Mac).</p>
+<p>Nato je potrebno v aplikacijo Apple Wallet <strong>dodati dve testni kartici – eno Mastercard in eno Visa</strong>. Podatki do teh testnih kartic so na voljo na naslednji povezavi: <a href="https://developer.apple.com/apple-pay/sandbox-testing/" target="_blank" rel="noopener">https://developer.apple.com/apple-pay/sandbox-testing/</a> .</p>
+<div class="apcards"></div>
+<div class="callout note"><p><strong>Nasvet:</strong> testni kartici je <strong>najbolje dodati prek iPhona</strong> – v aplikaciji <strong>Wallet</strong> (na iPhonu, prijavljenem s testnim Apple ID-jem) tapnite <strong>+</strong> → <strong>Debit or Credit Card</strong> → <strong>Add a Different Card</strong> → <strong>Enter Card Details Manually</strong> in ročno vnesite podatke testne kartice. Postopek je prikazan na spodnjih slikah.</p></div>
+<p>Spodaj so prikazani koraki za dodajanje testne kartice v aplikacijo Apple Wallet.</p>
+<figure><img src="img/card-sl/p39-2.png" alt="Apple Wallet: Add to Wallet, izbira Debit or Credit Card" loading="lazy"><img src="img/card-sl/p39-1.png" alt="Apple Wallet: seznam izdajateljev, izbira Add a Different Card" loading="lazy"><img src="img/card-sl/p39-3.png" alt="Apple Wallet: Add Card, izbira Enter Card Details Manually" loading="lazy"><img src="img/card-sl/p39-4.png" alt="Apple Wallet: vnos podatkov kartice (Card Details)" loading="lazy"><figcaption>Slika 37: Prikaz vnosa testne kartice v Apple Wallet</figcaption></figure>
+<p>Ko je testna kartica uspešno dodana v Apple Wallet, je potrebno na Apple napravi (iPhone, iPad ali Mac) odpreti ali poslati povezavo do testne transakcije. Po kliku na gumb Apple Pay se – v primeru pravilno dodane kartice – prikaže spodnji zaslon.</p>
+<p>Nakup se nato potrdi z <strong>dvojnim pritiskom na gumb za vklop/izklop</strong> naprave.</p>
+<figure><img src="img/card-sl/p40-1.png" alt="Apple Pay zaslon za potrditev plačila na iPhonu" loading="lazy"><figcaption>Slika 38: Ekran za potrditev plačila na iPhonu</figcaption></figure>
+<p>Ko je delovanje uspešno testirano na Apple napravi, je potrebno izvesti še <strong>testiranje na napravah, ki niso Applove</strong> (npr. Windows računalnik ali Android naprava). V tem primeru se na zaslonu prikaže QR koda, ki jo je treba skenirati z iPhonom.</p>
+<p>Po skeniranju kupec nadaljuje in zaključi nakup neposredno na svoji Apple napravi.</p>
+<figure><img src="img/card-sl/p40-2.png" alt="Applova QR koda za plačilo z Apple Pay v brskalniku, ki ni Safari" loading="lazy"><figcaption>Slika 39: Applova QR koda, ki omogoča plačilo z Apple Pay v brskalnikih, ki niso Safari</figcaption></figure>
+<p>Ko so testi uspešno zaključeni <strong>mora trgovec javiti Bankartovemu Customer Supportu</strong>, ki Apple in Google Pay terminal <strong>vklopi v produkciji</strong>.</p>
+
+<h2 id="s-4-5-2">6.4.2 Testiranje C2P plačilne metode</h2>
+<p>Ker je trenutno C2P možno uporabljati <strong>samo na Bankartovi HPP vnosni maski</strong>, tu za uporabo <strong>ni potrebno opravljati posebnih testov integracije</strong>, vezanih na C2P, ampak samo splošne za integracijo API klicev.</p></article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-en-api-calls"));})();</script>
+<title>4.1 Specification of API calls for Flik remote payments – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="Creates a Flik payment. With an alias in extraData the customer receives a push notification; without it you redirect them to the alias entry page. POST …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/api-calls/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/api-calls/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.1 Specification of API calls for Flik remote payments – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="Creates a Flik payment. With an alias in extraData the customer receives a push notification; without it you redirect them to the alias entry page. POST …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/api-calls/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.1 Specification of API calls for Flik remote payments", "description": "Creates a Flik payment. With an alias in extraData the customer receives a push notification; without it you redirect them to the alias entry page. POST …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/api-calls/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementation of Flik payment method for e-commerce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.1 Specification of API calls for Flik remote payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/api-calls/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/en/quickstart/">Quick start</a></li><li><a href="flik/en/what-is-flik/">1.1 What is Flik?</a></li><li><a href="flik/en/glossary/">1.2 Glossary of terms</a></li><li><a href="flik/en/main-steps/">2.1 Main steps for introducing support</a></li><li><a href="flik/en/basic-info/">2.2 Basic information</a></li><li><a href="flik/en/contacts/">2.3 Contacts and support</a></li><li><a href="flik/en/ui-access/">3.1 Access to the portal</a></li><li><a href="flik/en/test-credentials/">3.2 Data for the connecting to the Payment Gateway</a></li><li><a href="flik/en/api-calls/">4.1 Specification of API calls for Flik remote payments</a></li><li><a href="flik/en/statuses/">5.1 Statuses and payment result</a></li><li><a href="flik/en/errors/">5.2 Errors and what to do</a></li><li><a href="flik/en/test-basic-info/">6.1 Basic information</a></li><li><a href="flik/en/test-simulator/">6.2 Testing payments with the simulator</a></li><li><a href="flik/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flik/en/production/">7 Transition to production environment</a></li><li><a href="flik/en/ui-overview/">8.1 Overview of the graphical interface</a></li><li><a href="flik/en/ui-export/">8.2 Export of the list of completed transactions</a></li><li><a href="flik/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Technical integration › Specification of API calls for Flik remote payments</div>
+    <h1 id="h1">Specification of API calls for Flik remote payments</h1>
+    <article class="content" id="content"><!--api--><div class="apicard"><p class="api-desc">Creates a Flik payment. With an alias in <code>extraData</code> the customer receives a push notification; without it you redirect them to the alias entry page.</p><div class="ep"><span class="m post">POST</span><code>https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</code><button type="button" class="cp" data-copy="https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit">Copy</button></div><div class="facts"><span>Authentication: <b>API username and password (Basic)</b></span><span>Signature: <b>Shared Secret</b></span><span>Format: <b>JSON</b></span><span>Environment: <b>simulation and production connector</b></span></div><p class="api-h">Responses and result</p><div class="resp"><div><span class="code c2">REDIRECT</span><span>Redirect the customer to the <code>redirectUrl</code> – <a data-to="api-calls" data-anchor="s-redirect-response" href="flik/en/api-calls/">4.1.2</a></span></div><div><span class="code c2">PENDING</span><span>The request was sent to the alias; the customer confirms it in the app – <a data-to="api-calls" data-anchor="s-no-redirect-response" href="flik/en/api-calls/">4.1.3</a></span></div><div><span class="code c2">callback</span><span>Payment result on the <code>callbackUrl</code> – <a data-to="api-calls" data-anchor="s-payment-result" href="flik/en/api-calls/">4.1.4</a></span></div></div><div class="code-sample" data-title="Example call: debit (Flik)"><pre data-label="cURL" data-lang="bash"># Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "message to the customer",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "message to the customer",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+const body = {
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "message to the customer",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+String body = """
+  {
+    "merchantTransactionId": "flik-0001",
+    "amount": "11.11",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "description": "message to the customer",
+    "extraData": {
+      "alias": "success.debit@bankart.flik"
+    },
+    "customer": {
+      "ipAddress": "46.123.232.123"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Compute the call signature (Date and X-Signature headers) with the Shared Secret as described in the API v3 documentation – see 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "message to the customer",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>The following pages show some API messages that outline the operation of the system and contain guidelines for the technical connection to the Bankart Payment Gateway. In general, we distinguish between two basic courses:</p>
+<ul>
+  <li>If the merchant <strong>has the debtor's alias</strong>, the API call is made <strong>without redirection</strong>. Immediately after making the call, the debtor will receive a Request to pay in the Flik application.</li>
+  <li>If the merchant <strong>does not have the debtor's contact information or alias</strong>, an API call is made <strong>with redirection</strong>. After making the call, the customer will be redirected to a page where he would enter his contact information or alias, after which he will receive a Request to pay in his Flik application. The merchant can also implement the page for entering contact information in his website.</li>
+</ul>
+
+<h2 id="s-initial-api-call">4.1.1 Initial API call</h2>
+
+<p>The Flik request to pay uses an API call for a <strong>DEBIT transaction</strong>, which must be sent to the correct address: <code>https://gateway.bankart.si/api/v3/transaction/<strong>api-key</strong>/debit</code> (<em>You can get the API Key as part of the access data for connecting to Bankart Payment Gateway</em>)</p>
+
+<p>Example of the content of the call to the gateway:</p>
+
+<div class="code-sample" data-title="Initial API call – request">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/api-key/debit</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://merchants.address.si/success",
+  "errorUrl": "https://merchants.address.si/error",
+  "cancelUrl": "https://merchants.address.si/cancel",
+  "callbackUrl": "https://merchants.address.si/callback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "0038641147148",
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}</pre>
+</div>
+
+<p>Content instructions for providing key data for the execution of the transaction:</p>
+
+<table>
+  <thead>
+    <tr><th>Field name</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>Unique transaction ID assigned by merchant.<br>If the transaction ID is not unique, the gateway <strong>will reject the transaction</strong>.</td></tr>
+    <tr><td><code>amount</code></td><td>In the amount use a <strong>decimal point</strong> and a <strong>maximum of two decimal places</strong>.</td></tr>
+    <tr><td><code>currency</code></td><td><strong>The currency should always be EUR!</strong></td></tr>
+    <tr><td><code>Success/error/cancelUrl</code></td><td>URL Addresses for redirecting the customer back to your online store after the purchase on Bankart's site ends.</td></tr>
+    <tr><td><code>callbackUrl</code></td><td>You receive the result of the payment to this address.</td></tr>
+    <tr><td><code>description</code></td><td>In this field, you write a message that will be displayed to the customer in the Flik payment application. This message will also be <strong>visible as a transaction description in bank statements</strong>.</td></tr>
+    <tr><td><code>extradata: alias</code></td><td>In the extraData element, add the user's contact information (alias) for Flik (GSM or e-mail). <strong>If the data is not sent by the merchant when initiating the transaction, the Payment Gateway retrieves it by displaying a dynamic entry page to the customer - a common approach.</strong></td></tr>
+    <tr><td><code>customer: ipAddress</code></td><td>In this field the <strong>IP address of the user</strong> who confirmed the purchase <strong>must be provided</strong>.<br>The data is used for security purposes to prevent fraud.</td></tr>
+    <tr><td><code>Language</code></td><td>Value: <code>sl</code> (static)</td></tr>
+  </tbody>
+</table>
+
+<p>For URL addresses, <em>query strings</em> can also be used. Example:</p>
+<ul>
+  <li>successUrl: <code>https://merchants.address.si/redirect?status=success&amp;transactionId=1234</code></li>
+  <li>errorUrl: <code>https://merchants.address.si/redirect?status=error&amp;transactionId=1234</code></li>
+  <li>cancelUrl: <code>https://merchants.address.si/redirect?status=cancel&amp;transactionId=1234</code></li>
+  <li>CallbackUrl: <code>https://merchants.address.si/callback?transactionId=1234</code></li>
+</ul>
+
+<p><strong>Depending on the agreement between the merchant and the bank</strong>, Bankart can enable sending of the following additional parameters in the <code>extraData</code> set:</p>
+
+<table>
+  <thead>
+    <tr><th>Title</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>enableWaitingScreen</code></td><td>Value: yes/no determines the mode of operation, with or without redirection.<br>Redirection of the customer is the default mode of operation <strong>only for e-commerce transactions</strong>.</td></tr>
+    <tr><td><code>merchantMID</code></td><td>Merchants with multiple branches/stores or pick-up locations can set the same code as they use for card payments.</td></tr>
+    <tr><td><code>merchantTerminalId</code></td><td>Merchants who will be using the in-person mode can set up a terminal ID to make it easier to pair a payment with a specific registry.</td></tr>
+    <tr><td><code>ultimateCreditorName</code></td><td>The name of the point of sale, which is displayed to the customer in the application.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s-redirect-response">4.1.2 API call response – customer redirection</h2>
+
+<p>This is the <strong>default way the online store works</strong> - the merchant receives an URL address as an answer to the initial API call to where he redirects customer.</p>
+
+<p>An example of a customer redirect response to the initial merchant API call:</p>
+
+<div class="code-sample" data-title="API call response – customer redirection">
+<pre data-label="Response" data-lang="json">{
+  "success": true,
+  "uuid": "c5b92e902dc9e4b0edea",
+  "purchaseId": "20210413-c5b92e902dc9e4b0edea",
+  "returnType": "REDIRECT",
+  "redirectUrl": "https:\/\/bankart.paymentsandbox.cloud\/redirect\/c5b92e902dc9e4b0edea\/N2JkZThiNWM2N2ViZTMxxxxxxxxxxxxxxxxxxxxxxxxxxxx2ODZiMTIyMGEyMjM3NjA2NGEwM2M2MGQzM2M1Mzc5Zjc2NjNmMjYxYWRjOGU4Y2ZiZDEyYzhiNDNlNzRjM2ZmMjQ=",
+  "paymentMethod": "FlikPayments",
+  "extraData": {
+    "expiresDateTime": "2021-04-13 11:35:07",
+    "adapterReferenceId": "PGTASI20IT5100410416121751elbN05"
+  }
+}</pre>
+</div>
+
+<p>An explanation of the meaning of individual fields is given in the table, which is located after both examples of results.</p>
+
+<p>Redirection of the customer to the provided <code>redirectUrl</code> can be done as a <strong>full page redirect</strong> or you can display the page in an <strong>iFrame element</strong>. If the alias is not provided in the API call, the customer will be shown an input mask where he will be asked to enter the alias or contact information for Flik as shown in the image below.</p>
+
+<figure><img src="img/flik-en/p10-2.png" alt="Bankart Payment Gateway input mask for entering the Flik e-mail or phone number" loading="lazy"><figcaption>Picture 1: An example of a mask for entering contact data</figcaption></figure>
+
+<p>After providing the contact information (in the merchant's API call or via the Payment Gateway input mask), the customer is asked to confirm (or reject) the request to pay in the Flik application via the information page on the web store. The Payment Gateway shows the customer a window with a timer (<em>picture on the right</em>).</p>
+
+<figure><img src="img/flik-en/p10-3.png" alt="Payment Gateway information page with a countdown timer asking the customer to confirm the request to pay in the Flik application" loading="lazy"></figure>
+
+<p>Once the customer confirms or declines the request to pay, they will be redirected back to the merchant's site. The URL addresses for redirection are defined in the initial API call:</p>
+<ul>
+  <li><code>successUrl</code> – the customer confirmed the request to pay and the payment was successfully made</li>
+  <li><code>cancelUrl</code> – the customer rejected the request to pay</li>
+  <li><code>errorUrl</code> – an error occurred when making the payment (technical error, insufficient funds for payment, ...)</li>
+</ul>
+
+<figure><img src="img/flik-en/p11-2.png" alt="Expired countdown timer: the time for confirmation has expired and the system is checking the payment status" loading="lazy"></figure>
+
+<p>In the event that the customer does not confirm the payment, or the Payment Gateway does not receive a result on the payment status, the Payment Gateway will try to obtain the information again after the expiration of the validity of the request to pay and send the request again after <strong>at least 45 seconds</strong> have passed. During this time, the customer's display is refreshed with a new countdown timer.</p>
+
+<div class="callout note"><p><strong>Note:</strong> This applies <strong>only in the case of <em>e-commerce</em> transaction type</strong>.</p></div>
+
+<p>In the case of in-person and oob transactions, the <strong>countdown timer is not displayed</strong> due to the payment method or due to the long validity period of the request. At the last one, only a screen is displayed where you can see the payment amount and until when the request is valid.</p>
+
+<h2 id="s-no-redirect-response">4.1.3 API call response - without redirection</h2>
+
+<p>This is the default mode of operation of the <strong>In-Person and Out-of-Band (oob)</strong> point of sale - the merchant receives <strong>status "PENDING"</strong> on the initial API call.</p>
+
+<p>Example of a response to the merchant's initial API call:</p>
+
+<div class="code-sample" data-title="API call response – without redirection">
+<pre data-label="Response" data-lang="json">{
+  "success": true,
+  "uuid": " c5b92e902dc9e4b0edea",
+  "purchaseId": "20210413-c5b92e902dc9e4b0edea",
+  "returnType": "PENDING",
+  "paymentMethod": "FlikPayments",
+  "extraData": {
+    "expiresDateTime": "2021-04-13 11:35:07",
+    "adapterReferenceId": "PGTASI20IT5100410416121751elbN05"
+  }
+}</pre>
+</div>
+
+<p>The result of the payment is returned to the <code>callbackUrl</code> that was specified in the initial API call. An example of the API call for the payment result is shown below.</p>
+
+<p>The table below contains explanation of individual fields that are included in API response messages.</p>
+
+<table>
+  <thead>
+    <tr><th>Field Name</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>success</code></td><td>Result of the API call result.</td></tr>
+    <tr><td><code>uuid</code></td><td>An unique transaction ID that is generated on the Bankart Payment Gateway. This information can be used to search for a specific transaction on the PG user interface.</td></tr>
+    <tr><td><code>purchaseId</code></td><td>An ID that is generated in the backend systems and also includes the date.</td></tr>
+    <tr><td><code>returnType</code></td><td>The field tells what type of call it is - with or without redirection forwarding.</td></tr>
+    <tr><td><code>redirectUrl</code></td><td><strong>Only in the case of a redirect transaction</strong>, this field is filled with the URL address where the merchant redirects the customer to enter the alias.</td></tr>
+    <tr><td><code>paymentMethod</code></td><td>The field tells us that it is a payment with the Flik payment method.</td></tr>
+    <tr><td><code>extradata: expiresDateTime</code></td><td>It is informative. After the transaction, the system sends the result to the merchant's system, or after the expiration, it reports a failed transaction to the callbackUrl that you provided in the initial API call.</td></tr>
+    <tr><td><code>extradata: adapterReferenceId</code></td><td>A unique transaction ID that is sent across all backend systems.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s-payment-result">4.1.4 Payment result</h2>
+
+<p>The result of the payment is received at the <code>callbackUrl</code> which was provided by the merchant in the initial API call:</p>
+
+<div class="code-sample" data-title="Payment result – callback">
+<pre data-label="Callback" data-lang="json">{
+  "result": "OK",
+  "uuid": " c5b92e902dc9e4b0edea",
+  "merchantTransactionId": " Flik-20210413133336-d3898",
+  "purchaseId": "20210413-c5b92e902dc9e4b0edea",
+  "transactionType": "DEBIT",
+  "paymentMethod": "FlikPayments",
+  "amount": "11.11",
+  "currency": "EUR",
+  "extraData": {
+    "adapterReferenceId": " PGTASI20IT5100410416121751elbN05"
+  }
+}</pre>
+</div>
+
+<p>The Gateway will make the first attempt to send a response to the callback address <strong>before redirecting the customer</strong> to the merchant's page (success/error/cancelUrl). In case of unsuccessful confirmation of the result, the Gateway will <strong>periodically resend the payment status</strong> to the callback address.</p>
+
+<p>The response can be combined with the request based on:</p>
+<ul>
+  <li><strong><code>merchantTransactionID</code></strong> – provided by the merchant in the initial API call</li>
+  <li><strong><code>uuid</code></strong> – unique ID that the gateway provides in response to the initial API call</li>
+</ul>
+
+<div class="callout note">
+  <p><em>NOTE</em></p>
+  <p><strong>Query for transaction status</strong>: Based on the values above, a manual query can be made using the status call (Status API call): <a href="https://gateway.bankart.si/documentation/apiv3#status-request" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3#status-request</a>.</p>
+</div>
+
+<div class="callout note">
+  <p><em>NOTE</em></p>
+  <p><strong>Tips for integrating the countdown timer:</strong> The countdown timer can be displayed in a modal window, and the redirect address simply returns a page with javascript code that will forward the result to the main page: <a href="https://javascript.info/cross-window-communication" target="_blank" rel="noopener">https://javascript.info/cross-window-communication</a></p>
+  <p>It is also possible to display an intermediate page in the success/cancel/errorUrl addresses passed for redirection, which redirects the entire page to the actual success/cancel/error display: <code>window.top.location.href = "https://address.merchant.si/success/cancel/error"</code>.</p>
+</div>
+
+<h2 id="s-payment-reference">4.1.5 Structured and unstructured payment reference</h2>
+
+<p>Flik payments enable two types of references, that provide the buyer with information on what the individual transaction is related to.</p>
+
+<p><strong>unstructured reference:</strong> is sent in the "description" field (marked below in blue), and this field can be filled with any description of the purpose of the transaction. In this case, it is <strong>not necessary to send additional indicators</strong>. Example of the initial API call:</p>
+<div class="code-sample" data-title="Unstructured payment reference – initial API call">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://naslov.trgovca.si/success",
+  "errorUrl": "https:// naslov.trgovca.si/error",
+  "cancelUrl": "https://naslov.trgovca.si/cancel",
+  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "description": "unstructured message to the buyer",
+  "extraData": {
+    "alias": "0038641147148",
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}</pre>
+</div>
+
+<p><strong>structured reference:</strong> also a description of the purpose of the transaction is sent in the "description" field. Since this is a structured reference, it is <strong>necessary to send two additional indicators in the "extraData" array</strong>:</p>
+<ul>
+  <li>The first is "referenceType" (marked below in red), which is filled with the value <strong>"structured"</strong> and thus the message is changed to the desired type, taking the value from the field "description" (marked below in red) as a reference.</li>
+  <li><strong>If desired</strong>, a field indicating the purpose of the payment "purposeCode" (marked below in red) can be added, which is filled with the <strong>four-digit purpose code</strong> "XXXX", as when filling out a UPN order (e.g. WEBI). This changes the payment intent from “OTHR” which is set by default to desired.</li>
+</ul>
+<p>Example of the initial API call:</p>
+<div class="code-sample" data-title="Structured payment reference – initial API call">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://naslov.trgovca.si/success",
+  "errorUrl": "https:// naslov.trgovca.si/error",
+  "cancelUrl": "https://naslov.trgovca.si/cancel",
+  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "description": "structured reference",
+  "extraData": {
+    "alias": "0038641147148",
+    "referenceType": "structured",
+    "purposeCode": "XXXX",
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Technical questions about the integration: Bankart support, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> (working days between 8:00 and 15:00). All contacts: <a data-to="contacts" href="flik/en/contacts/">2.3 Contacts and support</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

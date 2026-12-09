@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-sl-ui-export"));})();</script>
+<title>8.2 Izvoz seznama izvedenih transakcij – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="V podzavihku Data Export (na spodnji sliki označen z rdečo) lahko prefiltrirate transakcije in jih izvozite v .csv ali .xlsx datoteko (Excel format). Ob …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-export/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-export/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/ui-export/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-export/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="8.2 Izvoz seznama izvedenih transakcij – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="V podzavihku Data Export (na spodnji sliki označen z rdečo) lahko prefiltrirate transakcije in jih izvozite v .csv ali .xlsx datoteko (Excel format). Ob …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-export/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.2 Izvoz seznama izvedenih transakcij", "description": "V podzavihku Data Export (na spodnji sliki označen z rdečo) lahko prefiltrirate transakcije in jih izvozite v .csv ali .xlsx datoteko (Excel format). Ob …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-export/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementacija Flik plačilne metode na spletu", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "8.2 Izvoz seznama izvedenih transakcij", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-export/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/sl/quickstart/">Hiter začetek</a></li><li><a href="flik/sl/what-is-flik/">1.1 Kaj je Flik?</a></li><li><a href="flik/sl/glossary/">1.2 Slovar pojmov</a></li><li><a href="flik/sl/main-steps/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="flik/sl/basic-info/">2.2 Osnovne informacije</a></li><li><a href="flik/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="flik/sl/ui-access/">3.1 Dostop do portala</a></li><li><a href="flik/sl/test-credentials/">3.2 Prevzem podatkov za povezavo s Payment Gatewayom</a></li><li><a href="flik/sl/api-calls/">4.1 Kako izgledajo klici med sistemi?</a></li><li><a href="flik/sl/statuses/">5.1 Statusi in rezultat plačila</a></li><li><a href="flik/sl/errors/">5.2 Napake in ukrepanje</a></li><li><a href="flik/sl/test-basic-info/">6.1 Osnovne informacije</a></li><li><a href="flik/sl/test-simulator/">6.2 Testiranje plačil s simulatorjem</a></li><li><a href="flik/sl/test-scenarios/">6.3 Testni scenariji</a></li><li><a href="flik/sl/production/">7 Prehod v produkcijsko okolje</a></li><li><a href="flik/sl/ui-overview/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="flik/sl/ui-export/">8.2 Izvoz seznama izvedenih transakcij</a></li><li><a href="flik/sl/changelog/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">8. Spremljanje transakcij › Izvoz seznama izvedenih transakcij</div>
+    <h1 id="h1">Izvoz seznama izvedenih transakcij</h1>
+    <article class="content" id="content"><p>V podzavihku Data Export (na spodnji sliki označen z rdečo) lahko prefiltrirate transakcije in jih <strong>izvozite v .csv ali .xlsx datoteko</strong> (Excel format).</p>
+<figure><img src="img/flik-sl/p30-4.png" alt="Podzavihek Data Export z gumbom New Transaction Export" loading="lazy"></figure>
+<p>Ob kliku na podzavihek se prikažejo vsi dokumenti, ki so bili do določenega trenutka zgenerirani za izvoz. Za vsak dokument so vidni datum izvoza transakcij, tip podatkov v izvoznem dokumentu, status in možnost izbrisa (Delete) ali prenosa (Download).</p>
+<p>Nov izvozni dokument se naredi s klikom na gumb <strong>»New Transaction Export«</strong> (označen z rdečo na zgornji sliki).</p>
+<p>Ko se odpre novo okno se nastavi želene filtre in tip datoteke za izvoz, s klikom na tipko <strong>»Generate«</strong> se generira datoteka za izvoz. Po kliku na tipko, je uporabnik preusmerjen na prejšnjo stran, kjer je potrebno počakati nekaj trenutkov, da se dokument zgenerira in je ponujena možnost prenosa/brisanja.</p>
+<div class="callout note"><p><strong>Nasvet:</strong> Če se po <strong>30 sekundah</strong> ti možnosti ne prikažeta, lahko uporabnik <strong>sam osveži stran</strong>.</p></div>
+<figure><img src="img/flik-sl/p31-2.png" alt="Okno New Transactions Export s filtri in gumbom Generate" loading="lazy"></figure>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Dostop uporabnikov, vračila in pregled transakcij: Bankartova podpora, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. Vsi kontakti: <a data-to="contacts" href="flik/sl/contacts/">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

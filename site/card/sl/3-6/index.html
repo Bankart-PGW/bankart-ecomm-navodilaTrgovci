@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-sl-3-6"));})();</script>
+<title>4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay) – Kartična plačila | Bankart Payment Gateway</title>
+<meta name="description" content="Bankartov Payment Gateway omogoča uporabo sodobnih plačilnih metod, kot so Google Pay, Apple Pay in Click to Pay. Slika 15: Potek spletne transakcije z …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-6/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-6/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-6/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-6/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay) – Kartična plačila | Bankart Payment Gateway">
+<meta property="og:description" content="Bankartov Payment Gateway omogoča uporabo sodobnih plačilnih metod, kot so Google Pay, Apple Pay in Click to Pay. Slika 15: Potek spletne transakcije z …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-6/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)", "description": "Bankartov Payment Gateway omogoča uporabo sodobnih plačilnih metod, kot so Google Pay, Apple Pay in Click to Pay. Slika 15: Potek spletne transakcije z …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-6/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Kartična plačila", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-6/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Kartična plačila</div><ul><li><a href="card/sl/quickstart/">Hiter začetek</a></li><li><a href="card/sl/2-1/">1.1 Potek spletne transakcije</a></li><li><a href="card/sl/1/">1.2 Slovar</a></li><li><a href="card/sl/3-1/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a></li><li><a href="card/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="card/sl/5-1/">3.1 Dostop do portala</a></li><li><a href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo s Payment Gateway-om</a></li><li><a href="card/sl/3-3/">4.1 Podpora procesiranju transakcij na strani trgovca</a></li><li><a href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a></li><li><a href="card/sl/3-5/">4.3 Tipi podprtih transakcij na Payment Gateway-u</a></li><li><a href="card/sl/3-6/">4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/sl/3-7/">4.5 Podpora spletnemu plačevanju na obroke</a></li><li><a href="card/sl/statuses/">5.1 Statusi transakcij in obvestila (callback)</a></li><li><a href="card/sl/4-7/">5.2 Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom</a></li><li><a href="card/sl/4-1/">6.1 Osnovne informacije</a></li><li><a href="card/sl/4-3/">6.2 Testne kartice</a></li><li><a href="card/sl/4-4/">6.3 Testiranje s simulacijskim konektorjem</a></li><li><a href="card/sl/4-5/">6.4 Testiranje xPays plačilnih metod</a></li><li><a href="card/sl/test-scenarios/">6.5 Testni scenariji</a></li><li><a href="card/sl/4-6/">7 Prehod v produkcijsko okolje</a></li><li><a href="card/sl/5-2/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="card/sl/6-1/">9.1 Opis storitve Pay by Link</a></li><li><a href="card/sl/6-2/">9.2 Prednost storitve Pay by Link</a></li><li><a href="card/sl/6-3/">9.3 Shema delovanja poteka storitve Pay by Link</a></li><li><a href="card/sl/6-4/">9.4 Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala</a></li><li><a href="card/sl/6-5/">9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link</a></li><li><a href="card/sl/7-1/">10.1 Obvezni in neobvezni parametri v PBL API klicu</a></li><li><a href="card/sl/7-2/">10.2 Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije</a></li><li><a href="card/sl/7-3/">10.3 Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije</a></li><li><a href="card/sl/7-4/">10.4 Pošiljanje povezave kupcu</a></li><li><a href="card/sl/7-5/">10.5 Status uspešnih, neuspešnih in preklicanih transakcij</a></li><li><a href="card/sl/7-6/">10.6 Spremljanje statusa plačila preko Callback URL</a></li><li><a href="card/sl/8/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Tehnična integracija › Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</div>
+    <h1 id="h1">Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</h1>
+    <article class="content" id="content"><!--logo--><div class="brandrow"><img class="brand googlepay" src="assets/brands/googlepay.png" alt="Google Pay" style="height:40px"><img class="brand applepay" src="assets/brands/applepay.png" alt="Apple Pay" style="height:40px"><img class="brand clicktopay" src="assets/brands/clicktopay.png" alt="Click to Pay" style="height:30px"></div><!--/logo--><p>Bankartov Payment Gateway omogoča uporabo sodobnih plačilnih metod, kot so Google Pay, Apple Pay in Click to Pay.</p>
+<figure class="flowfig"><img src="img/card-sl/xpay-flow.webp" alt="Potek spletne transakcije z Google Pay, Apple Pay in Click to Pay: kupec, trgovec, Payment Gateway, izbira kartice v denarnici, kartična shema in banka kupca, po fazah 1–5" loading="lazy"><figcaption>Slika 15: Potek spletne transakcije z Google Pay, Apple Pay in Click to Pay</figcaption></figure>
+<p>Za omogočanje teh plačilnih metod <strong>mora trgovec podpreti klasičen tip transakcije (debit ali predavtorizacijo)</strong>, saj se le tako lahko prikaže HPP, kjer stranka izbere željeno plačilno metodo s klikom na ustrezen gumb.</p>
+<ul>
+  <li>Na strani trgovca pri tem <strong>ni dodatnega dela</strong>, kot je prevzem dodatnih podatkov za integracijo (kar je sicer potrebno le pri drugem tipu integracije).</li>
+  <li>Pri zadnjem izmed treh tipov integracije pa je treba dodatno vključiti še <strong>kodo za iFrame</strong>. V tem primeru bo za trgovca organiziran <strong>dodatni sestanek</strong>, z Bankartom ekipo in banko.</li>
+</ul>
+
+<h2 id="s-3-6-1">4.4.1 Tipi integracije pri Google Pay in Apple Pay</h2>
+<h3>Uporaba preko Bankartove vnosne maske (HPP)</h3>
+<p>Če trgovec uporablja Bankartovo vnosno masko (HPP – Hosted Payment Page), celoten postopek registracije, pridobivanja certifikatov ter implementacije plačilnih metod <strong>uredita banka in Bankart</strong>. Trgovcu ostane le, da funkcionalnost <strong>preveri s kakšno testno transakcijo</strong> in da <strong>uredi statusne strani</strong>, ki prikažejo, da je bilo plačilo izvedeno z Google ali Apple Pay.</p>
+<p>Prikaz klasične HPP strani skupaj z Google Pay in Apple Pay gumboma:</p>
+<figure><img src="img/card-sl/p20-1.png" alt="HPP vnosna maska za kartične podatke z gumboma Google Pay in Apple Pay, prikaz na računalniku" loading="lazy"><figcaption>Slika 16: Prikaz gumbov za plačilo na HPP v brskalniku, na računalniku</figcaption></figure>
+<figure><img src="img/card-sl/p20-2.png" alt="HPP vnosna maska z gumboma Google Pay in Apple Pay, prikaz na iPhonu" loading="lazy"><figcaption>Slika 17: Prikaz gumbov za plačilo na HPP v brskalniku, na iPhonu</figcaption></figure>
+<div class="callout warn"><p><strong>Pozor:</strong> Trgovec mora na zaslonu za izbiro plačilne metode – tam, kjer omogoča kartično plačilo – <strong>dodati tudi možnost plačila z Google Pay in/ali Apple Pay</strong>. Prikaz naj bo npr. v obliki: <strong>»Kartično plačilo / Google Pay / Apple Pay«</strong>, saj Google in Apple zahtevata, da je možnost plačila s tema metodama vedno jasno prikazana.</p></div>
+<p>Če trgovec omogoča le eno od teh dveh metod, se bo prikazal samo gumb za izbrano plačilno metodo</p>
+
+<h3>Ločen terminal za Google Pay / Apple Pay (preko prilagojene HPP strani)</h3>
+<p>V primeru, da želi trgovec vzpostaviti <strong>ločeno plačilno pot</strong> za Google Pay ali Apple Pay preko prirejenega HPP, mora vsako izmed teh plačilnih metod na ekranu za izbiro plačilnih metod, prikazati kot <strong>poseben način plačila</strong>, skladno s smernicami <a href="https://developers.google.com/pay/api/web/guides/brand-guidelines" target="_blank" rel="noopener">Google</a> in <a href="https://developer.apple.com/apple-pay/marketing/" target="_blank" rel="noopener">Apple</a>. Trgovec tudi <strong>naj piše na</strong> <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>, da se uredi pravilno prikazovanje prilagojene HPP strani.</p>
+<figure><img src="img/card-sl/p21-1.png" alt="Seznam plačilnih metod, kjer je Google Pay prikazan kot ločen način plačila" loading="lazy"><figcaption>Slika 18: Primer kako izgleda prikaz Google Pay kot ločen način plačila (posnetek zaslona direktno iz Googlovih smernic)</figcaption></figure>
+<p>Trgovec mora ob prevzemu podatkov za prijavo <strong>prevzeti še podatke za dodatni terminal</strong>, ki bo namenjen <strong>izključno plačevanju</strong> z eno od teh dveh plačilnih metod (Google Pay ali Apple Pay).</p>
+<p>Na prilagojenem HPP-ju se bo trgovcu prikazal le gumb za tisto metodo, ki je na tem terminalu dovoljena – torej bodisi gumb za Google Pay ali gumb za Apple Pay, <strong>nikoli oba hkrati</strong>.</p>
+<p>Na spodnjih posnetkih zaslona sta sicer prikazana oba gumba hkrati, vendar je to zgolj zaradi prikaza prilagojene HPP strani v tem dokumentu in ne odraža dejanskega delovanja v produkciji.</p>
+<p>Prikaz prirejene HPP strani z Google Pay in Apple Pay gumboma:</p>
+<figure><img src="img/card-sl/p21-2.png" alt="Prirejena HPP stran z gumboma Google Pay in Apple Pay, prikaz na računalniku" loading="lazy"><figcaption>Slika 19: Prikaz gumbov za plačilo na prirejenem HPP v brskalniku, na računalniku</figcaption></figure>
+<figure><img src="img/card-sl/p22-1.png" alt="Prirejena HPP stran z gumboma Google Pay in Apple Pay, prikaz na iPhonu" loading="lazy"><figcaption>Slika 20: Prikaz gumbov na prirejeni HPP za plačilo v brskalniku, na iPhonu</figcaption></figure>
+<div class="callout note"><p><strong>OPOMBA:</strong> Če se med testiranjem pri integraciji terminalov prikažejo še polja za vnos kartičnih podatkov in ne samo gumb za GPay ali APay, nas prosimo obvestite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>, da napako odpravimo.</p></div>
+
+<h3>Integracija pri trgovcih, ki za kartična plačila uporabljajo <em>payment.js</em> integracijo</h3>
+<p>Če želi trgovec integrirati Google Pay in Apple Pay neposredno v svojo spletno trgovino, bo to možno <strong>le za Google Pay</strong>, saj <strong>Apple Pay takšne integracije ne podpira</strong>.</p>
+<p>Google Pay gumb je mogoče prikazati neposredno na spletni strani trgovca z uporabo iFrame-a, ki omogoča sprožitev plačilne metode. V primeru Apple Pay pa takšna rešitev zaradi varnostnih omejitev na strani Appla ni izvedljiva.</p>
+<p>Če trgovec uporablja <em>payment.js</em> integracijo za kartična plačila, bo moral za ponujanje Apple Pay plačilne metod uporabiti prejšnji tip integracije – torej <strong>ločen terminal za Google Pay/Apple Pay, ki deluje preko HPP-ja</strong>.</p>
+<p>Za Apple Pay pa se lahko prikaže tudi posebna povezava pod iFrame-om, z gumbom za Google Pay, kjer se izvede preusmeritev na Bankartovo vnosno masko z gumbom za Apple Pay. Torej to pomeni, da je Apple Pay integriran kot ločen terminal.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Pomembna stvar pri integracija iFramea je ta, da trgovec <strong>v iFrame tag vključi označen parameter</strong>, ki dovoli, da se plačilo izvede v iFrameu, rezultat pa pride nazaj do Payment Gatewaya:</p></div>
+<div class="code-sample" data-title="iFrame tag za Google Pay">
+<pre data-label="HTML" data-lang="html">&lt;iframe name="myIframe" id="myIframe" scrolling="no" allowpaymentrequest allow="payment" &gt;
+&lt;/iframe&gt;</pre>
+</div>
+<p>S Css-om pa trgovec dokončno oblikuje, kakšen bo izgled Google Pay gumba na njegovi strani.</p>
+<p>Če trgovcu ni sprejemljivo, da se ena plačilna metoda prikazuje na njegovi spletni strani, druga pa na Bankartovem HPP-ju, je priporočljiv nadomestni pristop – torej uporaba zgoraj omenjene integracije ločenega terminala za Google Pay in/ali Apple Pay.</p>
+
+<h3>Integracija v mobilni aplikaciji</h3>
+<p>V primeru, da trgovec želi prikaz gumbov v aplikaciji, je priporočljiva uporaba <strong>ločenih terminalov</strong> za Google in Apple Pay. Ko stranka izbere plačilno metodo, naj trgovec <strong>znotraj WebView funkcije</strong> prikaže Bankartovo plačilno vnosno masko, kjer bo prikazan gumb za izbrano plačilno metodo.</p>
+<p>Ko je integracija zaključena na strani trgovca, <strong>mora le ta aplikacijo na novo poslat v pregled</strong> za objavo na Play Store-u ali na App Store-u, da se bodo plačila izvajala brez težav.</p>
+<p>Bankartova tehnična ekipa je trgovcem na voljo za podporo pri vseh vrstah integracij, ter pri testiranju.</p>
+
+<div class="callout" id="xpays-podatki-kupca">
+<p><strong>Podatki o kupcu so obvezni tudi pri Google Pay in Apple Pay</strong></p>
+<p>Tudi pri plačilih z Google Pay in Apple Pay morate v API klicu poslati podatke o kupcu: <code>customer.billingAddress1</code>, <code>customer.billingCity</code>, <code>customer.billingPostcode</code>, <code>customer.billingCountry</code> in <code>customer.email</code>. Razlogi so enaki kot pri kartičnem plačilu – banka izdajateljica jih uporabi pri oceni tveganja in avtorizaciji, kartične sheme pa jih zahtevajo (več v poglavju <a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a>).</p>
+<p>Podatki se <strong>ne pridobijo iz denarnice</strong> (Google Pay, Apple Pay), ampak jih pošlje trgovec:</p>
+<ul>
+  <li>praviloma iz kupčevega uporabniškega računa v spletni trgovini,</li>
+  <li>ali jih kupec ročno vpiše na blagajni, trgovec pa jih nato pošlje v API klicu,</li>
+  <li>če drugih podatkov ni, so lahko polja prednapolnjena z nadomestnimi (dummy) vrednostmi – polja morajo biti v vsakem primeru izpolnjena in v pravilni obliki.</li>
+</ul>
+</div>
+<h2 id="s-3-6-2">4.4.2 Uporabniška izkušnja stranke pri Google Pay in Apple Pay</h2>
+<p>Gumba za plačilo z Google Pay ali Apple Pay se prikažeta v vseh sodobnih brskalnikih, če trgovec podpira izbrano plačilno metodo. Edina izjema je gumb za Apple Pay, ki <strong>ni prikazan na napravah z operacijskim sistemom Android</strong>, medtem ko je gumb za Google Pay na voljo povsod.</p>
+<p>S klikom na Google ali Apple Pay gumb se sproži uporabniška izkušnja v okolju Googla ali Appla – odpre se pojavno okno (pop-up), kjer stranka izbere želeno kartico iz svoje Google ali Apple denarnice (Wallet), povezane z njenim uporabniškim računom.</p>
+<figure><img src="img/card-sl/p23-1.png" alt="Pojavno okno Google Pay z izbrano testno kartico" loading="lazy"><img src="img/card-sl/p23-2.png" alt="Google Pay okno za menjavo plačilne kartice" loading="lazy"><figcaption>Slika 21: Pojavno okno, v primeru plačila z Google Pay (levo) in možnost menjave kartice (desno)</figcaption></figure>
+<figure><img src="img/card-sl/p24-1.png" alt="Pojavno okno Apple Pay na iPhonu" loading="lazy"><img src="img/card-sl/p24-2.png" alt="Apple Pay okno za izbiro plačilne metode na iPhonu" loading="lazy"><figcaption>Slika 22: Pojavno okno na iPhonu, v primeru plačila z Apple Pay (levo) in možnost menjave kartice (desno)</figcaption></figure>
+<p>V primeru, ko želi kupec plačati z Apple Pay na napravi, ki ni Applova (npr. Windows računalnik), ali v brskalniku, ki ni Applov (npr. Chrome ali Firefox), se mu prikaže Apple-ova različica <strong>QR kode</strong>. Kupec mora to kodo <strong>skenirati z iPhonom</strong>, nato pa transakcijo nadaljuje in zaključi na svojem telefonu.</p>
+<figure><img src="img/card-sl/p25-1.png" alt="Applova QR koda za nadaljevanje plačila z Apple Pay na iPhonu" loading="lazy"><figcaption>Slika 23: Applova QR koda, ki omogoča plačilo z Apple Pay v brskalnikih, ki niso Safari</figcaption></figure>
+<p>Po zaključku uporabniške izkušnje se samodejno izvede preusmeritev nazaj na HPP, kjer se sproži nadaljevanje plačilnega procesa. Podatki o plačilu se samodejno posredujejo na Payment Gateway, ki po izvedeni avtorizaciji trgovcu vrne rezultat transakcije.</p>
+<h3>Rezultat transakcije/statusne strani</h3>
+<p><strong>Trgovec mora spremeniti tudi ekran, kjer prikaže rezultat transakcije</strong>, kjer mora v skladu z oblikovnimi in funkcionalnimi smernica <a href="https://developers.google.com/pay/api/web/guides/brand-guidelines" target="_blank" rel="noopener">Google</a> in <a href="https://developer.apple.com/apple-pay/marketing/" target="_blank" rel="noopener">Apple</a> dodat ekran, kjer piše, da je bila transakcija uspešno opravljena z eno izmed plačilnih metod. Podrobnosti so na voljo na povezavah.</p>
+<p>Informacijo, s katero plačilno metodo je bila izvedena transakcija, trgovec pridobi na callbackURLjih v polju <code>cardHolder</code>.</p>
+<div class="code-sample" data-title="Polje cardHolder v callbacku">
+<pre data-label="Apple Pay" data-lang="json">"returnData": {
+  "_TYPE": "cardData",
+  "type": "mastercard",
+  "cardHolder": "ApplePay",</pre>
+<pre data-label="Google Pay" data-lang="json">"returnData": {
+  "_TYPE": "cardData",
+  "type": "visa",
+  "cardHolder": "GooglePay",</pre>
+</div>
+<div class="callout note"><p><strong>OPOMBA:</strong> Ti načini plačila <strong>niso na voljo trgovcem, ki uporabljajo integratorje oziroma povezavo server-to-server</strong>. So pa lahko dostopni za zgoraj opisane transakcije s <a data-to="3-5" data-anchor="s-3-5-3" href="card/sl/3-5/">Shranjevanje kartice</a>, če so vključeni ustrezni indikatorji, kot je navedeno zgoraj.</p></div>
+<h3>Iskanje transakcij na Payment Gatewayu</h3>
+<p>V grafičnem vmesniku lahko trgovec preveri vse izvedene Google ali Apple Pay transakcije, v zavihku <strong>Transactions/List</strong>, s klikom na filter <strong>»CC token type«</strong> in izbere željeno plačilno metodo:</p>
+<figure><img src="img/card-sl/p25-4.png" alt="Filter CC Token Type z možnostmi Apple Pay, Google Pay in ClickToPay" loading="lazy"><figcaption>Slika 24: Filter za iskanje transakcij opravljenih s to plačilno metodo</figcaption></figure>
+
+<h2 id="s-3-6-3">4.4.3 Click to Pay (C2P) integracija in uporabniška izkušnja</h2><!--logo--><div class="brandrow"><img class="brand clicktopay" src="assets/brands/clicktopay.png" alt="Click to Pay" style="height:32px"></div><!--/logo-->
+<p>Click to Pay (C2P) je sodobna digitalna kartična denarnica, ki kupcem omogoča hitro in varno spletno plačevanje z uporabo predhodno registriranih plačilnih kartic. Namenjena je poenostavitvi nakupnega procesa ter zmanjšanju potrebe po ročnem vnosu kartičnih podatkov pri vsakem spletnem nakupu.</p>
+<p><strong>Predpogoj</strong> za omogočanje C2P plačilne metode je, da ima trgovec <strong>urejene pogodbene odnose z banko</strong>, ki mu omogoča uporabo te plačilne metode.</p>
+<h3>Integracija</h3>
+<p>Če ima trgovec omogočeno plačilno metodo C2P in uporablja klasično integracijo te plačilne metode, se uporabniška izkušnja oziroma C2P denarnica prikaže na vrhu Bankartovega HPP-ja.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> C2P je zaenkrat <strong>podprt samo preko HPP-ja</strong>, ter preusmeritve na Bankartov HPP, in <strong>ni še na voljo pri payment.js integraciji</strong>. To bo podprto naknadno.</p></div>
+<p>Če trgovec uporablja mobilno aplikacijo, mora stran prikazati z <strong>WebView metodo</strong>, kjer se pokaže Bankartov HPP.</p>
+<div class="callout" id="c2p-podatki-kupca">
+<p><strong>Podatki o kupcu so obvezni tudi pri Click to Pay</strong></p>
+<p>Tudi pri plačilih s Click to Pay morate v API klicu poslati podatke o kupcu: <code>customer.billingAddress1</code>, <code>customer.billingCity</code>, <code>customer.billingPostcode</code>, <code>customer.billingCountry</code> in <code>customer.email</code>. Razlogi so enaki kot pri kartičnem plačilu – banka izdajateljica jih uporabi pri oceni tveganja in avtorizaciji, kartične sheme pa jih zahtevajo (več v poglavju <a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a>).</p>
+<p>Podatki se <strong>ne pridobijo iz C2P denarnice</strong>, ampak jih pošlje trgovec:</p>
+<ul>
+  <li>praviloma iz kupčevega uporabniškega računa v spletni trgovini,</li>
+  <li>ali jih kupec ročno vpiše na blagajni, trgovec pa jih nato pošlje v API klicu,</li>
+  <li>če drugih podatkov ni, so lahko polja naslova prednapolnjena z nadomestnimi (dummy) vrednostmi – polja morajo biti v vsakem primeru izpolnjena in v pravilni obliki.</li>
+</ul>
+<p><strong>Izjema je e-poštni naslov:</strong> pri Click to Pay se <code>customer.email</code> uporabi za iskanje kupčeve C2P denarnice, zato mora biti pravi naslov kupca, ne nadomestna vrednost (glejte spodaj).</p>
+</div>
+<h3>Uporabniška izkušnja</h3>
+<p>E-poštni naslov, ki ga trgovec posreduje ob iniciaciji transakcije, se uporabi za preverjanje, ali ima kupec aktivno Click to Pay denarnico (prikazano na spodnji sliki).</p>
+<p>Trgovec mora zato zagotoviti, da je <strong>e-poštni naslov v pravilni obliki in da pripada kupcu</strong>, ki izvaja plačilo. Če kupec uporablja drug e-poštni naslov za svojo Click to Pay denarnico, lahko na HPP strani izbere možnost »Switch ID« in ga spremeni.</p>
+<figure><img src="img/card-sl/p26-1.png" alt="HPP med preverjanjem shranjenih kartic v Click to Pay" loading="lazy"><figcaption>Slika 25: Click to Pay virtualna denarnica, ko za podan e-naslov išče, shranjene kartice</figcaption></figure>
+<p>Če stranka v C2P denarnici pod navedenim e-poštnim naslovom nima shranjene nobene kartice, se prikaže maska na spodnji sliki, ki omogoča ročni vnos kartičnih podatkov. Če ima trgovec omogočena tudi Apple Pay ali Google Pay, se pod polji za vnos kartičnih podatkov ali pod C2P denarnico prikažeta še gumba za obe ti dve plačilni metodi.</p>
+<p>Če želi stranka izrecno plačati s plačilno metodo C2P, mora v zgornjem desnem kotu (označeno z zeleno) izbrati možnost <strong>»Switch ID«</strong>. Na ta način lahko vnese drug e-poštni naslov, pod katerim ima v C2P denarnici shranjene svoje plačilne kartice.</p>
+<figure><img src="img/card-sl/p27-1.png" alt="Vnosna maska za kartične podatke z možnostjo Switch ID, ko v Click to Pay ni najdene kartice" loading="lazy"><figcaption>Slika 26: Vnosna maska, ko za podan e-naslov ni bilo najdene nobene kartice v Click to Pay denarnici</figcaption></figure>
+<p>Na tem ekranu stranka lahko vnese tudi drug email naslov, kjer ima kartice naložene v C2P denarnico in klikne na gumb »Switch ID«.</p>
+<figure><img src="img/card-sl/p27-2.png" alt="Maska za vnos novega e-naslova za Click to Pay" loading="lazy"><figcaption>Slika 27: Maska, ki se prikaže ob kliku na »Zamenjaj ID/Switch ID«, za vnos novega e-naslova</figcaption></figure>
+<p>Po vnosu e-naslova stranka na svojo telefonsko številko ali vneseni e-naslov prejme enkratno kodo, ki jo vnese za prijavo v virtualno denarnico, kot je prikazano na spodnji sliki. </p>
+<p>Kanal za prejem enkratne kode je odvisen od kartične sheme in podatkov v uporabnikovem C2P profilu. Pri trenutni uporabniški izkušnji se za <strong>Mastercard praviloma uporablja e-pošta, za Viso pa SMS</strong>. Kupec naj preveri tudi mapo z neželeno pošto ter pravilnost telefonske številke oziroma e-poštnega naslova, registriranega v njegovem C2P profilu.</p>
+<p>Če kupec izbere možnost »Skip verification next time« oz. »Zapomni si me za naslednjič«, se naprava, na kateri je bilo izvedeno plačilo, <strong>označi kot varna</strong>. Pri naslednjih plačilih s C2P zato preverjanje z enkratno kodo ne bo več potrebno.</p>
+<figure><img src="img/card-sl/p28-1.png" alt="Maska za vnos enkratne kode za prijavo v Click to Pay" loading="lazy"><figcaption>Slika 28: Maska za vnos enkratne kode, za vstop v Click to Pay denarnico</figcaption></figure>
+<p>Po prijavi v virtualno denarnico se prikažejo vse kartice, ki jih ima stranka shranjene v svoji C2P denarnici. Stranka izbere želeno kartico in klikne črni gumb »Pay/Plačaj«, s čimer izvede plačilo.</p>
+<figure><img src="img/card-sl/p28-2.png" alt="Seznam shranjenih kartic v Click to Pay denarnici" loading="lazy"><figcaption>Slika 29: Prikaz shranjenih kartic v Click to Pay denarnici</figcaption></figure>
+<p>V določenih primerih se pred izvedbo transakcije izvede še dodatna avtentikacija plačnika. Po uspešno zaključeni avtentikaciji se transakcija zaključi.</p>
+<p>V primeru, da stranka ne želi ali ne more uporabiti plačilne metode C2P, lahko izbere možnost <strong>»Ročni vnos« oziroma »Manual Card Entry«</strong>. V novo prikazana polja nato ročno vnese podatke svoje plačilne kartice in za izvedbo plačila klikne modri gumb »Plačaj«.</p>
+<figure><img src="img/card-sl/p29-1.png" alt="Maska za ročni vnos kartičnih podatkov namesto Click to Pay" loading="lazy"><figcaption>Slika 30: Maska za ročni vnos kartičnih podatkov, ko kupec ne želi plačati s Click to Pay</figcaption></figure>
+<p>Po vnosu kartičnih podatkov se prikaže možnost, ki jo lahko stranka označi (spodaj označeno z zeleno). S potrditvijo plačila in izpolnitvijo dodatnih podatkov, ki se prikažejo po izbiri te možnosti, stranka omogoči shranjevanje kartice v virtualno denarnico Click to Pay. Po uspešno izvedenem plačilu se kartica shrani v C2P denarnico in je pripravljena za uporabo pri prihodnjih plačilih.</p>
+<figure><img src="img/card-sl/p29-2.png" alt="Možnost shranjevanja kartice v Click to Pay po ročnem vnosu kartičnih podatkov" loading="lazy"><figcaption>Slika 31: Ekran, ki se prikaže za shranjevanje kartice v Click to Pay po ročnem vnosu kartičnih podatkov</figcaption></figure>
+<h3>Iskanje transakcij na Payment Gatewayu</h3>
+<p>V grafičnem vmesniku lahko trgovec preveri vse izvedene C2P transakcije, v zavihku <strong>Transactions/List</strong>, s klikom na filter <strong>»CC token type«</strong> in izbere plačilno metodo ClickToPay:</p>
+<figure><img src="img/card-sl/p30-1.png" alt="Filter CC Token Type z možnostjo ClickToPay" loading="lazy"><figcaption>Slika 32: Filter za iskanje transakcij opravljenih s to plačilno metodo</figcaption></figure>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

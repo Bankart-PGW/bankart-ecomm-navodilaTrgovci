@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-sl-quickstart"));})();</script>
+<title>Hiter začetek – Kartična plačila | Bankart Payment Gateway</title>
+<meta name="description" content="Od prejetih podatkov za povezavo do prvega uspešnega testnega plačila s kartico v petih korakih (ok. 15 minut). Podrobnosti so v povezanih poglavjih. Kaj …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="Hiter začetek – Kartična plačila | Bankart Payment Gateway">
+<meta property="og:description" content="Od prejetih podatkov za povezavo do prvega uspešnega testnega plačila s kartico v petih korakih (ok. 15 minut). Podrobnosti so v povezanih poglavjih. Kaj …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Hiter začetek", "description": "Od prejetih podatkov za povezavo do prvega uspešnega testnega plačila s kartico v petih korakih (ok. 15 minut). Podrobnosti so v povezanih poglavjih. Kaj …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Kartična plačila", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "Hiter začetek", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Kartična plačila</div><ul><li><a href="card/sl/quickstart/">Hiter začetek</a></li><li><a href="card/sl/2-1/">1.1 Potek spletne transakcije</a></li><li><a href="card/sl/1/">1.2 Slovar</a></li><li><a href="card/sl/3-1/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a></li><li><a href="card/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="card/sl/5-1/">3.1 Dostop do portala</a></li><li><a href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo s Payment Gateway-om</a></li><li><a href="card/sl/3-3/">4.1 Podpora procesiranju transakcij na strani trgovca</a></li><li><a href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a></li><li><a href="card/sl/3-5/">4.3 Tipi podprtih transakcij na Payment Gateway-u</a></li><li><a href="card/sl/3-6/">4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/sl/3-7/">4.5 Podpora spletnemu plačevanju na obroke</a></li><li><a href="card/sl/statuses/">5.1 Statusi transakcij in obvestila (callback)</a></li><li><a href="card/sl/4-7/">5.2 Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom</a></li><li><a href="card/sl/4-1/">6.1 Osnovne informacije</a></li><li><a href="card/sl/4-3/">6.2 Testne kartice</a></li><li><a href="card/sl/4-4/">6.3 Testiranje s simulacijskim konektorjem</a></li><li><a href="card/sl/4-5/">6.4 Testiranje xPays plačilnih metod</a></li><li><a href="card/sl/test-scenarios/">6.5 Testni scenariji</a></li><li><a href="card/sl/4-6/">7 Prehod v produkcijsko okolje</a></li><li><a href="card/sl/5-2/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="card/sl/6-1/">9.1 Opis storitve Pay by Link</a></li><li><a href="card/sl/6-2/">9.2 Prednost storitve Pay by Link</a></li><li><a href="card/sl/6-3/">9.3 Shema delovanja poteka storitve Pay by Link</a></li><li><a href="card/sl/6-4/">9.4 Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala</a></li><li><a href="card/sl/6-5/">9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link</a></li><li><a href="card/sl/7-1/">10.1 Obvezni in neobvezni parametri v PBL API klicu</a></li><li><a href="card/sl/7-2/">10.2 Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije</a></li><li><a href="card/sl/7-3/">10.3 Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije</a></li><li><a href="card/sl/7-4/">10.4 Pošiljanje povezave kupcu</a></li><li><a href="card/sl/7-5/">10.5 Status uspešnih, neuspešnih in preklicanih transakcij</a></li><li><a href="card/sl/7-6/">10.6 Spremljanje statusa plačila preko Callback URL</a></li><li><a href="card/sl/8/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">Hiter začetek</div>
+    <h1 id="h1">Hiter začetek</h1>
+    <article class="content" id="content"><p>Od prejetih podatkov za povezavo do prvega uspešnega testnega plačila s kartico v petih korakih (ok. 15 minut). Podrobnosti so v povezanih poglavjih.</p>
+<h2 id="qs-need">Kaj potrebujete</h2><div class="need"><div><b>API uporabniško ime in geslo</b><span>dostop do API vmesnika</span></div><div><b>API Key</b><span>ključ simulacijskega konektorja</span></div><div><b>Shared Secret</b><span>za podpis klicev</span></div><div><b>Callback URL</b><span>naslov na vašem strežniku</span></div></div>
+<h2 id="qs-steps">Koraki</h2><ol class="steps">
+<li><h3>Prevzemite podatke za povezavo</h3><p>V Payment Gateway portalu pod »Connectors« prevzemite API Key in Shared Secret simulacijskega konektorja (oznaka »Sim«), pod »Users« pa API uporabniško ime in geslo.</p><p class="more">→ <a data-to="4-2" href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo</a></p></li>
+<li><h3>Pošljite prvi klic transakcije</h3><p>Pošljite zahtevek z zneskom, preusmeritvenimi naslovi, <code>callbackUrl</code> in podatki kupca (ti so potrebni za 3-D Secure). Primer na desni prikazuje klic <b>debit</b> (takojšnja bremenitev).</p><p>Kateri tip transakcije uporabite (npr. <b>debit</b> ali <b>preauthorize</b> s kasnejšim <b>capture</b>), je odvisno od <b>tipov transakcij, dogovorjenih v pogodbi z banko</b>. Zahtevek je za vse tipe enak, razlikuje se le končnica naslova (<code>/debit</code>, <code>/preauthorize</code> …).</p><p class="more">→ <a data-to="3-2" href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a> · <a data-to="3-5" href="card/sl/3-5/">4.3 Tipi transakcij</a> · <a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/sl/3-4/">4.2 Podatki kupca</a></p></li>
+<li><h3>Preusmerite kupca in plačajte s testno kartico</h3><p>Kupca preusmerite na prejeti <code>redirectUrl</code> in vnesite testno kartico, npr. <code>4111 1111 1111 1111</code> (uspešno) ali <code>4242 4242 4242 4242</code> (neuspešno).</p><p class="more">→ <a data-to="4-3" href="card/sl/4-3/">6.2 Testne kartice</a></p></li>
+<li><h3>Obdelajte rezultat</h3><p>Končni rezultat prejmete na <code>callbackUrl</code>, kupec pa se vrne na <code>successUrl</code>, <code>errorUrl</code> ali <code>cancelUrl</code>.</p><p class="more">→ <a data-to="statuses" href="card/sl/statuses/">5.1 Statusi transakcij in obvestila</a></p></li>
+<li><h3>Preverite transakcijo v portalu</h3><p>Transakcijo poiščite v portalu po <code>merchantTransactionId</code> in preverite njen status.</p><p class="more">→ <a data-to="5-2" data-anchor="s-5-2-1" href="card/sl/5-2/">8.1.1 Pregled podrobnosti transakcije</a></p></li>
+</ol>
+<div class="done"><p><b>Uspelo?</b> Osnovni potek plačila deluje. Nadaljujte z naslednjimi poglavji:</p></div><div class="next"><a data-to="3-5" href="card/sl/3-5/"><b>Tipi transakcij</b><span>4.3 – preauthorize, capture, refund …</span></a><a data-to="test-scenarios" href="card/sl/test-scenarios/"><b>Testni scenariji</b><span>6.5 – vsi primeri za testiranje</span></a><a data-to="4-6" href="card/sl/4-6/"><b>Prehod v produkcijo</b><span>7 – kontrolni seznam</span></a></div>
+<div class="code-sample" data-title="Prvo testno plačilo"><pre data-label="cURL" data-lang="bash"># Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+const body = {
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+String body = """
+  {
+    "merchantTransactionId": "test-0001",
+    "amount": "9.99",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "customer": {
+      "firstName": "Janez",
+      "lastName": "Novak",
+      "billingAddress1": "Testni naslov 1",
+      "billingCity": "Ljubljana",
+      "billingPostcode": "1000",
+      "billingCountry": "SI",
+      "email": "janez.novak@kupec.si",
+      "ipAddress": "98.765.432.10"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "test-0001",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "98.765.432.10"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

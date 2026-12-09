@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-6-5"));})();</script>
+<title>9.5 Detailed description of the data entry sections in the Pay by Link mask – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="This section describes all the sections relevant to triggering a Pay by Link transaction. If a section is not described, the fields it contains do not need …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-5/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-5/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="9.5 Detailed description of the data entry sections in the Pay by Link mask – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="This section describes all the sections relevant to triggering a Pay by Link transaction. If a section is not described, the fields it contains do not need …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-5/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.5 Detailed description of the data entry sections in the Pay by Link mask", "description": "This section describes all the sections relevant to triggering a Pay by Link transaction. If a section is not described, the fields it contains do not need …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-5/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "9.5 Detailed description of the data entry sections in the Pay by Link mask", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-5/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">9. Pay by Link via the user interface › Detailed description of the data entry sections in the Pay by Link mask</div>
+    <h1 id="h1">Detailed description of the data entry sections in the Pay by Link mask</h1>
+    <article class="content" id="content"><p>This section describes all the sections relevant to triggering a Pay by Link transaction. If a section is not described, the fields it contains <strong>do not need to be filled in</strong>, since they are not relevant for triggering the transaction.</p>
+<h2 id="s-6-5-1">9.5.1 Transaction section</h2>
+<p>In this section, the fields already mentioned above must be filled in. First, the merchant must select one of the <strong>Transaction Types</strong> (Transaction Type*) <strong>that the bank has allowed</strong> for the merchant.</p>
+<p>It is also <strong>mandatory</strong> to specify the <strong>Amount</strong> for payment and the <strong>Currency</strong> of the merchant's country (EUR, MKD, BAM).</p><p>If a transaction type or currency that is not supported is selected, a corresponding pop-up warning is displayed. There is also an additional Description field, where data for the merchant's own records can be entered as desired, such as the name of the product or service being sold.</p>
+<p>It is also possible to have the <strong>transaction ID generated automatically</strong>, if this is checked (marked in red in the image). If the merchant does not choose an automatically generated purchase ID, they can set it themselves.</p><p><em>Example: A merchant creates an automatically generated transaction on 20 September 2023 at 8:45:18, which the system names "VT-23092084518". If the merchant forgot to charge for an additional service and wants to charge for it later, and wants better tracking of "related" transactions, they can add "-01" at the end, naming the additional transaction "VT-23092084518-01", which will be named almost the same as the original transaction. The merchant can also set this according to their own convention used for such an ID.</em></p>
+<figure><img src="img/card-en/p52-1.png" alt="Transaction section with the automatically generated transaction ID checkbox marked in red" loading="lazy"><figcaption>Figure 55: The Transaction section, field by field</figcaption></figure>
+<h2 id="s-6-5-2">9.5.2 Additional Transaction Data section</h2>
+<p>There are no mandatory fields in this section, but there are still fields that can affect the transaction. One such field is the <strong>choice of language</strong> in which the entry mask for entering card data is loaded on the customer's side. This mask is supported in 19 languages.</p>
+<p>The other fields are less important and do not need to be filled in for the purposes of triggering transactions, and are not currently intended to be filled in. The exception is the last field, <strong>"Expiration in Minutes"</strong>.</p>
+<p>If the merchant wants to limit how long the created link remains accessible, it is important to limit the link's availability in the "Expiration in Minutes" field to the desired number of minutes. The merchant should enter a duration <strong>shorter than or equal to the default setting: 4320 minutes</strong> (i.e. 72 hours/3 days). If this field is left empty, the link will be <strong>valid for 72 hours by default</strong>.</p>
+<p><em>Example: if the merchant enters "60" in this field, the link will be valid for 60 minutes, not 4320 minutes (i.e. 72 hours).</em></p>
+<figure><img src="img/card-en/p53-1.png" alt="Additional Transaction Data section with language and expiration fields" loading="lazy"><figcaption>Figure 56: The Additional Transaction Data section, field by field</figcaption></figure>
+<h2 id="s-6-5-3">9.5.3 Customer section</h2>
+<p>In this section, the merchant enters the data for identifying the customer. First name and Last name are not mandatory fields. The <strong>mandatory field is the customer Identification</strong>, in other words also the customer's reference code. Letters, numbers, and symbols can be entered in this field. If the merchant does not use the Pay by Link API solution and does not need this value for their internal use, they can enter any value.</p>
+<p>The field for entering the <strong>e-mail address (Email) is also mandatory</strong>. This field is also used for automatically sending the transaction link, and is likewise used for correctly processing the transaction with the card schemes.</p>
+<figure><img src="img/card-en/p53-2.png" alt="Customer section with first name, last name, identification and e-mail fields" loading="lazy"><figcaption>Figure 57: The Customer section, field by field</figcaption></figure>
+<h2 id="s-6-5-4">9.5.4 Customer Billing Data section</h2>
+<p>The data in this section is <strong>optional</strong>. This section allows the merchant to enter customer data in case the merchant wants to record or link a particular transaction to a customer. This data is visible in the details (logs) review of an individual transaction (section <a data-to="5-2" data-anchor="s-5-2-1" href="card/en/5-2/">8.1.1.</a>) in the "Customer Data" section.</p>
+<figure><img src="img/card-en/p54-1.png" alt="Additional customer data section with date of birth, gender, company and identification fields" loading="lazy"><figcaption>Figure 58: The Customer section, field by field</figcaption></figure>
+<h2 id="s-6-5-5">9.5.5 Billing Address section</h2>
+<p>Here you need to fill in the fields specifying the customer's residence.</p><div class="callout warn"><p><strong>Important:</strong> Within this section, <strong>certain fields are mandatory, even though they are not marked with "*"</strong>, since this data is important for correctly processing transactions with the card schemes and differs between regions.</p></div>
+<p>The mandatory fields that must be entered in Slovenia for the transaction to be processed successfully are:</p>
+<ul>
+<li>the customer's address (Address 1),</li>
+<li>city (City),</li>
+<li>postal code (Post Code),</li>
+<li>country (Country).</li>
+</ul>
+<p>The merchant can also (optionally) enter the customer's phone number (Phone).</p>
+<figure><img src="img/card-en/p54-2.png" alt="Billing Address section with address, city, postal code, country and phone fields" loading="lazy"><figcaption>Figure 59: The Billing Address section, field by field</figcaption></figure>
+<h2 id="s-6-5-6">9.5.6 Shipping Address section (Customer Shipping Data)</h2>
+<p><strong>All fields in this section are optional.</strong> These are filled in if delivery is addressed to a different person or to a company, rather than to the details provided in the "Billing Address" section.</p>
+<figure><img src="img/card-en/p55-1.png" alt="Shipping Address section with name, company, address and phone fields" loading="lazy"><figcaption>Figure 60: The Shipping Address section, field by field</figcaption></figure>
+<h2 id="s-6-5-7">9.5.7 Items section</h2>
+<p><strong>All fields in this section are also optional.</strong> In this section, some basic data about the products/services sold can be added. You can enter:</p><ul><li>the product ID number (Item Identification),</li><li>the product name (Item name),</li><li>the product description (Item description),</li><li>the quantity (Item Quantity) for each individual product purchased,</li><li>the product price (Item Price), and</li><li>again also the currency (Item Currency).</li></ul><p>Clicking the "<em>Add Item</em>" button allows you to add several additional items.</p>
+<p>The data entered in this section is currently <strong>not displayed to the customer anywhere</strong>, and is only shown to the merchant within the user interface on the transaction review page; later, once supported, it will also be shown in the automatically generated e-mail sent when the payment link is created.</p>
+<figure><img src="img/card-en/p55-2.png" alt="Items section with item identification, name, description, quantity, price and currency fields" loading="lazy"><figcaption>Figure 61: The Items section, field by field</figcaption></figure>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Arrange enabling the Pay by Link service with your bank; address technical questions to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. All contacts: <a data-to="contacts" href="card/en/contacts/">2.3 Contacts and support</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-4-7"));})();</script>
+<title>5.2 Procedure for handling transactions declined for a specific reason – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="respCdeCat: 1 Incorrect data – the customer should enter it again. respCdeCat: 2 Not now – try again later. retryTim (0–99) and retryPrd (0 min · 1 h · 2 …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-7/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-7/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-7/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-7/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="5.2 Procedure for handling transactions declined for a specific reason – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="respCdeCat: 1 Incorrect data – the customer should enter it again. respCdeCat: 2 Not now – try again later. retryTim (0–99) and retryPrd (0 min · 1 h · 2 …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-7/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "5.2 Procedure for handling transactions declined for a specific reason", "description": "respCdeCat: 1 Incorrect data – the customer should enter it again. respCdeCat: 2 Not now – try again later. retryTim (0–99) and retryPrd (0 min · 1 h · 2 …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-7/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "5.2 Procedure for handling transactions declined for a specific reason", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-7/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">5. Statuses, errors and notifications › Procedure for handling transactions declined for a specific reason</div>
+    <h1 id="h1">Procedure for handling transactions declined for a specific reason</h1>
+    <article class="content" id="content"><!--illo--><figure class="illo illo-codes"><div class="tiles c3"><div class="t ok"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b><code>respCdeCat: 1</code></b><div class="tb">Incorrect data – the customer should enter it again.</div></div><div class="t mid"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b><code>respCdeCat: 2</code></b><div class="tb">Not now – try again later. <code>retryTim</code> (0–99) and <code>retryPrd</code> (0 min · 1 h · 2 days) say when.</div></div><div class="t bad"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><b><code>respCdeCat: 3</code></b><div class="tb">Never – the card is blocked by the card scheme. Do not try again.</div></div></div><figcaption>Three decline categories and what to tell the customer on your status page (only for cards of foreign banks).</figcaption></figure><!--/illo-->
+<p>In certain cases, the merchant will also receive, in the Postback request to the Callback URL, <strong>information about the reason a particular transaction was declined</strong>. This information will be found in the field below, where "x" is the number/code that is sent:</p>
+<div class="code-sample" data-title="Callback – decline reason">
+<pre data-label="JSON" data-lang="json">"extraData": {
+  "psp:fn.respCdeCat": "x"
+}</pre>
+</div>
+<p>Based on the value in the field <em>"<code>psp:fn.respCdeCat</code>",</em> within the object <em>"<code>extraData</code>"</em>, the merchant is in certain cases <strong>required to take action</strong>, which includes:</p><ul><li>an <strong>additional warning to the customer</strong> that no further transactions will be carried out on the merchant's side for a certain period, or even</li><li><strong>temporarily blocking the customer</strong> if they attempt new transactions with that card.</li></ul>
+<p>Listed below are the codes (<em>"x"</em> in the example above), their explanations, and the corresponding actions the merchant must take in each case:</p>
+<ul>
+<li><p><strong><code>"psp:fn.respCdeCat":"1"</code></strong></p>
+<p>The transaction with the customer's entered card data was not approved, meaning that one or more of the entered details were incorrect. The customer must <strong>re-enter the correct details</strong> for the transaction to be completed successfully.</p></li>
+<li><p><strong><code>"psp:fn.respCdeCat":"2"</code></strong></p>
+<p>The transaction with the entered card data will not be approved at this time. We recommend that the customer <strong>try again later</strong>. In certain cases, depending on the status of the card, two additional fields may appear in the "extraData" object, specifying the time frame for retrying the transaction:</p>
+<ul>
+<li>first the field <strong><code>"psp:fn.retryTim"</code>,</strong> which contains a value <strong>from 0 to 99</strong> and indicates the time, in minutes, hours, or days, that <strong>must be waited before retrying</strong>.</li>
+<li>and also the field <strong><code>"psp:fn.retryPrd"</code>,</strong> which indicates the unit of time linked to the previous field:
+<ul>
+<li><strong><code>"0"</code></strong> means minutes,</li>
+<li><strong><code>"1"</code></strong> means hours,</li>
+<li><strong><code>"2"</code></strong> means days.</li>
+</ul></li>
+</ul></li>
+<li><p><strong><code>"psp:fn.respCdeCat":"3"</code></strong></p>
+<p>The transaction with the customer's entered card data will <strong>never be approved</strong>, since the card is blocked on the card scheme's side. The customer should <strong>no longer attempt transactions with that card</strong>.</p></li>
+</ul>
+<p>For the cases listed above, the <strong>merchant must prepare appropriate error status pages</strong> containing messages that clearly reflect the meaning of each decline status.</p>
+<div class="callout note"><p><strong>Note:</strong> It is important to note that these decline codes <strong>will not appear for every transaction</strong>, but only in cases where the transaction was carried out with a <strong>card from one of the foreign banks</strong>.</p></div>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Unexpected statuses or errors: write to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> and include the transaction ID, the date and time, and the environment. All contacts: <a data-to="contacts" href="card/en/contacts/">2.3 Contacts and support</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

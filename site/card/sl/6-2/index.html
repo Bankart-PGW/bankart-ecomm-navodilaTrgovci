@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-sl-6-2"));})();</script>
+<title>9.2 Prednost storitve Pay by Link – Kartična plačila | Bankart Payment Gateway</title>
+<meta name="description" content="Takoj pripravljeno brez tehničnega predznanja in implementacije Brez spletne trgovine zadošča povezava, ki jo pošljete kupcu Prodaja prek pogovora družbena …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-2/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-2/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-2/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-2/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="9.2 Prednost storitve Pay by Link – Kartična plačila | Bankart Payment Gateway">
+<meta property="og:description" content="Takoj pripravljeno brez tehničnega predznanja in implementacije Brez spletne trgovine zadošča povezava, ki jo pošljete kupcu Prodaja prek pogovora družbena …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-2/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.2 Prednost storitve Pay by Link", "description": "Takoj pripravljeno brez tehničnega predznanja in implementacije Brez spletne trgovine zadošča povezava, ki jo pošljete kupcu Prodaja prek pogovora družbena …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-2/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Kartična plačila", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "9.2 Prednost storitve Pay by Link", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-2/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Kartična plačila</div><ul><li><a href="card/sl/quickstart/">Hiter začetek</a></li><li><a href="card/sl/2-1/">1.1 Potek spletne transakcije</a></li><li><a href="card/sl/1/">1.2 Slovar</a></li><li><a href="card/sl/3-1/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a></li><li><a href="card/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="card/sl/5-1/">3.1 Dostop do portala</a></li><li><a href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo s Payment Gateway-om</a></li><li><a href="card/sl/3-3/">4.1 Podpora procesiranju transakcij na strani trgovca</a></li><li><a href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a></li><li><a href="card/sl/3-5/">4.3 Tipi podprtih transakcij na Payment Gateway-u</a></li><li><a href="card/sl/3-6/">4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/sl/3-7/">4.5 Podpora spletnemu plačevanju na obroke</a></li><li><a href="card/sl/statuses/">5.1 Statusi transakcij in obvestila (callback)</a></li><li><a href="card/sl/4-7/">5.2 Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom</a></li><li><a href="card/sl/4-1/">6.1 Osnovne informacije</a></li><li><a href="card/sl/4-3/">6.2 Testne kartice</a></li><li><a href="card/sl/4-4/">6.3 Testiranje s simulacijskim konektorjem</a></li><li><a href="card/sl/4-5/">6.4 Testiranje xPays plačilnih metod</a></li><li><a href="card/sl/test-scenarios/">6.5 Testni scenariji</a></li><li><a href="card/sl/4-6/">7 Prehod v produkcijsko okolje</a></li><li><a href="card/sl/5-2/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="card/sl/6-1/">9.1 Opis storitve Pay by Link</a></li><li><a href="card/sl/6-2/">9.2 Prednost storitve Pay by Link</a></li><li><a href="card/sl/6-3/">9.3 Shema delovanja poteka storitve Pay by Link</a></li><li><a href="card/sl/6-4/">9.4 Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala</a></li><li><a href="card/sl/6-5/">9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link</a></li><li><a href="card/sl/7-1/">10.1 Obvezni in neobvezni parametri v PBL API klicu</a></li><li><a href="card/sl/7-2/">10.2 Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije</a></li><li><a href="card/sl/7-3/">10.3 Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije</a></li><li><a href="card/sl/7-4/">10.4 Pošiljanje povezave kupcu</a></li><li><a href="card/sl/7-5/">10.5 Status uspešnih, neuspešnih in preklicanih transakcij</a></li><li><a href="card/sl/7-6/">10.6 Spremljanje statusa plačila preko Callback URL</a></li><li><a href="card/sl/8/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">9. Pay by Link prek uporabniškega vmesnika › Prednost storitve Pay by Link</div>
+    <h1 id="h1">Prednost storitve Pay by Link</h1>
+    <article class="content" id="content"><!--illo--><figure class="illo illo-tiles"><div class="tiles"><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>Takoj pripravljeno</b><div class="tb">brez tehničnega predznanja in implementacije</div></div><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Brez spletne trgovine</b><div class="tb">zadošča povezava, ki jo pošljete kupcu</div></div><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><b>Prodaja prek pogovora</b><div class="tb">družbena omrežja, telefon – npr. vplivneži, oddajalci apartmajev</div></div></div><figcaption>Komu je Pay by Link namenjen.</figcaption></figure><!--/illo-->
+<p>Prednost storitve je, da za uporabo trgovec <strong>ne potrebuje tehničnega predznanja</strong> implementacije plačilnih instrumentov preko spleta, saj je rešitev za trgovca zelo enostavna in <strong>pripravljena za takojšnjo uporabo</strong>.</p>
+<p>Storitev je primerna v kolikor trgovec <strong>nima svoje spletne strani ali spletne trgovine</strong> in v večjem deležu izvaja promocijo oz. ponudbo preko socialnih omrežij ali telefonskih klicev (npr. infulencerji, lastniki počitniških apartmajev, itd.).</p>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flikc-en-6-2"));})();</script>
+<title>4.6 API call response – with customer redirect – Flik Connect | Bankart Payment Gateway</title>
+<meta name="description" content="This is the default behaviour at an online point of sale : the merchant receives a redirect address for the customer in response to the initial API call …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-2/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-2/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/6-2/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/6-2/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.6 API call response – with customer redirect – Flik Connect | Bankart Payment Gateway">
+<meta property="og:description" content="This is the default behaviour at an online point of sale : the merchant receives a redirect address for the customer in response to the initial API call …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-2/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.6 API call response – with customer redirect", "description": "This is the default behaviour at an online point of sale : the merchant receives a redirect address for the customer in response to the initial API call …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-2/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Flik Connect – technical documentation for integrating online Flik payments", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik Connect", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.6 API call response – with customer redirect", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-2/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik Connect</div><ul><li><a href="flikc/en/quickstart/">Quick start</a></li><li><a href="flikc/en/1-1/">1.1 Flik online via the Flik Connect interface</a></li><li><a href="flikc/en/1-2/">1.2 Glossary of terms</a></li><li><a href="flikc/en/2/">2.1 What you need</a></li><li><a href="flikc/en/requirements/">2.2 Technical requirements</a></li><li><a href="flikc/en/contacts/">2.3 Contacts and support</a></li><li><a href="flikc/en/3-1/">3.1 Creating an account</a></li><li><a href="flikc/en/3-2/">3.2 Creating an application</a></li><li><a href="flikc/en/3-3/">3.3 Subscribing to the API</a></li><li><a href="flikc/en/3-4/">3.4 Generating a Hash Key</a></li><li><a href="flikc/en/4-1/">4.1 Signing requests</a></li><li><a href="flikc/en/4-2/">4.2 Identifiers</a></li><li><a href="flikc/en/5-1/">4.3 Payment flow – without an available alias (with redirection)</a></li><li><a href="flikc/en/5-2/">4.4 Payment flow – with an available alias (without redirection)</a></li><li><a href="flikc/en/6-1/">4.5 Initial API call</a></li><li><a href="flikc/en/6-2/">4.6 API call response – with customer redirect</a></li><li><a href="flikc/en/6-3/">4.7 API call response – without redirect</a></li><li><a href="flikc/en/6-5/">4.8 Checking the payment status</a></li><li><a href="flikc/en/5-3/">4.9 Refund and payout flow (Refund / Payout)</a></li><li><a href="flikc/en/7-1/">4.10 Refund</a></li><li><a href="flikc/en/7-2/">4.11 Payout</a></li><li><a href="flikc/en/4-3/">5.1 Request statuses</a></li><li><a href="flikc/en/6-4/">5.2 Payment result (callback)</a></li><li><a href="flikc/en/errors/">5.3 Errors and what to do</a></li><li><a href="flikc/en/8-1/">6.1 Test call</a></li><li><a href="flikc/en/8-2/">6.2 Signing test requests</a></li><li><a href="flikc/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flikc/en/production/">7 Moving to the production environment</a></li><li><a href="flikc/en/monitoring/">8 Monitoring transactions</a></li><li><a href="flikc/en/9-1/">9.1 Functionality overview</a></li><li><a href="flikc/en/9-2/">9.2 User experience</a></li><li><a href="flikc/en/9-3/">9.3 Technical integration of exceptions</a></li><li><a href="flikc/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Technical integration › API call response – with customer redirect</div>
+    <h1 id="h1">API call response – with customer redirect</h1>
+    <article class="content" id="content"><p>This is the <strong>default behaviour at an online point of sale</strong>: the merchant receives a <strong>redirect address</strong> for the customer in response to the initial API call.</p>
+<p>Example response when the alias is provided:</p>
+<div class="code-sample" data-title="API call response – alias provided">
+<pre data-label="Response" data-lang="json">{
+    "responseData": {
+        "paymentId": "00e7529a-2036-44e5-bd7b-1905cff55eb1",
+        "merchantTransactionId": "flik-20260904134026-4j67b",
+        "endToEndId": "FMTASI20202609041540277ADQfI0unO67U",
+        "transactionId": "35931",
+        "transactionStatus": "RQST",
+        "flikTypeDescription": "Ecommerce"
+    },
+    "customData": {
+        "expireDateTime": "2026-09-04T15:45:26+02:00",
+        "redirectUrl": "https://api-test.bankart.si/psd2-test/hub/alias-timer/timer?paymentId=00e7529a-2036-44e5-bd7b-1905cff55eb1"
+    }
+}</pre>
+</div>
+<p><strong>Redirect the customer</strong> to the received <code>redirectUrl</code> – either as a <strong>full-page redirect or within an iFrame</strong> element. Since an alias was provided, the customer is shown a <strong>countdown timer</strong>.</p>
+<p>Once the customer confirms or rejects the request, they are redirected back to the merchant’s page, to one of the addresses provided in the initial call:</p>
+<ul>
+<li><code>successUrl</code> – the customer <strong>confirmed</strong> the request and the payment was successfully executed.</li>
+<li><code>cancelUrl</code> – the customer <strong>rejected</strong> the payment request.</li>
+<li><code>errorUrl</code> – an <strong>error</strong> occurred while executing the payment (technical error, insufficient funds, etc.).</li>
+</ul>
+<p>If the customer does not confirm the payment, or Flik Connect does not receive the status result, Flik Connect will <strong>try again to obtain status information once the request expires</strong>; during this time, the display is refreshed for the customer with a new countdown timer.</p>
+<div class="callout note"><p><strong>Note:</strong> This applies <strong>only to transactions of the e-commerce type</strong>.</p></div>
+<p>For transactions of the <strong>in-person and out-of-band types</strong>, the <strong>countdown timer is not shown</strong>, due to the nature of the payment or the longer validity period of the request.</p>
+<p>For the out-of-band type, <strong>only a screen with the payment amount and the request’s validity deadline</strong> is shown.</p>
+<figure><img src="img/flikc-en/p23-1.png" alt="Bankart countdown timer page (4:57) asking the customer, in Slovenian, to confirm the payment request in their Flik application, with the merchant’s address, amount and date" loading="lazy"></figure>
+<p><strong>If the alias is not provided</strong> in the API call, the customer is shown an <strong>entry form</strong> prompting them to enter their alias or Flik contact detail.</p>
+<figure><img src="img/flikc-en/p23-2.png" alt="Bankart alias entry form (in Slovenian) showing purchase details (merchant, website, amount) and a field for the Flik e-mail or phone number, with Cancel and Pay buttons" loading="lazy"></figure>
+<p>When the merchant does not provide an alias, the <strong>response received from Flik Connect also differs</strong>:</p>
+<div class="code-sample" data-title="API call response – alias not provided">
+<pre data-label="Response" data-lang="json">{
+  "responseData": {
+    "merchantTransactionId": "flik-2075758116121-42",
+    "flikTypeDescription": "Ecommerce"
+  },
+  "customData": {
+    "redirectUrl": "https://api-test.bankart.si/psd2-test/hub/alias-timer/alias?paymentId=a69f6298-7ef9-41a5-b4ae-858acb9c6125"
+  }
+}</pre>
+</div>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-en-test-credentials"));})();</script>
+<title>3.2 Data for the connecting to the Payment Gateway – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="Data for entering the Payment Gateway portal is sent via two channels: e-mail address , which is given when the merchant is input into the Bankart system …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-credentials/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-credentials/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="3.2 Data for the connecting to the Payment Gateway – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="Data for entering the Payment Gateway portal is sent via two channels: e-mail address , which is given when the merchant is input into the Bankart system …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-credentials/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.2 Data for the connecting to the Payment Gateway", "description": "Data for entering the Payment Gateway portal is sent via two channels: e-mail address , which is given when the merchant is input into the Bankart system …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-credentials/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementation of Flik payment method for e-commerce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "3.2 Data for the connecting to the Payment Gateway", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-credentials/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/en/quickstart/">Quick start</a></li><li><a href="flik/en/what-is-flik/">1.1 What is Flik?</a></li><li><a href="flik/en/glossary/">1.2 Glossary of terms</a></li><li><a href="flik/en/main-steps/">2.1 Main steps for introducing support</a></li><li><a href="flik/en/basic-info/">2.2 Basic information</a></li><li><a href="flik/en/contacts/">2.3 Contacts and support</a></li><li><a href="flik/en/ui-access/">3.1 Access to the portal</a></li><li><a href="flik/en/test-credentials/">3.2 Data for the connecting to the Payment Gateway</a></li><li><a href="flik/en/api-calls/">4.1 Specification of API calls for Flik remote payments</a></li><li><a href="flik/en/statuses/">5.1 Statuses and payment result</a></li><li><a href="flik/en/errors/">5.2 Errors and what to do</a></li><li><a href="flik/en/test-basic-info/">6.1 Basic information</a></li><li><a href="flik/en/test-simulator/">6.2 Testing payments with the simulator</a></li><li><a href="flik/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flik/en/production/">7 Transition to production environment</a></li><li><a href="flik/en/ui-overview/">8.1 Overview of the graphical interface</a></li><li><a href="flik/en/ui-export/">8.2 Export of the list of completed transactions</a></li><li><a href="flik/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">3. Access and connection data › Data for the connecting to the Payment Gateway</div>
+    <h1 id="h1">Data for the connecting to the Payment Gateway</h1>
+    <article class="content" id="content"><p>Data for entering the Payment Gateway portal is sent via two channels:</p>
+<ul>
+  <li><strong>e-mail address</strong>, which is given when the merchant is input into the Bankart system. Through this channel, instructions for integration will be sent, as well as the <strong>password for accessing the portal</strong>, which <strong>must be changed immediately upon registration</strong>.</li>
+  <li><strong>SMS text message</strong> to the number provided when inputing merchant into the Bankart system. The <strong>username</strong> to access the portal will be sent via this channel.</li>
+</ul>
+
+<p>When you receive data from Bankart for loging into the portal, you also need to collect data for connecting/integrating terminals on merchants side, which is shown step by step below:</p>
+
+<ol>
+  <li><strong>Step:</strong> After logging in to the Payment Gateway portal, select the <strong>"Connectors" tab</strong> on the left (<em>marked in green</em>):
+    <figure><img src="img/flik-en/p16-2.png" alt="Payment Gateway portal menu with the Connectors tab marked in green" loading="lazy"></figure>
+  </li>
+  <li><strong>Step:</strong> A list of all terminals or connectors is displayed. For each of these connectors, by clicking on the <strong>"Show" button</strong> on the right, you will find information that is important for integration or connection to the Payment Gateway. Connectors that end with <strong>"Sim" are simulation connectors</strong> and are used for integration testing before the merchant goes into production. In your case, the <strong>data for Flik connectors should be copied to your system</strong>.<br>More about this is written in the next subsection.
+    <figure><img src="img/flik-en/p16-3.png" alt="List of connectors with Show buttons on the right" loading="lazy"></figure>
+  </li>
+  <li><strong>Step</strong>: The image below shows all the information about the connector, but the main information that the merchant needs in this menu to connect to the Gateway is:
+    <ol type="a">
+      <li>API Key</li>
+      <li>Shared Secret (it is necessary to click on "show" to show the whole string)</li>
+    </ol>
+    <figure><img src="img/flik-en/p16-4.png" alt="Connector details with Api Key and Shared Secret" loading="lazy"></figure>
+  </li>
+  <li><strong>Step</strong>: after the data for each of the desired connectors has been copied to the merchant's system, you must select the <strong>"Users" tab</strong> on the left side of the menu:
+    <figure><img src="img/flik-en/p17-2.png" alt="Payment Gateway portal menu with the Users tab marked in green" loading="lazy"></figure>
+  </li>
+  <li><strong>Step:</strong> A list of all users that the merchant has is displayed.
+    <ul>
+      <li>There can be <strong>more users of the WEB type</strong>, as these are users for whom the merchant provides access to the Payment Gateway portal and review of transactions (we suggest a <strong>maximum of 3</strong> created by Bankart).</li>
+      <li>There is usually <strong>only one API type user</strong>, as the connection to the Payment Gateway is enabled only through this user.</li>
+    </ul>
+    <p>We have already sent the data for the WEB main user, so at the end, the merchant <strong>must also copy the API username</strong> (marked in green). For the same API user the merchants web user must click on the <strong>"Reset Password" button</strong> (marked in red) on the right side.</p>
+    <figure><img src="img/flik-en/p17-3.png" alt="List of users with the API username marked in green and the Reset Password button marked in red" loading="lazy"></figure>
+  </li>
+  <li><strong>Step</strong>: The API password generation menu appears. By clicking on the <strong>"Generate" option</strong> (marked in green) under the Password field, a password is generated. This password <strong>must be copied into the merchant's systems</strong>, and then click the <strong>"Reset Password" button</strong> (marked in yellow) on the bottom right. This saves the password in the Payment Gateway system.
+    <figure><img src="img/flik-en/p17-4.png" alt="Reset Password screen with the Generate option marked in green and the Reset Password button marked in yellow" loading="lazy"></figure>
+  </li>
+</ol>
+
+<div class="callout warn">
+  <p><strong>IMPORTANT:</strong> The generation of the new API password should be done <strong>only once, or at the first login</strong>. Before the password generation process is completed, it must be saved and copied to the merchant's backend systems so that the merchant can connect to the Payment Gateway. If the API password is changed after the merchant has been in production for a long time and uses the API password generated at the initial login, the connection between the merchant and the Payment Gateway will be <strong>TERMINATED</strong> after the subsequent password change, and the transactions can <strong>NOT be initiated</strong> and executed correctly!</p>
+</div>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Problems logging in to the portal or with the connection data received: Bankart support, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. All contacts: <a data-to="contacts" href="flik/en/contacts/">2.3 Contacts and support</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

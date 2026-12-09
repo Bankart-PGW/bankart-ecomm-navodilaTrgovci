@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#faq-en-q-xpays-integration"));})();</script>
+<title>What do we need to do to offer Google Pay and Apple Pay to customers? | Bankart Payment Gateway</title>
+<meta name="description" content="You must support a classic transaction type (debit or pre-authorisation), as only then can the HPP be displayed, where the customer selects the payment …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/q-xpays-integration/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/q-xpays-integration/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-xpays-integration/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-xpays-integration/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="What do we need to do to offer Google Pay and Apple Pay to customers? | Bankart Payment Gateway">
+<meta property="og:description" content="You must support a classic transaction type (debit or pre-authorisation), as only then can the HPP be displayed, where the customer selects the payment …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/q-xpays-integration/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/q-xpays-integration/", "mainEntity": [{"@type": "Question", "name": "What do we need to do to offer Google Pay and Apple Pay to customers?", "acceptedAnswer": {"@type": "Answer", "text": "You must support a classic transaction type (debit or pre-authorisation), as only then can the HPP be displayed, where the customer selects the payment method by clicking a button. Via Bankart's HPP: registration, certificates and implementation are handled by the bank and Bankart. You check the functionality with a test transaction, clearly show the option on the payment method selection screen (e.g. “Card payment / Google Pay / Apple Pay”) and adapt the status pages to show that the payment was made with Google Pay or Apple Pay. Separate terminal for Google Pay or Apple Pay via a customised HPP – each method is shown as a separate payment option. With the payment.js integration , only Google Pay can be displayed directly on your site (in an iFrame); Apple Pay must work as a separate terminal via the HPP. In a mobile app , we recommend separate terminals and displaying Bankart's payment mask in a WebView. You can tell which method was used from the cardHolder field in the callback. These payment methods are not available to merchants using integrators or a server-to-server connection."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Frequently asked questions", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/"}, {"@type": "ListItem", "position": 3, "name": "What do we need to do to offer Google Pay and Apple Pay to customers?", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/q-xpays-integration/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">Frequently asked questions › Google Pay, Apple Pay and Click to Pay</div>
+    <h1 id="h1">What do we need to do to offer Google Pay and Apple Pay to customers?</h1>
+    <article class="content" id="content"><p>You must support a classic transaction type (debit or pre-authorisation), as only then can the HPP be displayed, where the customer selects the payment method by clicking a button.</p><ul><li><strong>Via Bankart's HPP:</strong> registration, certificates and implementation are handled by the bank and Bankart. You check the functionality with a test transaction, clearly show the option on the payment method selection screen (e.g. “Card payment / Google Pay / Apple Pay”) and adapt the status pages to show that the payment was made with Google Pay or Apple Pay.</li><li><strong>Separate terminal</strong> for Google Pay or Apple Pay via a customised HPP – each method is shown as a separate payment option.</li><li><strong>With the payment.js integration</strong>, only Google Pay can be displayed directly on your site (in an iFrame); Apple Pay must work as a separate terminal via the HPP.</li><li><strong>In a mobile app</strong>, we recommend separate terminals and displaying Bankart's payment mask in a WebView.</li></ul><p>You can tell which method was used from the <code>cardHolder</code> field in the callback. These payment methods are not available to merchants using integrators or a server-to-server connection.</p><ul><li><a href="card/en/3-6/">3-6</a></li><li><a href="card/en/3-6/">3-6</a></li></ul><p><a href="faq/en/">All questions →</a></p></article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

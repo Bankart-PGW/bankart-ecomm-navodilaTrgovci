@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-8"));})();</script>
+<title>Change log – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="March 2025: Handling by merchants in the case of a declined transaction (page 25, subsection 4.6.); Instructions for using the Pay by Link service via API …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/8/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/8/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/8/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/8/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="Change log – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="March 2025: Handling by merchants in the case of a declined transaction (page 25, subsection 4.6.); Instructions for using the Pay by Link service via API …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/8/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Change log", "description": "March 2025: Handling by merchants in the case of a declined transaction (page 25, subsection 4.6.); Instructions for using the Pay by Link service via API …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/8/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "Change log", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/8/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">Change log</div>
+    <h1 id="h1">Change log</h1>
+    <article class="content" id="content"><ul>
+<li>March 2025:
+<ul>
+<li>Handling by merchants in the case of a declined transaction (page 25, subsection 4.6.);</li>
+<li>Instructions for using the Pay by Link service via API call (page 40, section 7.).</li>
+</ul></li>
+<li>April 2025:
+<ul>
+<li>Multiple partial captures of a single transaction – Multiple Capture transactions (page 10, subsection 3.5.1.1).</li>
+</ul></li>
+<li>December 2025
+<ul>
+<li>Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay) - page 19, subsection 3.6.;</li>
+<li>Testing xPays payment methods – page 31, subsection 4.5;</li>
+<li>Removal of Multiple partial captures of a single transaction – Multiple Capture transactions, until full support is available.</li>
+</ul></li>
+<li>June 2026
+<ul>
+<li>Update of the Pay by Link instructions and translation into Slovenian.</li>
+</ul></li>
+<li>September 2026
+<ul>
+<li>Click to Pay integration and user experience – page 26, subsection 3.6.3</li>
+<li>Testing the C2P payment method – page 41, subsection 4.5.2</li>
+</ul></li>
+<li>December 2026
+<ul>
+<li>Main steps for introducing support (subsection 3.1): registering the merchant in EMV 3D Secure via Mastercard Connect is no longer required – the data for Visa and Mastercard merchants is taken automatically based on the bank's ACQ ID.</li>
+<li>Unified chapter structure for all payment methods (Overview, Before you start, Access and connection data, Technical integration, Statuses, errors and notifications, Testing, Moving to the production environment, Monitoring transactions). The content is the same, the chapter numbers changed; old links still work. New pages: 2.3 Contacts and support and 5.1 Transaction statuses and notifications (callback); every chapter ends with a “Who to contact?” note.</li>
+<li>For an easier overview: a new Quick start page, API cards with code examples in cURL, PHP, Node.js, Java and C# (the page remembers the chosen language), a Test scenarios page, checklists you can tick off, page tags (audience, environment, reading time), search across all instructions at once (shortcut /) and printing or saving pages as PDF.</li>
+<li>Bankart Assist: the button at the bottom right opens a helper that looks for the answer to your question in the instructions and the FAQ and links to the source. If there is no answer, it prepares an e-mail to Bankart support with the question already filled in. Everything runs in the browser; questions are not sent anywhere.</li>
+</ul></li>
+</ul>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

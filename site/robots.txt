@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/sitemap.xml

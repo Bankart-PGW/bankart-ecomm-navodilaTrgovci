@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-sl-6-5"));})();</script>
+<title>9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link – Kartična plačila | Bankart Payment Gateway</title>
+<meta name="description" content="Tu so opisani vsi razdelki, ki so relevantni za proženje Pay by Link transakcije. Če razdelek ni opisan, potem polj, ki jih vsebuje ni potreno polniti , saj …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/6-5/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link – Kartična plačila | Bankart Payment Gateway">
+<meta property="og:description" content="Tu so opisani vsi razdelki, ki so relevantni za proženje Pay by Link transakcije. Če razdelek ni opisan, potem polj, ki jih vsebuje ni potreno polniti , saj …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link", "description": "Tu so opisani vsi razdelki, ki so relevantni za proženje Pay by Link transakcije. Če razdelek ni opisan, potem polj, ki jih vsebuje ni potreno polniti , saj …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Kartična plačila", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/6-5/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Kartična plačila</div><ul><li><a href="card/sl/quickstart/">Hiter začetek</a></li><li><a href="card/sl/2-1/">1.1 Potek spletne transakcije</a></li><li><a href="card/sl/1/">1.2 Slovar</a></li><li><a href="card/sl/3-1/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a></li><li><a href="card/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="card/sl/5-1/">3.1 Dostop do portala</a></li><li><a href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo s Payment Gateway-om</a></li><li><a href="card/sl/3-3/">4.1 Podpora procesiranju transakcij na strani trgovca</a></li><li><a href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a></li><li><a href="card/sl/3-5/">4.3 Tipi podprtih transakcij na Payment Gateway-u</a></li><li><a href="card/sl/3-6/">4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/sl/3-7/">4.5 Podpora spletnemu plačevanju na obroke</a></li><li><a href="card/sl/statuses/">5.1 Statusi transakcij in obvestila (callback)</a></li><li><a href="card/sl/4-7/">5.2 Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom</a></li><li><a href="card/sl/4-1/">6.1 Osnovne informacije</a></li><li><a href="card/sl/4-3/">6.2 Testne kartice</a></li><li><a href="card/sl/4-4/">6.3 Testiranje s simulacijskim konektorjem</a></li><li><a href="card/sl/4-5/">6.4 Testiranje xPays plačilnih metod</a></li><li><a href="card/sl/test-scenarios/">6.5 Testni scenariji</a></li><li><a href="card/sl/4-6/">7 Prehod v produkcijsko okolje</a></li><li><a href="card/sl/5-2/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="card/sl/6-1/">9.1 Opis storitve Pay by Link</a></li><li><a href="card/sl/6-2/">9.2 Prednost storitve Pay by Link</a></li><li><a href="card/sl/6-3/">9.3 Shema delovanja poteka storitve Pay by Link</a></li><li><a href="card/sl/6-4/">9.4 Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala</a></li><li><a href="card/sl/6-5/">9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link</a></li><li><a href="card/sl/7-1/">10.1 Obvezni in neobvezni parametri v PBL API klicu</a></li><li><a href="card/sl/7-2/">10.2 Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije</a></li><li><a href="card/sl/7-3/">10.3 Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije</a></li><li><a href="card/sl/7-4/">10.4 Pošiljanje povezave kupcu</a></li><li><a href="card/sl/7-5/">10.5 Status uspešnih, neuspešnih in preklicanih transakcij</a></li><li><a href="card/sl/7-6/">10.6 Spremljanje statusa plačila preko Callback URL</a></li><li><a href="card/sl/8/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">9. Pay by Link prek uporabniškega vmesnika › Podroben opis razdelkov za vnos podatkov v maski Pay by Link</div>
+    <h1 id="h1">Podroben opis razdelkov za vnos podatkov v maski Pay by Link</h1>
+    <article class="content" id="content"><p>Tu so opisani vsi razdelki, ki so relevantni za proženje Pay by Link transakcije. Če razdelek ni opisan, potem polj, ki jih vsebuje <strong>ni potreno polniti</strong>, saj le ti niso relevantni za proženje transakcije.</p>
+
+<h2 id="s-6-5-1">9.5.1 Razdelek Transakcija (angl. Transaction)</h2>
+<p>V tem razdelku je potrebno <strong>obvezno izpolniti</strong> že zgoraj omenjena polja:</p>
+<ul>
+  <li>Najprej mora trgovec določiti enega izmed <strong>Tipov transakcij (Transaction Type*)</strong>, ki so iz strani banke dovoljeni trgovcu.</li>
+  <li>Obvezno je potrebno določiti tudi <strong>Znesek (Amount)</strong> za plačilo in <strong>Valuto (Currency)</strong> države trgovca (EUR, MKD, BAM).</li>
+</ul>
+<p>V primeru, da se izbere tip transakcije ali valuta, ki ni podprta, se temu primerno izpiše pojavno okno z opozorilom. Dodatno polje Opis (Description), kjer se poljubno vnese podatke za trgovčevo evidenco, kot je recimo ime produkta ali storitve, ki jo trgovec prodaja.</p>
+<p>Prav tako je možno določiti, da se <strong>ID transakcije samodejno ustvari</strong>, če je le to označeno s kljukico (na sliki označeno z rdečo barvo). V primeru, da se trgovec ne odloči za avtomatsko generiran ID nakupa, ga lahko sam določi.</p>
+<p><em>Primer: Trgovec ustvari avtomatsko generirano transakcijo na datum 20.09.2023 ob 8:45:18 uri, ki jo sistem poimenuje »VT-23092084518«. V primeru, da je trgovec pozabil zaračunati dodatno storitev in jo želi dodatno kasneje zaračunati ter želi imeti boljšo evidenco »povezanih« transakcij, lahko na koncu doda »-01« in tako dodatno transakcijo poimenuje »VT-23092084518-01«, ki bo poimenovana skoraj enako kot prvotna transakcija. Trgovec pa lahko le-to določi tudi po nekem svojem ključu, ki ga uporablja za tak ID.</em></p>
+<figure><img src="img/card-sl/p52-1.png" alt="Razdelek Transakcija s polji Tip transakcije, Znesek, Valuta, Opis in kljukico za samodejni ID transakcije" loading="lazy"><figcaption>Slika 55: Razdelek Transakcija po poljih</figcaption></figure>
+
+<h2 id="s-6-5-2">9.5.2 Razdelek Dodatni podatki o transakciji (angl. Additional Transaction Data)</h2>
+<p>V tem razdelku <strong>ni obveznih polj</strong>, so pa vseeno polja, ki lahko vplivajo na transakcijo. Eno izmed takih polj je <strong>izbira jezika (Language)</strong> v katerem se vnosna maska za vnos kartičnih podatkov naloži na strani kupca. Ta maska je podprta v 19 jezikih.</p>
+<p>Ostala polja so manj pomembna in jih za potrebe proženja transakcij ni obvezno izpolniti in zaenkrat tudi ni predvideno, da se polnijo. <strong>Izjema je zadnje polje »Expiration in Minutes«.</strong></p>
+<p>V primeru, da trgovec želi časovno omejiti čas dostopnosti do kreirane povezave je pomembno, da v polju <strong>»Expiration in Minutes«</strong> omeji dostopnost povezave z željenim omejenim številom minut.</p>
+<ul>
+  <li>Trgovec vpiše <strong>krajši ali enak čas trajanja</strong> kot je nastavljen v osnovi: <strong>4320 minut (oz. 72 ur/3 dni)</strong>.</li>
+  <li>V primeru, da je to polje prazno, bo po privzeto določenem času povezava veljala <strong>72 ur</strong>.</li>
+</ul>
+<p><em>Primer: če bo trgovec vpisal v to polje »60« bo le ta veljal 60 minut in ne 4320 minut (oz. 72 ur).</em></p>
+<figure><img src="img/card-sl/p53-1.png" alt="Razdelek Dodatni podatki o transakciji s polji Jezik, Dodatni ID, Meta podatki in Poteklo bo v toliko minutah" loading="lazy"><figcaption>Slika 56: Razdelek Dodatni podatki o transakciji po poljih</figcaption></figure>
+
+<h2 id="s-6-5-3">9.5.3 Razdelek Stranka (angl. Customer)</h2>
+<p>V tem razdelku trgovec vpiše podatke za identifikacijo kupca. Ime (First name) in priimek (Last name) <strong>nista obvezna</strong> polja. <strong>Obvezno polje je identifikacija kupca (Identification)</strong>, ali pa z drugo besedo rečeno tudi referenčna oznaka kupca. V tem polju se lahko vnesejo črke, številke in simboli. V primeru, da trgovec ne uporablja Pay by Link API rešitve in te vrednosti ne potrebuje za svojo interno uporabo, vnese poljubno vrednost.</p>
+<p><strong>Obvezno je tudi polje za vnos elektronskega naslova (Email).</strong> To polje se uporablja tudi za avtomatsko pošilanje povezave do transakcije, prav tako pa se uporabi za pravilno procesiranje transakcije pri kartičnih shemah.</p>
+<figure><img src="img/card-sl/p53-2.png" alt="Razdelek Stranka s polji Ime, Priimek, Identifikacija in E-pošta" loading="lazy"><figcaption>Slika 57: Razdelek Stranka po poljih</figcaption></figure>
+
+<h2 id="s-6-5-4">9.5.4 Razdelek Dodatni podatki o stranki (angl. Customer Billing Data)</h2>
+<p>Podatki v tem razdelku so <strong>neobvezni</strong>. Razdelek omogoča trgovcu vnos podatkov o stranki v primeru, da trgovec želi evidentirati oz. povezati določeno transakcijo s stranko. Ti podatki so vidni v pregledu podrobnosti (logov) posamezne transakcije (točka <a data-to="5-2" data-anchor="s-5-2-1" href="card/sl/5-2/">8.1.1.</a>) v razdelku »Podatki o stranki«.</p>
+<figure><img src="img/card-sl/p54-1.png" alt="Razdelek Dodatni podatki o stranki s polji Datum rojstva, Spol, Podjetje in Identifikacija osebnega dokumenta" loading="lazy"><figcaption>Slika 58: Razdelek Stranka po poljih</figcaption></figure>
+
+<h2 id="s-6-5-5">9.5.5 Razdelek Naslov za račun (angl. Customer Billing Data)</h2>
+<p>Tu je potrebno izpolnit polja, ki določajo prebivališče kupca.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Znotraj tega razdelka so <strong>določena polja obvezna, čeprav niso označena z »*«</strong>, saj so to podatki, ki so pomembni za pravilno procesiranje transakcij pri kartičnih shemah in se razlikuejo med regijami.</p></div>
+<p><strong>Obvezna polja</strong>, ki jih je potrebno vnesti v Sloveniji za uspešno procesiranje transakcije so:</p>
+<ul>
+  <li>naslov kupca (Address 1),</li>
+  <li>mesto (City),</li>
+  <li>poštna številka (Post Code),</li>
+  <li>država (Country).</li>
+</ul>
+<p>Prav tako lahko trgovec (neobvezno) vpiše telefonsko številko kupca (Phone).</p>
+<figure><img src="img/card-sl/p54-2.png" alt="Razdelek Naslov za račun s polji za naslov, mesto, poštno številko, državo in telefon" loading="lazy"><figcaption>Slika 59: Razdelek Naslov za račun po poljih</figcaption></figure>
+
+<h2 id="s-6-5-6">9.5.6 Razdelek Naslov za pošiljanje (angl. Customer Shipping Data)</h2>
+<p>Vsa polja v tem razdelku so <strong>neobvezna</strong>. Ti se izpolnijo v primeru, da je dostava naslovljena na drugo osebo ali pa na podjetje, kot na podatke, ki so bili podani v razdelku »Naslov za račun«.</p>
+<figure><img src="img/card-sl/p55-1.png" alt="Razdelek Naslov za pošiljanje s polji za ime, podjetje, naslov in telefon" loading="lazy"><figcaption>Slika 60: Razdelek Naslov za pošiljanja po poljih</figcaption></figure>
+
+<h2 id="s-6-5-7">9.5.7 Razdelek Izdelki (angl. Items)</h2>
+<p>Tudi v tem razdelku so vsa polja <strong>neobvezna</strong>. V tem razdelku je možno dodati nekaj osnovnih podatkov o prodanih izdelkih/storitvah. Vnese se lahko ID številko izdelka (Item Identification), naziv izdelka (Item name), opis izdelka (Item description), količino (Item Quantity) za vsak posamezen kupljen izdelek, ceno izdelka (Item Price) in ponovno tudi valuto (Item Currency). S klikom na gumb »<em>Add Item</em>« je možno dodati več dodatnih izdelkov.</p>
+<p>Vnešeni podatki v tem razdelku se <strong>kupcu trenutno ne bodo nikjer prikazali</strong> in so prikazani le trgovcu znotraj uporabniškega vmesnika na strani pregleda transakcije, kasneje, ko bo podprto, pa bodo prikazani v avtomatsko generiranem emailu ob kreiranju plačilne povezave.</p>
+<figure><img src="img/card-sl/p55-2.png" alt="Razdelek Izdelki s polji za identifikacijo, ime, opis, število, ceno in valuto izdelka" loading="lazy"><figcaption>Slika 61: Razdelek Izdelki po poljih</figcaption></figure>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Omogočanje storitve Pay by Link uredite s svojo banko, tehnična vprašanja naslovite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. Vsi kontakti: <a data-to="contacts" href="card/sl/contacts/">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

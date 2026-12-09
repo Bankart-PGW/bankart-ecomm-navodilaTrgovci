@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-5-1"));})();</script>
+<title>3.1 Portal access – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="Web portal for merchants gateway.bankart.si/en/login In the portal you review transactions and obtain the connection data (API Key, Shared Secret …). Open …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/5-1/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/5-1/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/5-1/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/5-1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="3.1 Portal access – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="Web portal for merchants gateway.bankart.si/en/login In the portal you review transactions and obtain the connection data (API Key, Shared Secret …). Open …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/5-1/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.1 Portal access", "description": "Web portal for merchants gateway.bankart.si/en/login In the portal you review transactions and obtain the connection data (API Key, Shared Secret …). Open …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/5-1/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "3.1 Portal access", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/5-1/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">3. Access and connection data › Portal access</div>
+    <h1 id="h1">Portal access</h1>
+    <article class="content" id="content"><div class="portal-hero"><div><span class="ph-label">Web portal for merchants</span><a class="ph-url" href="https://gateway.bankart.si/en/login" target="_blank" rel="noopener">gateway.bankart.si/en/login</a><p>In the portal you <strong>review transactions</strong> and <strong>obtain the connection data</strong> (API Key, Shared Secret …).</p></div><a class="ph-btn" href="https://gateway.bankart.si/en/login" target="_blank" rel="noopener">Open portal ↗</a></div>
+<div class="info-grid">
+<div><b>Separate access</b><p>The <strong>portal</strong> username and password are <strong>separate from the API interface access</strong>. How you receive them is described in chapter <a data-to="4-2" href="card/en/4-2/">3.2</a>.</p></div>
+<div><b>Password reset</b><p>The e-mail address you provide <strong>when arranging the formalities with the bank</strong> is also used for <strong>password resets</strong>.</p></div>
+<div><b>Data changes</b><p>You manage all data changes (e-mail, phone number, users …) <strong>with your bank</strong>.</p></div>
+<div><b>Login problems</b><p>Write to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> – also if anything is unclear or you have problems using the portal.</p></div>
+</div>
+<figure class="fig-narrow"><img src="img/card-en/p43-1.png" alt="Login screen of the Bankart Payment Gateway portal" loading="lazy"><figcaption>Figure 2: Entry point for the Payment Gateway portal</figcaption></figure>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

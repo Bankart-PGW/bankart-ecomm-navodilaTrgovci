@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flikc-en-3-2"));})();</script>
+<title>3.2 Creating an application – Flik Connect | Bankart Payment Gateway</title>
+<meta name="description" content="To subscribe to the Flik Connect API, you need to obtain a ClientID and ClientSecret . You do this by creating a new application – a record of an API client …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/3-2/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/3-2/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/3-2/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/3-2/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="3.2 Creating an application – Flik Connect | Bankart Payment Gateway">
+<meta property="og:description" content="To subscribe to the Flik Connect API, you need to obtain a ClientID and ClientSecret . You do this by creating a new application – a record of an API client …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/3-2/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.2 Creating an application", "description": "To subscribe to the Flik Connect API, you need to obtain a ClientID and ClientSecret . You do this by creating a new application – a record of an API client …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/3-2/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Flik Connect – technical documentation for integrating online Flik payments", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik Connect", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "3.2 Creating an application", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/3-2/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik Connect</div><ul><li><a href="flikc/en/quickstart/">Quick start</a></li><li><a href="flikc/en/1-1/">1.1 Flik online via the Flik Connect interface</a></li><li><a href="flikc/en/1-2/">1.2 Glossary of terms</a></li><li><a href="flikc/en/2/">2.1 What you need</a></li><li><a href="flikc/en/requirements/">2.2 Technical requirements</a></li><li><a href="flikc/en/contacts/">2.3 Contacts and support</a></li><li><a href="flikc/en/3-1/">3.1 Creating an account</a></li><li><a href="flikc/en/3-2/">3.2 Creating an application</a></li><li><a href="flikc/en/3-3/">3.3 Subscribing to the API</a></li><li><a href="flikc/en/3-4/">3.4 Generating a Hash Key</a></li><li><a href="flikc/en/4-1/">4.1 Signing requests</a></li><li><a href="flikc/en/4-2/">4.2 Identifiers</a></li><li><a href="flikc/en/5-1/">4.3 Payment flow – without an available alias (with redirection)</a></li><li><a href="flikc/en/5-2/">4.4 Payment flow – with an available alias (without redirection)</a></li><li><a href="flikc/en/6-1/">4.5 Initial API call</a></li><li><a href="flikc/en/6-2/">4.6 API call response – with customer redirect</a></li><li><a href="flikc/en/6-3/">4.7 API call response – without redirect</a></li><li><a href="flikc/en/6-5/">4.8 Checking the payment status</a></li><li><a href="flikc/en/5-3/">4.9 Refund and payout flow (Refund / Payout)</a></li><li><a href="flikc/en/7-1/">4.10 Refund</a></li><li><a href="flikc/en/7-2/">4.11 Payout</a></li><li><a href="flikc/en/4-3/">5.1 Request statuses</a></li><li><a href="flikc/en/6-4/">5.2 Payment result (callback)</a></li><li><a href="flikc/en/errors/">5.3 Errors and what to do</a></li><li><a href="flikc/en/8-1/">6.1 Test call</a></li><li><a href="flikc/en/8-2/">6.2 Signing test requests</a></li><li><a href="flikc/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flikc/en/production/">7 Moving to the production environment</a></li><li><a href="flikc/en/monitoring/">8 Monitoring transactions</a></li><li><a href="flikc/en/9-1/">9.1 Functionality overview</a></li><li><a href="flikc/en/9-2/">9.2 User experience</a></li><li><a href="flikc/en/9-3/">9.3 Technical integration of exceptions</a></li><li><a href="flikc/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">3. Access and connection data › Creating an application</div>
+    <h1 id="h1">Creating an application</h1>
+    <article class="content" id="content"><p>To subscribe to the Flik Connect API, you need to obtain a <code>ClientID</code> and <code>ClientSecret</code>. You do this by <strong>creating a new application</strong> – a record of an API client on the Developer Portal, through which access to the API is obtained.</p>
+<p>Visit the applications page and click the <strong>»Create new app«</strong> button.</p>
+<figure><img src="img/flikc-en/p09-1.png" alt="Apps page on the Developer Portal with the »Apps« menu item highlighted and an arrow pointing to the »Create new app« button" loading="lazy"></figure>
+<p>For the purposes of the Flik Connect API, it is enough to <strong>enter the application name</strong> and click the <strong>»Save«</strong> button.</p>
+<figure><img src="img/flikc-en/p09-2.png" alt="»Create a new application« form with the Title field filled in, optional Certificate, Description and OAuth Redirect URL fields, and the Save button" loading="lazy"></figure>
+<p>When the application is created, the <code>ClientID</code> and <code>ClientSecret</code> authentication elements are also created; a new window appears where <strong>you can save them</strong>.</p>
+<div class="callout warn"><p><strong>IMPORTANT</strong></p><p>The <code>ClientSecret</code> is shown only once. If you lose it, you must create a new application.</p></div>
+<figure><img src="img/flikc-en/p10-1.png" alt="»Application created successfully« dialog showing the new application credentials (masked Key and Secret) and an OK button" loading="lazy"></figure>
+<p>Clicking the »OK« button will redirect you to the application’s web page. <strong>To finish, also click the »Upgrade to production« button.</strong></p>
+<p>Access to the test environment or production is managed <strong>via subscription to the relevant API</strong>.</p>
+<figure><img src="img/flikc-en/p10-2.png" alt="Application page with an arrow pointing to the »Upgrade to production« button, showing the credentials and an empty Product subscriptions list" loading="lazy"></figure>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flikc-sl-4-1"));})();</script>
+<title>4.1 Podpisovanje zahtevkov – Flik Connect | Bankart Payment Gateway</title>
+<meta name="description" content="Vaš strežnik zahtevek v JSON + podpis (Hash Key) rezultat na callbackUrl – prav tako podpisan Flik Connect API OpenAPI v3 specifikacija ClientID in …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/4-1/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/4-1/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/4-1/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/4-1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.1 Podpisovanje zahtevkov – Flik Connect | Bankart Payment Gateway">
+<meta property="og:description" content="Vaš strežnik zahtevek v JSON + podpis (Hash Key) rezultat na callbackUrl – prav tako podpisan Flik Connect API OpenAPI v3 specifikacija ClientID in …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/4-1/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.1 Podpisovanje zahtevkov", "description": "Vaš strežnik zahtevek v JSON + podpis (Hash Key) rezultat na callbackUrl – prav tako podpisan Flik Connect API OpenAPI v3 specifikacija ClientID in …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/4-1/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Flik Connect – tehnična dokumentacija za integracijo spletnih Flik plačil", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Flik Connect", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.1 Podpisovanje zahtevkov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/4-1/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik Connect</div><ul><li><a href="flikc/sl/quickstart/">Hiter začetek</a></li><li><a href="flikc/sl/1-1/">1.1 Flik na spletu prek Flik Connect vmesnika</a></li><li><a href="flikc/sl/1-2/">1.2 Slovar pojmov</a></li><li><a href="flikc/sl/2/">2.1 Kaj potrebujete</a></li><li><a href="flikc/sl/requirements/">2.2 Tehnične zahteve</a></li><li><a href="flikc/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="flikc/sl/3-1/">3.1 Kreiranje računa</a></li><li><a href="flikc/sl/3-2/">3.2 Kreiranje aplikacije</a></li><li><a href="flikc/sl/3-3/">3.3 Naročanje na API</a></li><li><a href="flikc/sl/3-4/">3.4 Generiranje Hash Key-a</a></li><li><a href="flikc/sl/4-1/">4.1 Podpisovanje zahtevkov</a></li><li><a href="flikc/sl/4-2/">4.2 Identifikatorji</a></li><li><a href="flikc/sl/5-1/">4.3 Potek plačila – brez razpoložljivega aliasa (s preusmeritvijo)</a></li><li><a href="flikc/sl/5-2/">4.4 Potek plačila – z razpoložljivim aliasom (brez preusmeritve)</a></li><li><a href="flikc/sl/6-1/">4.5 Inicialni API klic</a></li><li><a href="flikc/sl/6-2/">4.6 Odgovor na API klic – s preusmeritvijo kupca</a></li><li><a href="flikc/sl/6-3/">4.7 Odgovor na API klic – brez preusmeritve</a></li><li><a href="flikc/sl/6-5/">4.8 Preverjanje statusa plačila</a></li><li><a href="flikc/sl/5-3/">4.9 Potek vračil in izplačil (Refund / Payout)</a></li><li><a href="flikc/sl/7-1/">4.10 Vračilo kupnine (Refund)</a></li><li><a href="flikc/sl/7-2/">4.11 Izplačilo (Payout)</a></li><li><a href="flikc/sl/4-3/">5.1 Statusi zahtevkov</a></li><li><a href="flikc/sl/6-4/">5.2 Rezultat plačila (callback)</a></li><li><a href="flikc/sl/errors/">5.3 Napake in ukrepanje</a></li><li><a href="flikc/sl/8-1/">6.1 Testni klic</a></li><li><a href="flikc/sl/8-2/">6.2 Podpisovanje testnih zahtevkov</a></li><li><a href="flikc/sl/test-scenarios/">6.3 Testni scenariji</a></li><li><a href="flikc/sl/production/">7 Prehod v produkcijsko okolje</a></li><li><a href="flikc/sl/monitoring/">8 Spremljanje transakcij</a></li><li><a href="flikc/sl/9-1/">9.1 Pregled funkcionalnosti</a></li><li><a href="flikc/sl/9-2/">9.2 Uporabniška izkušnja</a></li><li><a href="flikc/sl/9-3/">9.3 Tehnična integracija izjem</a></li><li><a href="flikc/sl/changelog/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Tehnična integracija › Podpisovanje zahtevkov</div>
+    <h1 id="h1">Podpisovanje zahtevkov</h1>
+    <article class="content" id="content"><!--illo--><figure class="illo illo-seq"><div class="seq"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Vaš strežnik</b></div><div class="msgs"><div class="msg"><span>zahtevek v JSON + podpis (Hash Key)</span></div><div class="msg back"><span>rezultat na <code>callbackUrl</code> – prav tako podpisan</span></div></div><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Flik Connect API</b></div></div><div class="chips"><span class="chip">OpenAPI v3 specifikacija</span><span class="chip"><code>ClientID</code> in <code>ClientSecret</code> v glavah klica</span><span class="chip">Podpis preverite tudi pri callbacku</span></div><figcaption>Vsak zahtevek je podpisan s Hash Key, podpisani so tudi povratni klici – tako obe strani preverita pristnost vsebine.</figcaption></figure><!--/illo-->
+<p>Flik Connect storitev uporablja API vmesnik, kjer je vsebina v formatu JSON. Na voljo je tudi OpenAPI v3 shema.</p>
+<p>Specifikacija je na voljo na naslovu: <a href="https://openbanking.bankart.si/hub/product/2285/api/1941" target="_blank" rel="noopener">https://openbanking.bankart.si/hub/product/2285/api/1941</a></p>
+<p>Vsak zahtevek za plačilo <strong>mora vsebovati podpis</strong>, ki se generira na podlagi poslane vsebine in deljene skrivnosti (Hash Key).</p>
+<p>Povratni (callback) klici so <strong>prav tako podpisani</strong>, da lahko sami preverite pristnost prejete vsebine.</p>
+<div class="callout warn"><p><strong>POMEMBNO</strong></p><p>Pri iniciaciji transakcije v JSON telesu <strong>ne pozabite poslati</strong> polja <code>callbackUrl</code> (v objektu <code>callbackData</code>) – nanj Flik Connect posreduje rezultat transakcije, ko je ta zaključena. Podroben opis, kaj mora podpis vključevati, je na voljo v zgornji specifikaciji, v razdelku <code>POST /requests-for-payments/{paymentProduct}</code>.</p></div>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

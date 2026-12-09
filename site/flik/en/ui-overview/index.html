@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-en-ui-overview"));})();</script>
+<title>8.1 Overview of the graphical interface – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="After entering the data and login, the home page or dashboard of the portal opens. On the left side, in the dark gray part, there are various tabs where you …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/ui-overview/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/ui-overview/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-overview/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/ui-overview/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="8.1 Overview of the graphical interface – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="After entering the data and login, the home page or dashboard of the portal opens. On the left side, in the dark gray part, there are various tabs where you …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/ui-overview/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "8.1 Overview of the graphical interface", "description": "After entering the data and login, the home page or dashboard of the portal opens. On the left side, in the dark gray part, there are various tabs where you …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/ui-overview/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementation of Flik payment method for e-commerce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "8.1 Overview of the graphical interface", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/ui-overview/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/en/quickstart/">Quick start</a></li><li><a href="flik/en/what-is-flik/">1.1 What is Flik?</a></li><li><a href="flik/en/glossary/">1.2 Glossary of terms</a></li><li><a href="flik/en/main-steps/">2.1 Main steps for introducing support</a></li><li><a href="flik/en/basic-info/">2.2 Basic information</a></li><li><a href="flik/en/contacts/">2.3 Contacts and support</a></li><li><a href="flik/en/ui-access/">3.1 Access to the portal</a></li><li><a href="flik/en/test-credentials/">3.2 Data for the connecting to the Payment Gateway</a></li><li><a href="flik/en/api-calls/">4.1 Specification of API calls for Flik remote payments</a></li><li><a href="flik/en/statuses/">5.1 Statuses and payment result</a></li><li><a href="flik/en/errors/">5.2 Errors and what to do</a></li><li><a href="flik/en/test-basic-info/">6.1 Basic information</a></li><li><a href="flik/en/test-simulator/">6.2 Testing payments with the simulator</a></li><li><a href="flik/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flik/en/production/">7 Transition to production environment</a></li><li><a href="flik/en/ui-overview/">8.1 Overview of the graphical interface</a></li><li><a href="flik/en/ui-export/">8.2 Export of the list of completed transactions</a></li><li><a href="flik/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">8. Monitoring transactions › Overview of the graphical interface</div>
+    <h1 id="h1">Overview of the graphical interface</h1>
+    <article class="content" id="content"><p>After entering the data and login, the home page or dashboard of the portal opens.</p>
+
+<p>On the left side, in the dark gray part, there are various tabs where you can choose to display the desired details.</p>
+
+<p>At the top, in the area marked in yellow, the <strong>time zone</strong> is given (<strong>Europe/Ljubljana</strong> is appropriate), which is important for the proper display of transactions.<br>The most important tabs are <strong>Dashboard &amp; Summary and Transactions</strong>.</p>
+
+<figure><img src="img/flik-en/p25-3.png" alt="Portal dashboard with the time zone marked in yellow, filters marked in red and the menu tabs on the left" loading="lazy"></figure>
+
+<p>By default, the <strong>Dashboard &amp; Summary</strong> tab is opened.<br>The <strong>Dashboard</strong> subtab displays graphical and numerical statistics of transactions for a certain period. This page can be customized with various filters in the top row (marked in red), which the user can also personalize. On the right side next to the "Refresh" button, you can select the time interval in which the data is refreshed.</p>
+
+<p>In the <strong>Connectors</strong> tab, all sales points of merchants are visible (for example, for easier pickup or delivery), if a merchant has more than one. If the merchant has only one online store/sales point through which all transactions are triggered, there will be only one connector.<br>The data for the individual connector/point of sale is <strong>input by Bankart</strong> and sent to the merchant as described in the chapters above. The connector definition requires: merchant name, payment method, API call name, status and enrollment date.</p>
+
+<figure><img src="img/flik-en/p26-2.png" alt="Connectors tab with a list of the merchant's connectors" loading="lazy"></figure>
+
+<p>After clicking on the "Show" option (blue button on the right), basic information about each connector/sales point is displayed, such as the name, the mode in which it works (test or production), the payment method (Flik or card), the name of the API key and connection passwords.</p>
+
+<figure><img src="img/flik-en/p26-3.png" alt="Basic information of a connector" loading="lazy"></figure>
+
+<h2 id="s-transaction-logs">8.1.1 Review of transaction details (logs)</h2>
+
+<p>In the <strong>Transactions</strong> tab, the All subtab displays the history of all enabled transactions in the online store.</p>
+
+<figure><img src="img/flik-en/p26-4.png" alt="Transactions tab with the Transaction Data filters marked in red and the Customer Data filters marked in yellow" loading="lazy"></figure>
+
+<p>In the upper part, there are filters for simplified search of desired transactions. In the "Transaction Data" section (highlighted in red) there are fields to limit the set of searched transactions.</p>
+
+<p>In the "Customer Data" section (highlighted in yellow), you can filter transactions based on debtor's information. Fields from both sections can be filled in at once.<br>You can activate the filters by pressing the "Apply" button.</p>
+
+<p>In the lower part, in the "Transactions" section, all activated transactions are displayed.</p>
+
+<figure><img src="img/flik-en/p27-2.png" alt="List of transactions in the Transactions section" loading="lazy"></figure>
+
+<p>The most important fields in the transaction list are:</p>
+<ul>
+  <li><strong><em>Transaction ID</em></strong>: transaction identifier specified by the merchant. Transaction ID <strong>must be unique for each transaction</strong>.</li>
+  <li><strong><em>Purchase ID/UUID:</em></strong> UUID is a unique transaction ID set by the payment gateway itself.</li>
+  <li><strong><em>Type:</em></strong> Transaction type. Debit means an online purchase, and Refund means a refund linked to an individual transaction.</li>
+  <li><strong><em>Status:</em></strong> the result of the transaction</li>
+  <li><strong><em>Amount:</em></strong> the amount paid in the transaction</li>
+</ul>
+
+<p><strong>Clicking on the number in the UUID field</strong> opens a more detailed view for the individual transaction, where some messages exchanged between the merchant and the Payment Gateway (Logs section) are also displayed - displayed on the next page.</p>
+
+<figure><img src="img/flik-en/p28-2.png" alt="Detailed view of a transaction with transaction data, status history and logs" loading="lazy"></figure>
+
+<h2 id="s-refund">8.1.2 Refund of the transaction amount</h2>
+
+<p>Merchants who have the option of refunding the amount for purchases can initiate it via the user interface with the <strong>button located at the top right</strong> (<em>marked in green</em>).</p>
+
+<figure><img src="img/flik-en/p28-3.png" alt="Transaction details with the Refund Transaction button marked in green" loading="lazy"></figure>
+
+<p>When a refund is initiated via the user interface, a pop-up opens that offers two options: "Refund without Postback" and "Refund with Postback".</p>
+
+<div class="callout warn"><p><strong>Important:</strong> The <strong>"with Postback"</strong> option sends the new transaction status to the merchant's Callback URL. If this option is not selected, the merchant <strong>does NOT get a change in the status</strong> of the transaction when making a refund via the Payment gateway user interface.</p></div>
+
+<figure><img src="img/flik-en/p29-2.png" alt="Refund pop-up with the Refund without Postback and Refund with Postback buttons" loading="lazy"></figure>
+
+<p>If a refund has already been made for an individual transaction, this is shown in the "Transaction status" section, where there is also a link to the refunded transaction.</p>
+
+<figure><img src="img/flik-en/p29-3.png" alt="Transaction Status section showing a refunded transaction with a link to the refund" loading="lazy"></figure>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

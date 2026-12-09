@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-3-7"));})();</script>
+<title>4.5 Support for online instalment payments – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="Agreement with the bank on payment in instalments The bank sends the merchant code to Bankart Authorisation system enables instalments for the merchant API …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-7/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-7/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-7/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-7/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.5 Support for online instalment payments – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="Agreement with the bank on payment in instalments The bank sends the merchant code to Bankart Authorisation system enables instalments for the merchant API …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-7/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.5 Support for online instalment payments", "description": "Agreement with the bank on payment in instalments The bank sends the merchant code to Bankart Authorisation system enables instalments for the merchant API …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-7/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.5 Support for online instalment payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-7/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Technical integration › Support for online instalment payments</div>
+    <h1 id="h1">Support for online instalment payments</h1>
+    <article class="content" id="content"><!--illo--><figure class="illo illo-flow"><div class="flow"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><b>Agreement with the bank</b><small>on payment in instalments</small></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18L12 4z"/><path d="M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/></svg></span><b>The bank sends the merchant code</b><small>to Bankart</small></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></span><b>Authorisation system</b><small>enables instalments for the merchant</small></div><span class="ar" aria-hidden="true"></span><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>API call</b><small><code>userField1</code> = number of instalments</small></div><span class="ar" aria-hidden="true"></span><div class="n goal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg></span><b>Authorisation</b><small>for the full purchase amount</small></div></div><div class="chips"><span class="chip">0 or 1 = no instalments</span><span class="chip">digits only – otherwise declined</span><span class="chip warn">without permission the field is ignored</span></div><figcaption>Introducing payment in instalments and the checks carried out by the authorisation system.</figcaption></figure><!--/illo-->
+<p>As part of support for online payments, it is also possible to introduce a method for making instalment payments. <u>The service is available to merchants who sign a contract with a bank that offers this service in its portfolio</u>.</p>
+
+<p>The contract includes support on the side of Bankart's systems (Payment Gateway, authorization system, system for preparing data for posting), while <strong>support must also be introduced on the merchant's side</strong> so that this service can be offered to the customer as a whole. Below we describe the support and how to introduce support on the merchant's side.</p>
+<p>The basis for processing instalments is that the <strong>merchant sends, in the API call, the desired number of instalments</strong> in which payment will be made by the customer. At the time of purchase, the card authorization will be made <strong>for the full purchase amount</strong>.</p>
+<p><strong><u>The procedure for introducing support for online instalment payments is as follows:</u></strong></p>
+<ul>
+<li>The merchant signs an agreement with the bank to introduce support for instalment payments for online purchases</li>
+<li><p>The bank informs Bankart of the merchant code for which the instalment-payment contract has been signed.</p>
+<p>On the basis of this data, the option to pay in instalments is enabled on the authorization system. As part of the checks on the authorization system, in addition to the permission to carry out instalment payments, the following checks are also made:</p>
+<ul>
+<li>The <strong>number of instalments is set by the bank contract</strong>. If a value of 0 or 1 is sent in the instalments field of the request, such a purchase is treated as a <strong>purchase without instalments</strong></li>
+<li>If disallowed characters are received (<strong>only numeric characters are allowed</strong>), the <strong>transaction is declined</strong></li>
+<li>If the option to allow instalment payment is not enabled for the merchant, the value received in the instalments field sent by the merchant is <strong>ignored</strong>, and the transaction is carried out without instalments</li>
+</ul></li>
+<li>To pass the number of instalments to the authorization system, the existing Payment Gateway field called "<code>userField1</code>" <em>is used (visible in the JSON call examples above for card storage)</em>. Until now, this field has not been used (the value entered did not affect transaction processing). If the merchant has a signed contract for instalment support and has implemented the solution, the value in the "<code>userField1</code>" field affects processing.<!--sample--><div class="code-sample" data-title="Instalments – number of instalments in userField1"><pre data-label="Request excerpt" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
+  "amount": "600.00",
+  "currency": "EUR",
+  "extraData": {
+    "userField1": "6"
+  }
+}</pre></div><!--/sample-->
+</li>
+<li>The number of instalments is entered by the user. To avoid problems with the customer entering incorrect data, we recommend using <strong>drop-down menus, radio buttons</strong>, etc., thereby limiting the possible entered values to <strong>only the number set out in the bank contract</strong>.<br>The merchant can introduce additional instalment checks on their side and, after the customer enters the desired number of instalments, either allow such a transaction (forward it for further processing) based on the purchased items or amount, or disallow the customer's choice (e.g. prevent a purchase of €10 in 5 instalments, which would result in excessive costs in terms of bank fees).</li>
+<li>In the process of displaying the available payment methods to the customer, the <strong>merchant must offer the option that covers instalment payments</strong> with the cards for which the merchant has a contract. If the customer selects the instalment payment method, the merchant should let the customer choose, or (less recommended) enter, the desired number of instalments. The merchant sends the number of instalments selected/entered by the customer in the request, in the <code>userField1</code> field.</li>
+<li>Once the request has been sent, it will be handled in accordance with the standard production procedures, with the addition of checking the instalments field. <strong>Authorization is carried out for the full purchase amount.</strong></li>
+<li>The merchant <strong>performs the capture in line with the timing of shipping the goods</strong>, regardless of whether instalment payment was selected or not</li>
+<li>If the merchant carries out the capture of the purchase in several parts, <strong>each individual part</strong> will be charged in accordance with the selected number of instalments.</li>
+<li>If the merchant has instalment support implemented (based on the contract with the bank) and also sends the number of instalments in the request, then in the case of a positive response they can assume that the customer will be charged by the bank in instalment amounts. In such a case, the <strong>merchant should state on the customer's receipt</strong> that the purchase was made in the number of instalments sent in the request.</li>
+<li>Coverage of the bank's costs for instalment processing is carried out in accordance with the agreement with the bank.</li>
+</ul><div class="callout warn"><p><strong>Important:</strong> The <strong>merchant implements the menu for selecting the number of instalments themselves</strong>, since <strong>there is no support for this on the HPP entry mask</strong>.</p></div><!--impl-->
+<h2 id="s-3-7-1">4.5.1 Example implementation of the instalment choice on the merchant side</h2>
+<p>The HPP card entry form does not support choosing instalments, so the merchant adds the choice of the number of instalments to their own checkout. The merchant must respect the <strong>maximum number of instalments agreed in the contract with the bank</strong> – the customer must not be offered more instalments than the contract allows.</p>
+<figure class="illo illo-chk"><div class="chk-wrap"><div class="chk" aria-hidden="true"><div class="chk-h">Payment method</div><div class="opt"><span class="rd"></span><span>Pay by card</span></div><div class="opt on"><span class="rd"></span><span><b>Pay in instalments</b></span><div class="sel"><span class="sl-l">Number of instalments</span><span class="sl-b">6 × €100.00<i></i></span><span class="sl-n">2 – 12 instalments · maximum per bank contract</span></div></div><div class="chk-btn">Pay €600.00</div></div><ol class="chk-notes"><li><span class="k">1</span>Maximum instalments = bank contract</li><li><span class="k">2</span>The field appears only when instalments are chosen</li><li><span class="k">3</span>The server sends <code>userField1: "6"</code></li></ol></div><figcaption>The field with the number of instalments appears only when the customer chooses to pay in instalments, and offers no more instalments than the bank contract allows.</figcaption></figure>
+<div class="callout note"><p><strong>Note:</strong> because the merchant implements the instalment choice on their own checkout, they can decide how many instalments to offer for a given purchase amount – e.g. at most 3 instalments for a €100 purchase and more for higher amounts (but never more than the bank contract allows). If the instalment choice were offered with a button on the HPP card entry form, the merchant could not control this.</p></div>
+<p>When the customer chooses to pay in instalments, a field with the number of instalments appears; the merchant sends the selected number in the <code>userField1</code> field. The code samples for the checkout (HTML and JavaScript) and the server (PHP, Java, C#, Python, Node.js) are in the code samples column, together with an optional limit on the number of instalments by purchase amount; signing and sending the request stay the same as for a regular call.</p>
+<div class="code-sample" data-title="Checkout – choosing the number of instalments"><pre data-label="HTML" data-lang="html">&lt;fieldset class="payment-method"&gt;
+  &lt;legend&gt;Payment method&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="payment" value="card" checked&gt; Pay by card&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="payment" value="instalments"&gt; Pay in instalments&lt;/label&gt;
+
+  &lt;!-- shown only when the customer chooses instalments --&gt;
+  &lt;div id="instalments-box" hidden&gt;
+    &lt;label for="instalments"&gt;Number of instalments&lt;/label&gt;
+    &lt;!-- offer no more instalments than the bank contract allows (12 in this example) --&gt;
+    &lt;!-- OPTIONAL: JavaScript hides the options above the limit for the purchase amount --&gt;
+    &lt;select id="instalments" name="instalments"&gt;
+      &lt;option value="2"&gt;2&lt;/option&gt;
+      &lt;option value="3"&gt;3&lt;/option&gt;
+      &lt;option value="4"&gt;4&lt;/option&gt;
+      &lt;option value="5"&gt;5&lt;/option&gt;
+      &lt;option value="6"&gt;6&lt;/option&gt;
+      &lt;option value="7"&gt;7&lt;/option&gt;
+      &lt;option value="8"&gt;8&lt;/option&gt;
+      &lt;option value="9"&gt;9&lt;/option&gt;
+      &lt;option value="10"&gt;10&lt;/option&gt;
+      &lt;option value="11"&gt;11&lt;/option&gt;
+      &lt;option value="12"&gt;12&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</pre><pre data-label="JavaScript" data-lang="js">// shown only when the customer chooses instalments
+const box = document.getElementById('instalments-box');
+
+document.querySelectorAll('input[name="payment"]').forEach(r =&gt;
+  r.addEventListener('change', () =&gt; {
+    box.hidden = !(r.value === 'instalments' &amp;&amp; r.checked);
+  }));
+
+// OPTIONAL: maximum instalments by purchase amount (example rules)
+// up to €100 at most 3 instalments, up to €300 at most 6, otherwise the bank contract maximum (12)
+const total = 100.00;  // purchase amount
+function maxInstalmentsFor(amount) {
+  if (amount &lt;= 100) return 3;
+  if (amount &lt;= 300) return 6;
+  return 12;
+}
+// hides the options above the limit
+for (const o of document.getElementById('instalments').options) {
+  o.hidden = o.disabled = Number(o.value) &gt; maxInstalmentsFor(total);
+}</pre></div><div class="code-sample" data-title="Server – sending in userField1"><pre data-label="PHP" data-lang="php">&lt;?php
+// OPTIONAL: maximum instalments by purchase amount (example rules)
+function maxInstalmentsFor(float $amount): int
+{
+    if ($amount &lt;= 100) return 3;
+    if ($amount &lt;= 300) return 6;
+    return 12;
+}
+
+$request = [
+    'merchantTransactionId' =&gt; $orderId,
+    'amount'   =&gt; '600.00',
+    'currency' =&gt; 'EUR',
+    // successUrl, cancelUrl, errorUrl, callbackUrl …
+];
+if (($_POST['payment'] ?? '') === 'instalments') {
+    // OPTIONAL: check the same limit on the server too
+    if ((int)$_POST['instalments'] &gt; maxInstalmentsFor(600.00)) {
+        throw new InvalidArgumentException('Too many instalments for this amount');
+    }
+    // the selected number of instalments, e.g. "6"
+    $request['extraData']['userField1'] = (string)$_POST['instalments'];
+}
+// sign and send the request like a regular debit call</pre><pre data-label="Java" data-lang="java">// OPTIONAL: maximum instalments by purchase amount (example rules)
+static int maxInstalmentsFor(BigDecimal amount) {
+    if (amount.compareTo(new BigDecimal("100")) &lt;= 0) return 3;
+    if (amount.compareTo(new BigDecimal("300")) &lt;= 0) return 6;
+    return 12;
+}
+
+Map&lt;String, Object&gt; buildDebit(CheckoutForm form, String orderId) {
+    Map&lt;String, Object&gt; req = new LinkedHashMap&lt;&gt;();
+    req.put("merchantTransactionId", orderId);
+    req.put("amount", "600.00");
+    req.put("currency", "EUR");
+    // successUrl, cancelUrl, errorUrl, callbackUrl …
+
+    if ("instalments".equals(form.getPayment())) {
+        // OPTIONAL: check the same limit on the server too
+        if (Integer.parseInt(form.getInstalments()) &gt; maxInstalmentsFor(new BigDecimal("600.00"))) {
+            throw new IllegalArgumentException("Too many instalments for this amount");
+        }
+        // the selected number of instalments, e.g. "6"
+        req.put("extraData", Map.of("userField1", form.getInstalments()));
+    }
+    return req;  // sign and send the request like a regular debit call
+}</pre><pre data-label="C#" data-lang="csharp">// OPTIONAL: maximum instalments by purchase amount (example rules)
+static int MaxInstalmentsFor(decimal amount) =&gt;
+    amount &lt;= 100m ? 3 : amount &lt;= 300m ? 6 : 12;
+
+var request = new Dictionary&lt;string, object&gt;
+{
+    ["merchantTransactionId"] = orderId,
+    ["amount"] = "600.00",
+    ["currency"] = "EUR"
+    // successUrl, cancelUrl, errorUrl, callbackUrl …
+};
+
+if (form.Payment == "instalments")
+{
+    // OPTIONAL: check the same limit on the server too
+    if (int.Parse(form.Instalments) &gt; MaxInstalmentsFor(600.00m))
+        return BadRequest("Too many instalments for this amount");
+
+    // the selected number of instalments, e.g. "6"
+    request["extraData"] = new Dictionary&lt;string, string&gt;
+    {
+        ["userField1"] = form.Instalments
+    };
+}
+// sign and send the request like a regular debit call</pre><pre data-label="Python" data-lang="python"># OPTIONAL: maximum instalments by purchase amount (example rules)
+def max_instalments_for(amount):
+    if amount &lt;= 100:
+        return 3
+    if amount &lt;= 300:
+        return 6
+    return 12
+
+
+request = {
+    "merchantTransactionId": order_id,
+    "amount": "600.00",
+    "currency": "EUR",
+    # successUrl, cancelUrl, errorUrl, callbackUrl …
+}
+if form.get("payment") == "instalments":
+    # OPTIONAL: check the same limit on the server too
+    if int(form["instalments"]) &gt; max_instalments_for(600.00):
+        raise ValueError("Too many instalments for this amount")
+    # the selected number of instalments, e.g. "6"
+    request["extraData"] = {"userField1": str(form["instalments"])}
+# sign and send the request like a regular debit call</pre><pre data-label="Node.js" data-lang="js">// OPTIONAL: maximum instalments by purchase amount (example rules)
+const maxInstalmentsFor = amount =&gt; (amount &lt;= 100 ? 3 : amount &lt;= 300 ? 6 : 12);
+
+app.post('/checkout', (req, res) =&gt; {
+  const request = {
+    merchantTransactionId: orderId,
+    amount: '600.00',
+    currency: 'EUR',
+    // successUrl, cancelUrl, errorUrl, callbackUrl …
+  };
+
+  if (req.body.payment === 'instalments') {
+    // OPTIONAL: check the same limit on the server too
+    if (Number(req.body.instalments) &gt; maxInstalmentsFor(600.00)) {
+      return res.status(400).send('Too many instalments for this amount');
+    }
+    // the selected number of instalments, e.g. "6"
+    request.extraData = { userField1: String(req.body.instalments) };
+  }
+  // sign and send the request like a regular debit call
+});</pre></div>
+<!--/impl-->
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Technical questions about the integration: Bankart support, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> (working days between 8:00 and 15:00). All contacts: <a data-to="contacts" href="card/en/contacts/">2.3 Contacts and support</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#faq-sl-q-portal-export"));})();</script>
+<title>Kako izvozimo seznam izvedenih transakcij? | Bankart Payment Gateway</title>
+<meta name="description" content="Na zavihku Transactions izberite podzavihek Data Export, kjer so prikazani vsi že zgenerirani izvozni dokumenti z datumom izvoza, tipom podatkov, statusom in …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-portal-export/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-portal-export/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/en/q-portal-export/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-portal-export/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="Kako izvozimo seznam izvedenih transakcij? | Bankart Payment Gateway">
+<meta property="og:description" content="Na zavihku Transactions izberite podzavihek Data Export, kjer so prikazani vsi že zgenerirani izvozni dokumenti z datumom izvoza, tipom podatkov, statusom in …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-portal-export/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-portal-export/", "mainEntity": [{"@type": "Question", "name": "Kako izvozimo seznam izvedenih transakcij?", "acceptedAnswer": {"@type": "Answer", "text": "Na zavihku Transactions izberite podzavihek Data Export, kjer so prikazani vsi že zgenerirani izvozni dokumenti z datumom izvoza, tipom podatkov, statusom in možnostjo prenosa (Download) ali izbrisa (Delete). Kliknite gumb »New Transaction Export«. Izberite želene filtre in tip datoteke (.csv ali .xlsx) ter kliknite »Generate«. Počakajte nekaj trenutkov, da se dokument zgenerira, in ga prenesite. Če se po 30 sekundah možnosti ne prikažeta, osvežite stran. Posamezno stran seznama transakcij lahko hitro izvozite v .csv tudi z gumbom desno zgoraj nad seznamom."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Pogosta vprašanja", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/"}, {"@type": "ListItem", "position": 3, "name": "Kako izvozimo seznam izvedenih transakcij?", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/faq/sl/q-portal-export/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">Pogosta vprašanja › Portal: dostop in uporabniki</div>
+    <h1 id="h1">Kako izvozimo seznam izvedenih transakcij?</h1>
+    <article class="content" id="content"><p>Na zavihku Transactions izberite podzavihek Data Export, kjer so prikazani vsi že zgenerirani izvozni dokumenti z datumom izvoza, tipom podatkov, statusom in možnostjo prenosa (Download) ali izbrisa (Delete).</p><ul><li>Kliknite gumb »New Transaction Export«.</li><li>Izberite želene filtre in tip datoteke (.csv ali .xlsx) ter kliknite »Generate«.</li><li>Počakajte nekaj trenutkov, da se dokument zgenerira, in ga prenesite. Če se po 30 sekundah možnosti ne prikažeta, osvežite stran.</li></ul><p>Posamezno stran seznama transakcij lahko hitro izvozite v .csv tudi z gumbom desno zgoraj nad seznamom.</p><ul><li><a href="card/sl/5-2/">5-2</a></li><li><a href="flik/sl/ui-export/">ui-export</a></li></ul><p><a href="faq/sl/">Vsa vprašanja →</a></p></article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

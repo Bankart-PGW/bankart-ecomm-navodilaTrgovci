@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-sl-api-calls"));})();</script>
+<title>4.1 Kako izgledajo klici med sistemi? – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="Ustvari Flik plačilo. Z aliasom v extraData kupec prejme potisno obvestilo, brez njega ga preusmerite na stran za vnos aliasa. POST …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/api-calls/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.1 Kako izgledajo klici med sistemi? – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="Ustvari Flik plačilo. Z aliasom v extraData kupec prejme potisno obvestilo, brez njega ga preusmerite na stran za vnos aliasa. POST …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.1 Kako izgledajo klici med sistemi?", "description": "Ustvari Flik plačilo. Z aliasom v extraData kupec prejme potisno obvestilo, brez njega ga preusmerite na stran za vnos aliasa. POST …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementacija Flik plačilne metode na spletu", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.1 Kako izgledajo klici med sistemi?", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/api-calls/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/sl/quickstart/">Hiter začetek</a></li><li><a href="flik/sl/what-is-flik/">1.1 Kaj je Flik?</a></li><li><a href="flik/sl/glossary/">1.2 Slovar pojmov</a></li><li><a href="flik/sl/main-steps/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="flik/sl/basic-info/">2.2 Osnovne informacije</a></li><li><a href="flik/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="flik/sl/ui-access/">3.1 Dostop do portala</a></li><li><a href="flik/sl/test-credentials/">3.2 Prevzem podatkov za povezavo s Payment Gatewayom</a></li><li><a href="flik/sl/api-calls/">4.1 Kako izgledajo klici med sistemi?</a></li><li><a href="flik/sl/statuses/">5.1 Statusi in rezultat plačila</a></li><li><a href="flik/sl/errors/">5.2 Napake in ukrepanje</a></li><li><a href="flik/sl/test-basic-info/">6.1 Osnovne informacije</a></li><li><a href="flik/sl/test-simulator/">6.2 Testiranje plačil s simulatorjem</a></li><li><a href="flik/sl/test-scenarios/">6.3 Testni scenariji</a></li><li><a href="flik/sl/production/">7 Prehod v produkcijsko okolje</a></li><li><a href="flik/sl/ui-overview/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="flik/sl/ui-export/">8.2 Izvoz seznama izvedenih transakcij</a></li><li><a href="flik/sl/changelog/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Tehnična integracija › Kako izgledajo klici med sistemi?</div>
+    <h1 id="h1">Kako izgledajo klici med sistemi?</h1>
+    <article class="content" id="content"><!--api--><div class="apicard"><p class="api-desc">Ustvari Flik plačilo. Z aliasom v <code>extraData</code> kupec prejme potisno obvestilo, brez njega ga preusmerite na stran za vnos aliasa.</p><div class="ep"><span class="m post">POST</span><code>https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</code><button type="button" class="cp" data-copy="https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit">Kopiraj</button></div><div class="facts"><span>Avtentikacija: <b>API uporabniško ime in geslo (Basic)</b></span><span>Podpis: <b>Shared Secret</b></span><span>Format: <b>JSON</b></span><span>Okolje: <b>simulacijski in produkcijski konektor</b></span></div><p class="api-h">Odgovori in rezultat</p><div class="resp"><div><span class="code c2">REDIRECT</span><span>Preusmerite kupca na <code>redirectUrl</code> – <a data-to="api-calls" data-anchor="s-redirect-response" href="flik/sl/api-calls/">4.1.2</a></span></div><div><span class="code c2">PENDING</span><span>Zahtevek je poslan na alias, kupec ga potrdi v aplikaciji – <a data-to="api-calls" data-anchor="s-no-redirect-response" href="flik/sl/api-calls/">4.1.3</a></span></div><div><span class="code c2">callback</span><span>Rezultat plačila na <code>callbackUrl</code> – <a data-to="api-calls" data-anchor="s-payment-result" href="flik/sl/api-calls/">4.1.4</a></span></div></div><div class="code-sample" data-title="Primer klica: debit (Flik)"><pre data-label="cURL" data-lang="bash"># Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
+  -u "{apiUsername}:{apiPassword}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}'</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+$body = &lt;&lt;&lt;'JSON'
+{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}
+JSON;
+$ch = curl_init("https://gateway.bankart.si/api/v3/transaction/{$apiKey}/debit");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'POST',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_USERPWD =&gt; $apiUsername . ':' . $apiPassword,
+  CURLOPT_HTTPHEADER =&gt; [
+    'Content-Type: application/json',
+  ],
+  CURLOPT_POSTFIELDS =&gt; $body,
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+const body = {
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+};
+const res = await fetch(`https://gateway.bankart.si/api/v3/transaction/${apiKey}/debit`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: 'Basic ' + Buffer.from(`${apiUsername}:${apiPassword}`).toString('base64'),
+  },
+  body: JSON.stringify(body),
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+String body = """
+  {
+    "merchantTransactionId": "flik-0001",
+    "amount": "11.11",
+    "currency": "EUR",
+    "successUrl": "https://primer.si/finalize/SUCCESS=1",
+    "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+    "errorUrl": "https://primer.si/finalize/ERROR=1",
+    "callbackUrl": "https://primer.si/finalize/postback",
+    "description": "sporočilo kupcu",
+    "extraData": {
+      "alias": "success.debit@bankart.flik"
+    },
+    "customer": {
+      "ipAddress": "46.123.232.123"
+    },
+    "language": "sl"
+  }
+  """;
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://gateway.bankart.si/api/v3/transaction/" + apiKey + "/debit"))
+    .header("Content-Type", "application/json")
+    .header("Authorization", "Basic " + Base64.getEncoder()
+        .encodeToString((apiUsername + ":" + apiPassword).getBytes(StandardCharsets.UTF_8)))
+    .POST(HttpRequest.BodyPublishers.ofString(body))
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Podpis klica (glavi Date in X-Signature) izračunajte s Shared Secret po dokumentaciji API v3 – glej 2.2.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Post, $"https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit");
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic",
+    Convert.ToBase64String(Encoding.UTF8.GetBytes($"{apiUsername}:{apiPassword}")));
+var body = """
+{
+  "merchantTransactionId": "flik-0001",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "success.debit@bankart.flik"
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}
+""";
+request.Content = new StringContent(body, Encoding.UTF8, "application/json");
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>Na naslednjih straneh je prikazanih nekaj API sporočil, ki orisujejo delovanje sistema in vsebujejo smernice za tehnično povezavo z Bankart Payment Gatewayem. V splošnem razlikujemo med dvema osnovnima potekoma in sicer:</p>
+<ul>
+  <li>V kolikor trgovec razpolaga s plačnikovim aliasom se izvede <strong>API klic brez preusmeritve</strong>. Takoj po izvedbi klica bo plačnik prejel Zahtevek za plačilo v Flik aplikacijo</li>
+  <li>V kolikor trgovec ne razpolaga s plačnikovim kontaktnim podatkom oz. aliasom se izvede <strong>API klic s preusmeritvijo</strong>. Po izvedbi klica bo kupec preusmerjen na stran, kamor bi vnesel svoj kontaktni podatek oz. alias, za tem pa bo prejel Zahtevek za plačilo v svojo Flik aplikacijo. Stran za vnos kontaktnega podatka lahko trgovec tudi implementira v svojo internetno stran.</li>
+</ul>
+
+<h2 id="s-initial-api-call">4.1.1 Inicialni API klic</h2>
+<p>Flik zahtevek za plačilo uporablja API klic za DEBIT transakcijo, ki jo je potrebno poslati na pravi naslov: <code>https://gateway.bankart.si/api/v3/transaction/api-key/debit</code> (<em>API Key dobite v sklopu dostopnih podatkov za povezavo z Bankart Payment Gatewayem</em>)</p>
+<p>Primer vsebine klica na gateway:</p>
+<div class="code-sample" data-title="Inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/api-key/debit</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://naslov.trgovca.si/success",
+  "errorUrl": "https:// naslov.trgovca.si/error",
+  "cancelUrl": "https://naslov.trgovca.si/cancel",
+  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "description": "sporočilo kupcu",
+  "extraData": {
+    "alias": "0038641147148",
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Vsebinski napotki za posredovanje ključnih podatkov za izvedbo transakcije:</p>
+<table>
+  <thead><tr><th>Ime polja</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>merchantTransactionId</code></td><td>Unikatni ID transakcije, ki ga določi trgovec.<br><strong>Če ID transakcije ni unikaten, bo gateway transakcijo zavrnil.</strong></td></tr>
+    <tr><td><code>amount</code></td><td>v zneseku uporabite <strong>decimalno piko</strong> in <strong>maksimalno dve decimalni mesti</strong>.</td></tr>
+    <tr><td><code>currency</code></td><td><strong>Valuta naj bo vedno EUR!</strong></td></tr>
+    <tr><td><code>Success/error/cancelUrl</code></td><td>Naslovi za preusmeritev kupca nazaj na vašo spletno trgovino po tem ko se konča nakup na Bankartovi strani.</td></tr>
+    <tr><td><code>callbackUrl</code></td><td>Na ta naslov prejmete rezultat plačila, zato je ta podatek <strong>pri vsakem klicu obvezen!</strong></td></tr>
+    <tr><td><code>description</code></td><td>V to polje zapišete sporočilo, ki se bo kupcu prikazalo v aplikaciji za Flik plačila. To sporočilo bo vidno še kot opis transakcije v bančnih izpiskih.</td></tr>
+    <tr><td><code>extradata: alias</code></td><td>V extraData element dodajte uporabnikov kontaktni podatek (alias) za Flik (GSM ali e-mail). <strong>Če podatka trgovec ne pošlje v iniciiranju transakcije, ga pridobi Payment Gateway s prikazom dinamične strani za vnos kupcu – običajni pristop.</strong></td></tr>
+    <tr><td><code>customer: ipAddress</code></td><td>V tem polju posredujte IP naslov uporabnika, ki je potrdil nakup. Podatek se uporablja v varnostne namene za preprečevanje zlorab.</td></tr>
+    <tr><td><code>Language</code></td><td>Value: <code>sl</code> (statično)</td></tr>
+  </tbody>
+</table>
+<p>Pri URL naslovih, se lahko uporabijo tudi <em>query string</em>-i. Primer:</p>
+<ul>
+  <li><code>successUrl</code>: <code>https://nek.naslov.trgovca.si/redirect?status=success&amp;transactionId=1234</code></li>
+  <li><code>errorUrl</code>: <code>https://nek.naslov.trgovca.si/redirect?status=error&amp;transactionId=1234</code></li>
+  <li><code>cancelUrl</code>: <code>https://nek.naslov.trgovca.si/redirect?status=cancel&amp;transactionId=1234</code></li>
+  <li><code>CallbackUrl</code>: <code>https://naslov.trgovca.si/callback?transactionId=1234</code> – <strong>podatek je obvezen</strong></li>
+</ul>
+<p><strong>Glede na dogovor med trgovcem in banko</strong>, Bankart lahko omogoči pošiljanje naslednjih dodatnih parametrov v <code>extraData</code> sklopu:</p>
+<table>
+  <thead><tr><th>Naziv</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>enableWaitingScreen</code></td><td>Vrednost: <code>yes</code>/<code>no</code> določa način delovanja, s preusmeritvijo ali brez.<br><strong>Preusmeritev kupca je privzeti način delovanja le pri e-commerce transakcijah.</strong></td></tr>
+    <tr><td><code>merchantMID</code></td><td>Trgovci z več poslovalnicami ali prevzemnimi mesti lahko nastavijo enako šifro kot jo uporabljajo pri kartičnih plačilih.</td></tr>
+    <tr><td><code>merchantTerminalId</code></td><td>Trgovci, ki bodo uporabljali in-person način, lahko nastavijo ID terminala, da bodo lažje uparili plačilo s specifično blagajno.</td></tr>
+    <tr><td><code>ultimateCreditorName</code></td><td>Naziv prodajnega mesta, ki se kupcu prikaže v aplikaciji.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s-redirect-response">4.1.2 Odgovor na API klic – preusmeritev kupca</h2>
+<p>To je privzeti način delovanja spletnega prodajnega mesta – trgovec na inicialni API klic prejme naslov za preusmeritev kupca.</p>
+<p>Primer odgovora za preusmeritev kupca na inicialni API klic trgovca:</p>
+<div class="code-sample" data-title="Odgovor na API klic – preusmeritev kupca">
+<pre data-label="Response" data-lang="json">{
+  "success": true,
+  "uuid": "c5b92e902dc9e4b0edea",
+  "purchaseId": "20210413-c5b92e902dc9e4b0edea",
+  "returnType": "REDIRECT",
+  "redirectUrl": "https:\/\/bankart.paymentsandbox.cloud\/redirect\/c5b92e902dc9e4b0edea\/N2JkZThiNWM2N2ViZTMxxxxxxxxxxxxxxxxxxxxxxxxxxxx2ODZiMTIyMGEyMjM3NjA2NGEwM2M2MGQzM2M1Mzc5Zjc2NjNmMjYxYWRjOGU4Y2ZiZDEyYzhiNDNlNzRjM2ZmMjQ=",
+  "paymentMethod": "FlikPayments",
+  "extraData": {
+    "expiresDateTime": "2021-04-13 11:35:07",
+    "adapterReferenceId": "PGTASI20IT5100410416121751elbN05"
+  }
+}</pre>
+</div>
+<p>Razlaga pomena posameznih polj je podana v tabeli, ki se nahaja za obema primeroma odgovorov.</p>
+<p>Kupca preusmerite na posredovan <code>redirectUrl</code>, to lahko izvedete kot <strong>celostransko preusmeritev</strong> ali pa prikažete stran v <strong>iFrame</strong> elementu.</p>
+<p>Če alias ni posredovan v API klicu, se kupcu prikaže vnosna maska, kjer bo pozvan k vnosu aliasa oziroma kontaktnega podatka za Flik. Prikazano na spodnji sliki.</p>
+<figure><img src="img/flik-sl/p10-2.png" alt="Bankartova vnosna maska za vnos Flik e-maila ali telefonske številke" loading="lazy"><figcaption>Slika 1: Primer maske za vnos kontaktnega podatka</figcaption></figure>
+<p>Kupec je po posredovanju kontaktnega podatka (v trgovčevem API klicu ali preko vnosne maske Payment Gatewaya) preko informativne strani pozvan, da v Flik aplikaciji potrdi (ali zavrne) zahtevek za plačilo. Payment Gateway kupcu pokaže okno z odštevalnikom časa (slika na desni)</p>
+<figure><img src="img/flik-sl/p10-3.png" alt="Stran z odštevalnikom časa za potrditev zahtevka za plačilo v Flik aplikaciji" loading="lazy"></figure>
+<p>Ko kupec potrdi ali zavrne zahtevek za plačilo, bo preusmerjen nazaj na trgovčevo stran. Naslovi za preusmeritev so bili posredovani v inicialnem API klicu:</p>
+<ul>
+  <li><code>successUrl</code> – kupec je potrdil zahtevek za plačilo in plačilo je bilo uspešno izvedeno</li>
+  <li><code>cancelUrl</code> – kupec je zavrnil zahtevek za plačilo</li>
+  <li><code>errorUrl</code> – prišlo je do napake pri izvedbi plačila (tehnična napaka, premalo sredstev za plačilo, …)</li>
+</ul>
+<figure><img src="img/flik-sl/p11-2.png" alt="Odštevalnik po izteku časa: Čas za potrditev je potekel. Sistem preverja status plačila." loading="lazy"></figure>
+<p>V primeru, da kupec ne potrdi plačila oziroma Payment Gateway ne prejme rezultata o statusu plačila, bo Payment Gateway po izteku veljavnosti zahtevka ponovno poskušal pridobiti informacijo in <strong>po preteku vsaj 45 sekund</strong> ponovno poslal poizvedbo. V tem času se kupcu osveži prikaz z novim odštevalnikom. To velja <strong>le v primeru tipa transakcij e-commerce</strong>.</p>
+<p>Pri transakcijiah tipa in-person ter oob, se zaradi metode plačila oz. zaradi dolgega časa veljavnosti zahtevka <strong>odštevalnik ne prikaže</strong>. Pri zadnjem se prikaže le ekran, kjer se vidi znesek plačila in do kdaj je zahtevek veljaven.</p>
+
+<h2 id="s-no-redirect-response">4.1.3 Odgovor na API klic – brez preusmeritve</h2>
+<p>To je privzeti način delovanja prodajnega mesta In-Person (<code>inperson</code>), Out-of-Band (<code>oob</code>), ter Payout – trgovec na inicialni API klic <strong>prejme status »PENDING«</strong>.</p>
+<p>Primer odgovora na inicalni API klic trgovca:</p>
+<div class="code-sample" data-title="Odgovor na API klic – brez preusmeritve">
+<pre data-label="Response" data-lang="json">{
+  "success": true,
+  "uuid": " c5b92e902dc9e4b0edea",
+  "purchaseId": "20210413-c5b92e902dc9e4b0edea",
+  "returnType": "PENDING",
+  "paymentMethod": "FlikPayments",
+  "extraData": {
+    "expiresDateTime": "2021-04-13 11:35:07",
+    "adapterReferenceId": "PGTASI20IT5100410416121751elbN05"
+  }
+}</pre>
+</div>
+<p>Rezultat plačila se vrne na <code>callbackUrl</code>, ki je bil podan v inicialnem API klicu. Kako izgleda API klic rezultata plačila je prikazano spodaj.</p>
+<p>V spodnji tabeli so razlage posameznih polj, ki so vključena v API sporočilih odgovorov.</p>
+<table>
+  <thead><tr><th>Ime polja</th><th>Opis</th></tr></thead>
+  <tbody>
+    <tr><td><code>success</code></td><td>Rezultat klica</td></tr>
+    <tr><td><code>uuid</code></td><td>Unikaten ID transakcije, ki se generira na Bankart Payment Gateway-u. S pomočjo tega podatka se lahko na uporabniškem vmesniku PG poišče določeno transakcijo.</td></tr>
+    <tr><td><code>purchaseId</code></td><td>ID, ki se zgenerira v zalednih sistemih in vključuje tudi datum.</td></tr>
+    <tr><td><code>returnType</code></td><td>Polje pove za kakšen tip klica gre. Če gre za klic s preusmeritvijo ali brez.</td></tr>
+    <tr><td><code>redirectUrl</code></td><td>Samo v primeru, da gre za transakcijo s preusmeritvijo, se to polje polni z URL naslovom, kamor trgovec preusmeri kupca za vnos aliasa.</td></tr>
+    <tr><td><code>paymentMethod</code></td><td>Polje nam pove, da gre za plačilo s plačilno metodo Flik.</td></tr>
+    <tr><td><code>extradata: expiresDateTime</code></td><td>Je informativne narave. Sistem po izvedeni transakciji posreduje sistemu trgovca rezultat ali pa po preteku veljavnosti sporoči neuspelo transakcijo na callbackUrl, ki ste ga posredovali v inicialnem API klicu.</td></tr>
+    <tr><td><code>extradata: adapterReferenceId</code></td><td>Edinstven ID transakcije, ki se pošilja po vseh zalednih sistemih</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s-payment-result">4.1.4 Rezultat plačila</h2>
+<p>Na <code>callbackUrl</code>, ki ga je trgovec posredoval v inicialnem API klicu, se prejme odgovor o uspešnosti plačila:</p>
+<div class="code-sample" data-title="Rezultat plačila (callback)">
+<pre data-label="Callback" data-lang="json">{
+  "result": "OK",
+  "uuid": " c5b92e902dc9e4b0edea",
+  "merchantTransactionId": " Flik-20210413133336-d3898",
+  "purchaseId": "20210413-c5b92e902dc9e4b0edea",
+  "transactionType": "DEBIT",
+  "paymentMethod": "FlikPayments",
+  "amount": "11.11",
+  "currency": "EUR",
+  "extraData": {
+    "adapterReferenceId": " PGTASI20IT5100410416121751elbN05"
+  }
+}</pre>
+</div>
+<p>Gateway bo prvi poskus posredovanja odgovora na callback naslov naredil pred preusmeritvijo kupca na trgovčevo stran (success/error/cancelUrl). V primeru neuspešne potrditve rezultata, bo Gateway <strong>periodično ponovno pošiljal</strong> status plačila na callback naslov.</p>
+<p>Odgovor se z zahtevkom lahko upari na podlagi:</p>
+<ul>
+  <li><code>merchantTransactionID</code> – posredovan iz strani trgovca v inicialnem API klicu</li>
+  <li><code>uuid</code> – unikatni ID, ki ga gateway posreduje v odgovoru na inicialni API klic</li>
+</ul>
+<div class="callout note"><p><strong>OPOMBA</strong></p><p><strong>Poizvedba za status transakcije:</strong> Na podlagi zgornjih vrednosti se lahko izvede ročna poizvedba z uporabo status klica (Status API klic): <a href="https://gateway.bankart.si/documentation/apiv3#status-request" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3#status-request</a>.</p></div>
+<div class="callout note"><p><strong>OPOMBA</strong></p><p><strong>Namigi za integracijo odštevalnika:</strong> Odštevalnik se lahko prikazan v modalnem oknu, v naslovu za preusmeritev pa se zgolj vrne stran z javascript kodo, ki bo glavni strani posredovala rezultat: <a href="https://javascript.info/cross-window-communication" target="_blank" rel="noopener">https://javascript.info/cross-window-communication</a></p><p>Možnost je tudi, da je v success/cancel/errorUrl naslovih, ki so bili posredovani za preusmeritev prikazana vmesna stran, ki celotno stran preusmeri na dejanski success/cancel/error prikaz: <code>window.top.location.href = "https://naslov.trgovca.si/success/cancel/error"</code>.</p></div>
+
+<h2 id="s-payment-reference">4.1.5 Strukturirana in nestrukturirana referenca plačila</h2>
+<p>Flik plačila omogočajo dva tipa reference, ki podata kupcu informacijo na kaj se posamezna transakcija navezuje.</p>
+<ul>
+  <li><strong>nestrukturirana referenca:</strong> se pošlje v polju »<code>description</code>« (<em>označeno spodaj z modro</em>), in to polje se lahko napolni s poljubnim opisom namena transakcije. <strong>Dodatnih indikatorjev v tem primeru ni potrebno pošiljat.</strong> Primer inicalnega API klica:</li>
+</ul>
+<div class="code-sample" data-title="Nestrukturirana referenca – inicialni API klic">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://naslov.trgovca.si/success",
+  "errorUrl": "https:// naslov.trgovca.si/error",
+  "cancelUrl": "https://naslov.trgovca.si/cancel",
+  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "description": "nestrukturirano sporočilo kupcu",
+  "extraData": {
+    "alias": "0038641147148",
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<ul>
+  <li><strong>strukturirana referenca:</strong> tudi tu se opis namena transakcije pošlje v polju »<code>description</code>«. Ker gre tu za struktuirano referenco je potrebno v »<code>extraData</code>« arrayu potrebno poslati <strong>še dva dodatna indikatorja</strong>. Prvi je »<code>referenceType</code>« (<em>označeno spodaj z rdečo</em>), ki se napolni z vrednostjo »<code>structured</code>« in s tem se sporočilo spremeni v željeni tip, za referenco pa vzame vrednost iz polja »<code>description</code>« (<em>označeno spodaj z rdečo</em>). <strong>Po želji</strong> se lahko doda še polje, ki pove namen plačila »<code>purposeCode</code>« (<em>označeno spodaj z rdečo</em>), ki se napolni s štiri mestno kodo namena »XXXX«, kot pri izpolnjevanju UPN naloga (npr. <code>WEBI</code>). To spremeni namen plačila iz »<code>OTHR</code>«, ki je nastavljen v osnovi, v željenega. Primer inicalnega API klica:</li>
+</ul>
+<div class="code-sample" data-title="Strukturirana referenca – inicialni API klic">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "amount": "11.11",
+  "currency": "EUR",
+  "successUrl": "https://naslov.trgovca.si/success",
+  "errorUrl": "https:// naslov.trgovca.si/error",
+  "cancelUrl": "https://naslov.trgovca.si/cancel",
+  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "description": "strukturirana referenca",
+  "extraData": {
+    "alias": "0038641147148",
+    "referenceType": "structured",
+    "purposeCode": "XXXX",
+  },
+  "customer": {
+    "ipAddress": "46.123.232.123"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Tehnična vprašanja o integraciji: Bankartova podpora, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> (delovni dnevi med 8:00 in 15:00). Vsi kontakti: <a data-to="contacts" href="flik/sl/contacts/">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-4-5"));})();</script>
+<title>6.4 Testing xPays payment methods – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="For the xPays payment methods (e.g. Apple Pay, Google Pay, and C2P), some additional steps will need to be carried out during the testing phase. 6.4.1 …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-5/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-5/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/4-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="6.4 Testing xPays payment methods – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="For the xPays payment methods (e.g. Apple Pay, Google Pay, and C2P), some additional steps will need to be carried out during the testing phase. 6.4.1 …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-5/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "6.4 Testing xPays payment methods", "description": "For the xPays payment methods (e.g. Apple Pay, Google Pay, and C2P), some additional steps will need to be carried out during the testing phase. 6.4.1 …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-5/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "6.4 Testing xPays payment methods", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/4-5/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">6. Testing › Testing xPays payment methods</div>
+    <h1 id="h1">Testing xPays payment methods</h1>
+    <article class="content" id="content"><p>For the xPays payment methods (e.g. Apple Pay, Google Pay, and C2P), some <strong>additional steps</strong> will need to be carried out during the testing phase.</p>
+<h2 id="s-4-5-1">6.4.1 Testing Google Pay and Apple Pay</h2><!--logo--><div class="brandrow"><img class="brand googlepay" src="assets/brands/googlepay.png" alt="Google Pay" style="height:36px"><img class="brand applepay" src="assets/brands/applepay.png" alt="Apple Pay" style="height:36px"></div><!--/logo-->
+<p>If the merchant uses the integration via the Bankart HPP page, the buttons for the payment methods (or the button for whichever method the merchant supports) will already be included in the simulation connector. The merchant will only need to:</p><ol><li>click the Google Pay and/or Apple Pay button,</li><li>select a card, and</li><li>verify that the integration works correctly.</li></ol><p>In the case of HPP integration, additional testing is <strong>generally not required</strong>, but <strong>additional integration testing is required</strong> in the case of integration with <strong>separate payment terminals</strong>.</p>
+<p>For Google Pay, the test cards appear automatically, and they can be changed by clicking on the currently selected card. The merchant then completes the transaction by clicking the "Pay" button.</p>
+<p>For a successful test, the <strong>transaction result must be successful</strong>. In accordance with Google's and Apple's guidelines, the <strong>screen showing the transaction result must also be displayed correctly</strong>. That is, in the case of a successful transaction, the screen must state that the payment was made with Google or Apple Pay.</p>
+<p>If the merchant wants to display the Google Pay button in an iFrame on their online store, they need to check that the button is displayed correctly, and then go through the entire payment user experience.</p>
+<figure><img src="img/card-en/p38-1.png" alt="Google Pay pop-up with the test card selection marked in yellow" loading="lazy"><figcaption>Figure 36: Display of the option to select test cards for GPay (marked in yellow)</figcaption></figure>
+<p><strong>The process for Apple Pay is somewhat more complex.</strong> It is recommended to test on older iPhones or on Apple devices not in regular use; you need to sign in with a <strong>dedicated test Apple ID</strong>, intended solely for adding test cards to Apple Wallet and testing Apple Pay functionality on the web.</p>
+<p>In this case, the merchant must <strong>contact Bankart Customer Support</strong> (preferably by replying to the received e-mail) and express the wish to test the Apple Pay integration. Bankart will add the merchant's test e-mail address among the test users.</p>
+<div class="callout warn"><p><strong>Important:</strong> The e-mail address sent <strong>must not be linked to any existing Apple ID account</strong>, since otherwise the test user will not be successfully created on Apple's side.</p></div><p>For this purpose, we recommend using an e-mail address that already exists but is not linked to an Apple ID (e.g. an employee's work e-mail), or creating a new temporary e-mail address intended solely for testing the Apple Pay integration.</p>
+<p>Once the merchant receives confirmation from Bankart that their account has been successfully added among the test users, they must sign in with the specified Apple ID on one of the Apple devices (iPhone, iPad, or Mac).</p>
+<p>Next, <strong>two test cards</strong> need to be added to the Apple Wallet app – <strong>one Mastercard and one Visa</strong>. Details of these test cards are available at the following link: <a href="https://developer.apple.com/apple-pay/sandbox-testing/" target="_blank" rel="noopener">https://developer.apple.com/apple-pay/sandbox-testing/</a> .</p>
+<div class="apcards"></div>
+<div class="callout note"><p><strong>Tip:</strong> it is <strong>best to add the test cards via an iPhone</strong> – in the <strong>Wallet</strong> app (on an iPhone signed in with the test Apple ID) tap <strong>+</strong> → <strong>Debit or Credit Card</strong> → <strong>Add a Different Card</strong> → <strong>Enter Card Details Manually</strong> and enter the test card data manually. The steps are shown in the images below.</p></div>
+<p>Below are the steps for adding a test card to the Apple Wallet app.</p>
+<figure><img src="img/card-en/p39-2.png" alt="Apple Wallet: Add to Wallet screen with Debit or Credit Card highlighted" loading="lazy"> → <img src="img/card-en/p39-1.png" alt="Apple Wallet: list of card issuers with Add a Different Card highlighted" loading="lazy"> → <img src="img/card-en/p40-1.png" alt="Apple Wallet: Add Card screen with Enter Card Details Manually highlighted" loading="lazy"> → <img src="img/card-en/p40-2.png" alt="Apple Wallet: Card Details entry screen" loading="lazy"><figcaption>Figure 37: Display of entering a test card into Apple Wallet</figcaption></figure>
+<p>Once the test card has been successfully added to Apple Wallet, you need to open or send the test transaction link on the Apple device (iPhone, iPad, or Mac). After clicking the Apple Pay button, if the card was added correctly, the screen below is displayed.</p>
+<p>The purchase is then confirmed by <strong>double-pressing the device's power button</strong>.</p>
+<figure><img src="img/card-en/p40-3.png" alt="Apple Pay payment confirmation sheet on an iPhone" loading="lazy"><figcaption>Figure 38: Payment confirmation screen on an iPhone</figcaption></figure>
+<p>Once operation has been successfully tested on an Apple device, <strong>testing must also be carried out on non-Apple devices</strong> (e.g. a Windows computer or an Android device). In this case, a QR code is displayed on the screen, which must be <strong>scanned with an iPhone</strong>.</p>
+<p>After scanning, the customer continues and completes the purchase directly on their Apple device.</p>
+<figure><img src="img/card-en/p41-1.png" alt="Apple Pay QR code shown over the HPP in a non-Safari browser" loading="lazy"><figcaption>Figure 39: Apple's QR code, which enables payment with Apple Pay in browsers other than Safari</figcaption></figure>
+<p>Once the tests have been successfully completed, the <strong>merchant must notify Bankart Customer Support</strong>, who will then <strong>enable the Apple and Google Pay terminal in production</strong>.</p>
+<h2 id="s-4-5-2">6.4.2 Testing the C2P payment method</h2>
+<p>Since C2P can currently only be used on Bankart's HPP entry mask, <strong>no special C2P-related integration tests</strong> need to be carried out here, only the general tests for API call integration.</p></article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-en-3-4"));})();</script>
+<title>4.2 Obtaining card data from the customer – Card payments | Bankart Payment Gateway</title>
+<meta name="description" content="Payment page with entry mask (HPP) gateway.bankart.si You redirect the customer to Bankart&#x27;s payment page; you can add your logo, 19 languages are available …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-4/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-4/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.2 Obtaining card data from the customer – Card payments | Bankart Payment Gateway">
+<meta property="og:description" content="Payment page with entry mask (HPP) gateway.bankart.si You redirect the customer to Bankart&#x27;s payment page; you can add your logo, 19 languages are available …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-4/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.2 Obtaining card data from the customer", "description": "Payment page with entry mask (HPP) gateway.bankart.si You redirect the customer to Bankart's payment page; you can add your logo, 19 languages are available …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-4/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Use of the Bankart Payment Gateway – instructions for merchants", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Card payments", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.2 Obtaining card data from the customer", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-4/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Card payments</div><ul><li><a href="card/en/quickstart/">Quick start</a></li><li><a href="card/en/2-1/">1.1 Online transaction flow</a></li><li><a href="card/en/1/">1.2 Glossary</a></li><li><a href="card/en/3-1/">2.1 Main steps for introducing support</a></li><li><a href="card/en/3-2/">2.2 Technical documentation and requirements</a></li><li><a href="card/en/contacts/">2.3 Contacts and support</a></li><li><a href="card/en/5-1/">3.1 Portal access</a></li><li><a href="card/en/4-2/">3.2 Obtaining data for connecting to the Payment Gateway</a></li><li><a href="card/en/3-3/">4.1 Transaction processing support on the merchant&#x27;s side</a></li><li><a href="card/en/3-4/">4.2 Obtaining card data from the customer</a></li><li><a href="card/en/3-5/">4.3 Types of supported transactions on the Payment Gateway</a></li><li><a href="card/en/3-6/">4.4 Use of xPays payment methods (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/en/3-7/">4.5 Support for online instalment payments</a></li><li><a href="card/en/statuses/">5.1 Transaction statuses and notifications (callback)</a></li><li><a href="card/en/4-7/">5.2 Procedure for handling transactions declined for a specific reason</a></li><li><a href="card/en/4-1/">6.1 Basic information</a></li><li><a href="card/en/4-3/">6.2 Test cards</a></li><li><a href="card/en/4-4/">6.3 Testing with the simulation connector</a></li><li><a href="card/en/4-5/">6.4 Testing xPays payment methods</a></li><li><a href="card/en/test-scenarios/">6.5 Test scenarios</a></li><li><a href="card/en/4-6/">7 Transition to the production environment</a></li><li><a href="card/en/5-2/">8.1 Graphical interface overview</a></li><li><a href="card/en/6-1/">9.1 Description of the Pay by Link service</a></li><li><a href="card/en/6-2/">9.2 Advantage of the Pay by Link service</a></li><li><a href="card/en/6-3/">9.3 Diagram of the Pay by Link service flow</a></li><li><a href="card/en/6-4/">9.4 Executing a Pay by Link transaction via the Bankart Payment Gateway portal</a></li><li><a href="card/en/6-5/">9.5 Detailed description of the data entry sections in the Pay by Link mask</a></li><li><a href="card/en/7-1/">10.1 Required and optional parameters in the PBL API call</a></li><li><a href="card/en/7-2/">10.2 Additional parameters in the PBL API call (payByLink array) – transaction initiation</a></li><li><a href="card/en/7-3/">10.3 Additional parameters in the PBL API (payByLinkData array) – transaction response</a></li><li><a href="card/en/7-4/">10.4 Sending the link to the customer</a></li><li><a href="card/en/7-5/">10.5 Status of successful, unsuccessful, and cancelled transactions</a></li><li><a href="card/en/7-6/">10.6 Monitoring payment status via the Callback URL</a></li><li><a href="card/en/8/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Technical integration › Obtaining card data from the customer</div>
+    <h1 id="h1">Obtaining card data from the customer</h1>
+    <article class="content" id="content"><!--illo--><figure class="illo illo-compare"><div class="tiles c3"><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"/></svg></span><b>Payment page with entry mask (HPP)</b><div class="tb"><div class="mock-b" aria-hidden="true"><div class="mb-bar"><i></i><i></i><i></i><span>gateway.bankart.si</span></div><div class="mb-in"><span class="mf"></span><span class="mf s"></span><span class="mbtn"></span></div></div><p>You redirect the customer to Bankart's payment page; you can add your logo, 19 languages are available.</p></div></div><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>Custom payment page (payment.js)</b><div class="tb"><div class="mock-b" aria-hidden="true"><div class="mb-bar"><i></i><i></i><i></i><span>your-store.com</span></div><div class="mb-in"><span class="mf hl"></span><span class="mf hl s"></span><span class="mbtn"></span></div></div><p>The card fields are embedded in your page; the data is still processed by the Payment Gateway.</p></div></div><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg></span><b>Card storage</b><div class="tb"><div class="mock-b" aria-hidden="true"><div class="mb-bar"><i></i><i></i><i></i><span>your-store.com</span></div><div class="mb-in"><span class="mf tok">token</span></div></div><p>Sensitive data stays in the Payment Gateway; you keep only the <code>token</code>.</p></div></div></div><figcaption>Three ways of obtaining card data. Details are in 4.2.1, 4.2.2 and 4.3.</figcaption></figure><!--/illo-->
+<p>The Payment Gateway supports various ways of obtaining card data from the customer. For this purpose, the merchant can:</p><ul><li>use the <strong>pre-prepared payment page</strong> with the entry mask, or</li><li>carry out an <strong>integration on their own website</strong>.</li></ul><p>It is also possible to <strong>store payment card data</strong>, whereby sensitive card data is stored on the Payment Gateway side, and the merchant only handles the <strong>token</strong> for each individual card. A more detailed description follows below.</p>
+<p>For the authentication and authorization process of the transaction itself, the customer data listed below is important; the merchant obtains it from the user account or when the customer enters their contact details, <strong>before entering the card data</strong>. It is recommended that the merchant <strong>check whether the customer has entered them in the correct format</strong>, since this makes it more likely that the transaction will be completed successfully.</p>
+<table>
+<thead><tr><th>Field name</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>billAddrCity</code></td><td>City of residence.<br><u>Format</u>: variable length, maximum 50 characters</td></tr>
+<tr><td><code>billAddrCountry</code></td><td>Country of residence.<br><u>Format:</u> max. 3 characters, JSON Data Type: String, must be filled with the 3-digit numeric code under the ISO 3166-1 standard (exceptions are listed in Table A.5 of the EMV 3DS specification)</td></tr>
+<tr><td><code>billAddrLine1</code></td><td>Residential address.<br><u>Format:</u> variable length, max. 50 characters, Data Type: String</td></tr>
+<tr><td><code>billAddrPostCode</code></td><td>Residential postal code.<br><u>Format:</u> variable length, max. 16 characters, Data Type: String</td></tr>
+<tr><td><code>email</code></td><td>Payer's e-mail address.<br><u>Format:</u> variable length, max. 254 characters, must be filled with data that meets the requirements in the table in section 3.4 of the IETF RFC 5322 document.</td></tr>
+<tr><td><code>cardholderName</code></td><td>Cardholder's name.<br><u>Format:</u> variable length, 2–45 characters (verified by Bankart)</td></tr>
+</tbody>
+</table>
+<div class="callout" id="zakaj-podatki-kupca">
+<p><strong>Why is this data needed?</strong></p>
+<ul>
+  <li><strong>Risk assessment in EMV 3D Secure:</strong> with every online card transaction, the Payment Gateway passes this data to the card-issuing bank in the authentication request (EMV 3DS). The bank uses it to assess the risk – among other things, it checks whether the address, country and e-mail match what it already knows about the cardholder.</li>
+  <li><strong>Less additional confirmation:</strong> when the risk is low, the bank can approve the transaction without an extra step (the <em>frictionless</em> flow); otherwise it asks the customer to confirm in the mobile bank or with a one-time password. Complete and correct data means a faster purchase.</li>
+  <li><strong>Fewer declines:</strong> missing or incorrectly formatted data (e.g. a wrong country code or a field that is too long) increases the likelihood of failed authentication or a declined transaction.</li>
+  <li><strong>Card scheme requirements:</strong> Visa and Mastercard require this data for EMV 3DS, so the Payment Gateway expects it with every card transaction – including <a data-to="6-1" href="card/en/6-1/">Pay by Link</a>.</li>
+  <li><strong>Google Pay, Apple Pay and Click to Pay:</strong> send the data the same way as for a card payment and for the same reasons. It is not taken from the wallet, but as a rule from the customer’s user account, or the customer enters it at checkout; if no other data is available, it can be prefilled with placeholder (dummy) values – see <a data-to="3-6" data-anchor="xpays-podatki-kupca" href="card/en/3-6/">4.4.1 (Google Pay, Apple Pay)</a> and <a data-to="3-6" data-anchor="c2p-podatki-kupca" href="card/en/3-6/">4.4.3 (Click to Pay)</a>. With Click to Pay the e-mail address must always be real, as it is used to find the customer’s wallet.</li>
+</ul>
+<p><strong>How the API fields map to EMV 3DS:</strong></p>
+<table>
+  <thead><tr><th>API field</th><th>EMV 3DS field</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td><code>customer.billingAddress1</code></td><td><code>billAddrLine1</code></td><td>street and house number, max. 50 characters</td></tr>
+    <tr><td><code>customer.billingCity</code></td><td><code>billAddrCity</code></td><td>max. 50 characters</td></tr>
+    <tr><td><code>customer.billingPostcode</code></td><td><code>billAddrPostCode</code></td><td>max. 16 characters</td></tr>
+    <tr><td><code>customer.billingCountry</code></td><td><code>billAddrCountry</code></td><td>2-letter ISO 3166-1 code in the API call (e.g. <code>"SI"</code>), as in the code samples; the Payment Gateway converts it to the numeric code for EMV 3DS</td></tr>
+    <tr><td><code>customer.email</code></td><td><code>email</code></td><td>customer's e-mail address, max. 254 characters; also used for Click to Pay</td></tr>
+    <tr><td>cardholder name</td><td><code>cardholderName</code></td><td>entered by the customer in the card form (HPP or payment.js), 2–45 characters</td></tr>
+  </tbody>
+</table>
+<p>For card payments, send the customer’s actual data. If the customer has not provided an address, ask for it at checkout before redirecting them to payment.</p>
+</div>
+<h2 id="s-3-4-1">4.2.1 Designing the payment page with the entry mask</h2>
+<p>The merchant's logo can be added to the payment page (HPP – Hosted Payment Page), which displays the entry mask for card data and appears when the customer is redirected from the merchant's website. The merchant should send this <strong>in <em>.png</em> format</strong> to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> <strong>before it is put into production</strong>. The <strong>maximum allowed image size</strong> is <em>500px</em> x <em>130px</em>.</p><p>For the logos of the included payment schemes, please contact your bank.</p>
+<p>The HPP page can currently be displayed in <strong>19 different languages</strong>. These are: Slovenian, English, German, Italian, Bulgarian, Bosnian, Czech, Slovak, Spanish, Croatian, Hungarian, Montenegrin, Macedonian, Polish, Romanian, Russian, Albanian, Serbian, and Turkish. To request additional languages, please contact your bank.</p>
+<h2 id="s-3-4-2">4.2.2 Custom payment page</h2>
+<p>For merchants who want a custom payment page, we recommend the <strong>payment.js integration</strong>, which is described in more detail in the API documentation, freely available to developers on the website: <a href="https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration</a></p>
+<p>If a merchant is switching from the HPP mask to the payment.js integration, or decides on this already at the start of the integration, <strong>additional tests of the API calls</strong> enabling this implementation <strong>must be carried out</strong>. To arrange this process, the merchant should <strong>contact Bankart customer support</strong>.</p>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

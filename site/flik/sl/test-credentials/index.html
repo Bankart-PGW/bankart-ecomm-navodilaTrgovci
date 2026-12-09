@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-sl-test-credentials"));})();</script>
+<title>3.2 Prevzem podatkov za povezavo s Payment Gatewayom – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="Pri Bankartu smo se odločili za novo, varnejšo distribucijo podatkov, ki se uporabljajo za povezvovanje z Payment Gateway sistemom in tako na ta način želimo …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/test-credentials/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="3.2 Prevzem podatkov za povezavo s Payment Gatewayom – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="Pri Bankartu smo se odločili za novo, varnejšo distribucijo podatkov, ki se uporabljajo za povezvovanje z Payment Gateway sistemom in tako na ta način želimo …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "3.2 Prevzem podatkov za povezavo s Payment Gatewayom", "description": "Pri Bankartu smo se odločili za novo, varnejšo distribucijo podatkov, ki se uporabljajo za povezvovanje z Payment Gateway sistemom in tako na ta način želimo …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementacija Flik plačilne metode na spletu", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "3.2 Prevzem podatkov za povezavo s Payment Gatewayom", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/test-credentials/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/sl/quickstart/">Hiter začetek</a></li><li><a href="flik/sl/what-is-flik/">1.1 Kaj je Flik?</a></li><li><a href="flik/sl/glossary/">1.2 Slovar pojmov</a></li><li><a href="flik/sl/main-steps/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="flik/sl/basic-info/">2.2 Osnovne informacije</a></li><li><a href="flik/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="flik/sl/ui-access/">3.1 Dostop do portala</a></li><li><a href="flik/sl/test-credentials/">3.2 Prevzem podatkov za povezavo s Payment Gatewayom</a></li><li><a href="flik/sl/api-calls/">4.1 Kako izgledajo klici med sistemi?</a></li><li><a href="flik/sl/statuses/">5.1 Statusi in rezultat plačila</a></li><li><a href="flik/sl/errors/">5.2 Napake in ukrepanje</a></li><li><a href="flik/sl/test-basic-info/">6.1 Osnovne informacije</a></li><li><a href="flik/sl/test-simulator/">6.2 Testiranje plačil s simulatorjem</a></li><li><a href="flik/sl/test-scenarios/">6.3 Testni scenariji</a></li><li><a href="flik/sl/production/">7 Prehod v produkcijsko okolje</a></li><li><a href="flik/sl/ui-overview/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="flik/sl/ui-export/">8.2 Izvoz seznama izvedenih transakcij</a></li><li><a href="flik/sl/changelog/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">3. Dostop in podatki za povezavo › Prevzem podatkov za povezavo s Payment Gatewayom</div>
+    <h1 id="h1">Prevzem podatkov za povezavo s Payment Gatewayom</h1>
+    <article class="content" id="content"><p>Pri Bankartu smo se odločili za novo, varnejšo distribucijo podatkov, ki se uporabljajo za povezvovanje z Payment Gateway sistemom in tako na ta način želimo zaščititi občutljive podatke, ki se pošiljajo.</p>
+<p>Podatke za vstop do Payment Gateway portala pošljemo <strong>po dveh kanalih</strong>:</p>
+<ul>
+  <li><strong>e-mail naslov</strong>, ki je podan ob prijavi trgovca. Prek tega kanala bodo poslana navodila za integracijo, ter geslo za dostop do portala, ki ga je <strong>potrebno zamenjati takoj ob prijavi</strong>.</li>
+  <li><strong>SMS sporočilo</strong> na številko, ki je podana ob prijavi trgovca. Prek tega kanala bo poslano uporabniško ime za dostop do portala.</li>
+</ul>
+<p>Ko od nas prejmete podatke za vpis na portal je potrebno iz tam pobrati še <strong>podatke za povezavo/integracijo terminalov</strong>, kar je po korakih prikazano spodaj:</p>
+<p><strong>1. korak:</strong> Po vpisu na Payment Gateway portal, je na levi strani potrebno izbrat zavihek »Connectors« (<em>označeno z zeleno</em>):</p>
+<figure><img src="img/flik-sl/p16-2.png" alt="Payment Gateway portal z označenim zavihkom Connectors v levem meniju" loading="lazy"></figure>
+<p><strong>2. korak:</strong> Prikaže se seznam vseh terminalov oziroma konektorjev. Za vsakega izmed teh konektorjev je s klikom na gumb »Show«, na desni strani, pridete podatkov, ki so pomembni za integracijo oz. povezavo na Payment Gateway.</p>
+<p>Konektorji, ki imajo na koncu <strong>»Sim«</strong> so <strong>simulacijski konektorji</strong> in se uporabljajo za testiranje integracije, preden gre trgovec v produkcijo. V vašem primeru se prevzamejo podatki za <strong>Flik konektorje</strong>. Več o tem je napisano v naslednjem podpoglavju.</p>
+<figure><img src="img/flik-sl/p16-3.png" alt="Seznam konektorjev z gumbi Show" loading="lazy"></figure>
+<p><strong>3. korak:</strong> Na spodnji sliki so prikazane glavne informacije o konektorju, glavni podatki, ki pa jih trgovec v tem meniju potrebuje za povezavo na Gateway pa so:</p>
+<ol type="a">
+  <li>API Key</li>
+  <li>Shared Secret (potrebno je klikniti na »show«, da se pokaže cel string)</li>
+</ol>
+<figure><img src="img/flik-sl/p16-4.png" alt="Osnovne informacije o konektorju z API Key in Shared Secret" loading="lazy"></figure>
+<p><strong>4. korak:</strong> po tem ko so za vsakega izmed željenih konektorjev podatki prekopirani v trgovčev sistem, je na levi strani v meniju potrebno izbrat zavihek »Users«:</p>
+<figure><img src="img/flik-sl/p17-2.png" alt="Levi meni portala z označenim zavihkom Users" loading="lazy"></figure>
+<p><strong>5. korak:</strong> Prikaže se seznam vseh uporabnikov, ki jih ima trgovec. Uporabnikov tipa WEB je lahko več, saj so to uporabniki, za katere trgovec omogoči dostop do Payment Gateway portala in pregleda transakcij (<em>predlagamo do <strong>največ 3</strong>, ki jih kreira Bankart</em>). Uporabnik tip API pa je navadno <strong>samo eden</strong>, saj je preko le tega omogočena povezava do Payment Gatewaya.</p>
+<p>Podatke za WEB glavnega uporabnika smo že poslali, tako mora na koncu trgovec <strong>prekopirat še API uporabniško ime</strong> (<em>označeno z zeleno</em>). Nato pa je pri tem istem API uporabniku, na desni strani treba klikniti na gumb <strong>»Reset Password«</strong> (<em>označeno z rdečo</em>).</p>
+<figure><img src="img/flik-sl/p17-3.png" alt="Seznam uporabnikov z označenim API uporabniškim imenom in gumbom Reset Password" loading="lazy"></figure>
+<p><strong>6. korak:</strong> Prikaže se meni za generiranje API gesla. S klikom na opcijo »Generate« (<em>označeno z zeleno</em>) pod poljem Password, se generira geslo. To geslo je potrebno <strong>skopirat v trgovčeve sisteme</strong>, potem pa na desni strani spodaj kliknit gumb »Reset Password« (<em>označeno z rumeno</em>). S tem se geslo shrani v Payment Gateway sistem.</p>
+<figure><img src="img/flik-sl/p17-4.png" alt="Meni za generiranje API gesla z opcijo Generate in gumbom Reset Password" loading="lazy"></figure>
+<div class="callout warn"><p><strong>POMEMBNO:</strong> Generacija API gesla naj se naredi <strong>samo enkrat oz. ob prvi prijavi</strong>. Preden se dokonča postopek za generiranje gesla, ga je potrebno shranit in skopirat v trgovčeve zaledne sisteme, da se trgovec lahko poveže s Payment Gatewayom. Če se API geslo spreminja po tem, ko je trgovec že dlje časa v produkciji in uporablja API geslo generirano ob prvotni prijavi, se povezava po naknadni spremembi gesla med trgovcem in Payment Gatewayom <strong>PREKINE</strong>, prav tako pa se transakcije <strong>NE morajo</strong> pravilno prožit in izvajat!</p></div>
+<!--contact--><div class="callout contact"><p><strong>Kam se obrniti?</strong> Težave s prijavo v portal ali s prejetimi podatki za povezavo: Bankartova podpora, <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>. Vsi kontakti: <a data-to="contacts" href="flik/sl/contacts/">2.3 Kontakti in podpora</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

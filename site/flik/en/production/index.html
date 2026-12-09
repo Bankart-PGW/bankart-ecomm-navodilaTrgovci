@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flik-en-production"));})();</script>
+<title>7 Transition to production environment – Flik P2eM | Bankart Payment Gateway</title>
+<meta name="description" content="Checklist The simulator tests cover purchase, refund, the countdown page and receiving the result – 6.3 . The alias input checks the format – 7.1 . A decline …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/production/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/production/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/sl/production/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="7 Transition to production environment – Flik P2eM | Bankart Payment Gateway">
+<meta property="og:description" content="Checklist The simulator tests cover purchase, refund, the countdown page and receiving the result – 6.3 . The alias input checks the format – 7.1 . A decline …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/production/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "7 Transition to production environment", "description": "Checklist The simulator tests cover purchase, refund, the countdown page and receiving the result – 6.3 . The alias input checks the format – 7.1 . A decline …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/production/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Implementation of Flik payment method for e-commerce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik P2eM", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "7 Transition to production environment", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flik/en/production/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik P2eM</div><ul><li><a href="flik/en/quickstart/">Quick start</a></li><li><a href="flik/en/what-is-flik/">1.1 What is Flik?</a></li><li><a href="flik/en/glossary/">1.2 Glossary of terms</a></li><li><a href="flik/en/main-steps/">2.1 Main steps for introducing support</a></li><li><a href="flik/en/basic-info/">2.2 Basic information</a></li><li><a href="flik/en/contacts/">2.3 Contacts and support</a></li><li><a href="flik/en/ui-access/">3.1 Access to the portal</a></li><li><a href="flik/en/test-credentials/">3.2 Data for the connecting to the Payment Gateway</a></li><li><a href="flik/en/api-calls/">4.1 Specification of API calls for Flik remote payments</a></li><li><a href="flik/en/statuses/">5.1 Statuses and payment result</a></li><li><a href="flik/en/errors/">5.2 Errors and what to do</a></li><li><a href="flik/en/test-basic-info/">6.1 Basic information</a></li><li><a href="flik/en/test-simulator/">6.2 Testing payments with the simulator</a></li><li><a href="flik/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flik/en/production/">7 Transition to production environment</a></li><li><a href="flik/en/ui-overview/">8.1 Overview of the graphical interface</a></li><li><a href="flik/en/ui-export/">8.2 Export of the list of completed transactions</a></li><li><a href="flik/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">7. Transition to production environment</div>
+    <h1 id="h1">Transition to production environment</h1>
+    <article class="content" id="content"><!--ck--><div class="ckbox"><p class="api-h">Checklist</p><ol class="checklist"><li>The simulator tests cover purchase, refund, the countdown page and receiving the result – <a data-to="test-scenarios" href="flik/en/test-scenarios/">6.3</a>.</li><li>The alias input checks the format – <a data-to="production" data-anchor="s-alias-validation" href="flik/en/production/">7.1</a>.</li><li>A decline because of a non-existent alias is handled – <a data-to="production" data-anchor="s-declined-alias" href="flik/en/production/">7.2</a>.</li><li>The result on the <code>callbackUrl</code> is processed – <a data-to="statuses" href="flik/en/statuses/">5.1</a>.</li><li>You informed Bankart about the successful tests.</li><li>You entered the production Flik connector data in your system.</li></ol></div><!--/ck-->
+<div class="prod-grid"><div class=""><span class="pg-ic">1</span><b>Bankart checks your tests</b><p>Before granting production access, customer support <strong>checks the Payment Gateway logs</strong> – whether the payment flows on the simulation adapter were executed and marked correctly.</p><p>If everything is fine, the Bankart team <strong>manually enables the production terminal</strong>.</p></div><div class=""><span class="pg-ic">2</span><b>Support on business days, 8:00–15:00</b><p>Technical support is available <strong>only during business hours</strong>. Keep this in mind if your developers work in the evening or at weekends.</p></div><div class="bad"><span class="pg-ic">!</span><b>Do not test in production</b><p><strong>Do not make changes</strong> to your production setup without testing them first.</p></div></div>
+<div class="callout warn"><p><strong>Important:</strong> If you make significant changes to the production settings, especially outside business hours, we <strong>cannot provide immediate technical support</strong>. Problems in executing transactions caused by such changes are the <strong>merchant's responsibility</strong> and are dealt with during business hours.</p></div>
+
+<h2 id="s-alias-validation">7.1 Validation of the alias input format</h2>
+
+<p>To avoid errors that would result from an incorrectly entered alias in the case of using the integrated field for entering the alias in the online store itself, we <strong>recommend validating the input format</strong>.</p>
+
+<div class="callout warn"><p><strong>Important:</strong> All phone numbers in the Flik scheme are registered with the format <code>00386********</code>, so it is <strong>necessary to ensure that the information is forwarded in this format</strong>.</p></div>
+
+<p>In the case when <strong>Bankart's input mask</strong> is in use, this validation is <strong>not required</strong>.</p>
+
+<p>Example of the code, which can be helpful when performing alias validation when using integrated field for entering alias is provided below:.</p>
+
+<!--atab--><table class="alias-t">
+<caption>Alias input formats and how the sample code below converts them</caption><colgroup><col style="width:38%"><col style="width:26%"><col style="width:36%"></colgroup><thead><tr><th>Customer input</th><th>Example</th><th>Sent as</th></tr></thead>
+<tbody>
+<tr><td>Number in the correct format</td><td><code>0038641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>International format with +</td><td><code>+38641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>International format without +</td><td><code>38641147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>National format (9 digits, starting with 0)</td><td><code>041147148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>With brackets or dashes</td><td><code>(041)147-148</code></td><td><code>0038641147148</code></td></tr>
+<tr><td>E-mail</td><td><code>moj@mail.si</code></td><td>moj@mail.si (only the format is checked)</td></tr>
+<tr><td>Other formats</td><td><code>41147148</code></td><td>invalid input – ask the customer to correct it</td></tr>
+</tbody>
+</table><!--/atab-->
+<div class="code-sample" data-title="Alias validation – example code">
+<pre data-label="JavaScript" data-lang="javascript">function validateAlias(alias) {
+    if (alias == '') {
+        return 'empty';
+    }
+    var testCase = "";
+    var aliasError = "";
+
+    if (alias.indexOf("@") == -1) {
+        testCase = checkAndFormatNumber(alias);
+    } else if (alias.indexOf("@") &gt; -1) {
+        aliasError = !alias.match(/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/g);
+    }
+    if (testCase == 'invalid' || aliasError) {
+        return 'invalid';
+    }
+
+    return 'valid';
+}
+function checkAndFormatNumber(phoneNumber) {
+    phoneNumber = phoneNumber.split("(").join("");
+    phoneNumber = phoneNumber.split(")").join("");
+    phoneNumber = phoneNumber.split("-").join("");
+
+    if (phoneNumber.match(/\d{13}/g) &amp;&amp; phoneNumber.substring(0, 5) == "00386") {
+        return phoneNumber;
+    } else if (phoneNumber.match(/\+\d{11}/g) &amp;&amp; phoneNumber.substring(0, 4) == "+386") {
+        return phoneNumber.replace("+", "00");
+    } else if (phoneNumber.match(/\d{11}/g) &amp;&amp; phoneNumber.substring(0, 3) == "386") {
+        return "00" + phoneNumber;
+    } else if (phoneNumber.match(/\d{9}/g) &amp;&amp; phoneNumber[0] == "0") {
+        return "00386" + phoneNumber.substring(1, 9);
+    } else {
+        return "invalid";
+    }
+}</pre>
+</div>
+
+<h2 id="s-declined-alias">7.2 Declined transaction due to non-existent alias</h2>
+
+<p>If the customer who wants to make a payment via Flik does not have his alias registered (<strong>he is not yet a Flik user</strong>) or if he <strong>made a typo</strong> when entering the alias, the merchant receives the following error in the transaction result at the <code>callbackURL</code>:</p>
+
+<div class="code-sample" data-title="Error: alias does not exist">
+<pre data-label="Callback error" data-lang="xml">&lt;errors&gt;
+&lt;error&gt;
+&lt;message&gt;Alias does not exist&lt;/message&gt;
+&lt;code&gt;2007&lt;/code&gt;
+&lt;adapterMessage&gt;Did not exist&lt;/adapterMessage&gt;
+&lt;adapterCode&gt;03&lt;/adapterCode&gt;
+&lt;/error&gt;
+&lt;/errors&gt;</pre>
+</div>
+
+<p>In the case of receiving the mentioned error, it is recommended that the merchant <strong>informs the debtor about the reason for the error</strong> and <strong>directs him to the page with information about the registration process</strong>. The example of the text that could be shown to the customer on the errorURL page that merchant sent in the initial call is shown below:</p>
+
+<blockquote>
+  <p>You have entered the wrong contact information (alias). You can check your alias in the settings in the Flik Payments app. This is usually a phone number or e-mail.</p>
+  <p>If you do not yet have Flik payment enabled, the registration process is described at the following link: <a href="https://www.flik.si/#zacni-z-uporabo" target="_blank" rel="noopener">https://www.flik.si/#zacni-z-uporabo</a></p>
+</blockquote>
+
+<p>In this way, the debtor is given the complete information about the reason for the unsuccessful payment and instructions if he wants to make the purchase with Flik.</p>
+
+<p>An example from one of the existing merchants:</p>
+
+<figure><img src="img/flik-en/p23-2.png" alt="Example error page of an existing merchant for a Flik payment with a non-existent alias" loading="lazy"></figure>
+<!--contact--><div class="callout contact"><p><strong>Who to contact?</strong> Agree the move to production with Bankart support (<a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>) and contract questions with your bank. All contacts: <a data-to="contacts" href="flik/en/contacts/">2.3 Contacts and support</a>.</p></div><!--/contact-->
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#card-sl-3-4"));})();</script>
+<title>4.2 Pridobivanje kartičnih podatkov od kupca – Kartična plačila | Bankart Payment Gateway</title>
+<meta name="description" content="Plačilna stran z vnosno masko (HPP) gateway.bankart.si Kupca preusmerite na Bankartovo plačilno stran; dodate lahko svoj logotip, na voljo je 19 jezikov …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/en/3-4/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.2 Pridobivanje kartičnih podatkov od kupca – Kartična plačila | Bankart Payment Gateway">
+<meta property="og:description" content="Plačilna stran z vnosno masko (HPP) gateway.bankart.si Kupca preusmerite na Bankartovo plačilno stran; dodate lahko svoj logotip, na voljo je 19 jezikov …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.2 Pridobivanje kartičnih podatkov od kupca", "description": "Plačilna stran z vnosno masko (HPP) gateway.bankart.si Kupca preusmerite na Bankartovo plačilno stran; dodate lahko svoj logotip, na voljo je 19 jezikov …", "inLanguage": "sl", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Uporaba Bankartovega Payment Gateway-a – navodila za trgovce", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/"}, {"@type": "ListItem", "position": 2, "name": "Kartična plačila", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.2 Pridobivanje kartičnih podatkov od kupca", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/card/sl/3-4/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Kartična plačila</div><ul><li><a href="card/sl/quickstart/">Hiter začetek</a></li><li><a href="card/sl/2-1/">1.1 Potek spletne transakcije</a></li><li><a href="card/sl/1/">1.2 Slovar</a></li><li><a href="card/sl/3-1/">2.1 Glavni koraki uvedbe podpore</a></li><li><a href="card/sl/3-2/">2.2 Tehnična dokumentacija in zahteve</a></li><li><a href="card/sl/contacts/">2.3 Kontakti in podpora</a></li><li><a href="card/sl/5-1/">3.1 Dostop do portala</a></li><li><a href="card/sl/4-2/">3.2 Prevzem podatkov za povezavo s Payment Gateway-om</a></li><li><a href="card/sl/3-3/">4.1 Podpora procesiranju transakcij na strani trgovca</a></li><li><a href="card/sl/3-4/">4.2 Pridobivanje kartičnih podatkov od kupca</a></li><li><a href="card/sl/3-5/">4.3 Tipi podprtih transakcij na Payment Gateway-u</a></li><li><a href="card/sl/3-6/">4.4 Uporaba xPays plačilnih metod (Google Pay, Apple Pay, Click to Pay)</a></li><li><a href="card/sl/3-7/">4.5 Podpora spletnemu plačevanju na obroke</a></li><li><a href="card/sl/statuses/">5.1 Statusi transakcij in obvestila (callback)</a></li><li><a href="card/sl/4-7/">5.2 Postopek ukrepanja ob zavrnitvi transakcij z določenim razlogom</a></li><li><a href="card/sl/4-1/">6.1 Osnovne informacije</a></li><li><a href="card/sl/4-3/">6.2 Testne kartice</a></li><li><a href="card/sl/4-4/">6.3 Testiranje s simulacijskim konektorjem</a></li><li><a href="card/sl/4-5/">6.4 Testiranje xPays plačilnih metod</a></li><li><a href="card/sl/test-scenarios/">6.5 Testni scenariji</a></li><li><a href="card/sl/4-6/">7 Prehod v produkcijsko okolje</a></li><li><a href="card/sl/5-2/">8.1 Pregled grafičnega vmesnika</a></li><li><a href="card/sl/6-1/">9.1 Opis storitve Pay by Link</a></li><li><a href="card/sl/6-2/">9.2 Prednost storitve Pay by Link</a></li><li><a href="card/sl/6-3/">9.3 Shema delovanja poteka storitve Pay by Link</a></li><li><a href="card/sl/6-4/">9.4 Potek izvedbe Pay by Link transakcije preko Bankartovega Payment Gateway portala</a></li><li><a href="card/sl/6-5/">9.5 Podroben opis razdelkov za vnos podatkov v maski Pay by Link</a></li><li><a href="card/sl/7-1/">10.1 Obvezni in neobvezni parametri v PBL API klicu</a></li><li><a href="card/sl/7-2/">10.2 Dodatni parametri v PBL API klicu (payByLink array) - iniciacija transakcije</a></li><li><a href="card/sl/7-3/">10.3 Dodatni parametri v PBL API (payByLinkData array) - odgovor transakcije</a></li><li><a href="card/sl/7-4/">10.4 Pošiljanje povezave kupcu</a></li><li><a href="card/sl/7-5/">10.5 Status uspešnih, neuspešnih in preklicanih transakcij</a></li><li><a href="card/sl/7-6/">10.6 Spremljanje statusa plačila preko Callback URL</a></li><li><a href="card/sl/8/">Vodenje sprememb v navodilih (changelog)</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Tehnična integracija › Pridobivanje kartičnih podatkov od kupca</div>
+    <h1 id="h1">Pridobivanje kartičnih podatkov od kupca</h1>
+    <article class="content" id="content"><!--illo--><figure class="illo illo-compare"><div class="tiles c3"><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9"/></svg></span><b>Plačilna stran z vnosno masko (HPP)</b><div class="tb"><div class="mock-b" aria-hidden="true"><div class="mb-bar"><i></i><i></i><i></i><span>gateway.bankart.si</span></div><div class="mb-in"><span class="mf"></span><span class="mf s"></span><span class="mbtn"></span></div></div><p>Kupca preusmerite na Bankartovo plačilno stran; dodate lahko svoj logotip, na voljo je 19 jezikov.</p></div></div><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><b>Plačilna stran po meri (payment.js)</b><div class="tb"><div class="mock-b" aria-hidden="true"><div class="mb-bar"><i></i><i></i><i></i><span>vasa-trgovina.si</span></div><div class="mb-in"><span class="mf hl"></span><span class="mf hl s"></span><span class="mbtn"></span></div></div><p>Kartična polja so vključena v vašo stran; podatke še vedno obdela Payment Gateway.</p></div></div><div class="t"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg></span><b>Shranjevanje kartice</b><div class="tb"><div class="mock-b" aria-hidden="true"><div class="mb-bar"><i></i><i></i><i></i><span>vasa-trgovina.si</span></div><div class="mb-in"><span class="mf tok">token</span></div></div><p>Občutljivi podatki ostanejo v Payment Gateway-u, vi hranite le <code>token</code>.</p></div></div></div><figcaption>Trije načini pridobivanja kartičnih podatkov. Podrobnosti so v 4.2.1, 4.2.2 in 4.3.</figcaption></figure><!--/illo-->
+<p>Payment Gateway podpira različne načine za pridobivanje podatkov o kartici s strani kupca. Trgovec lahko v ta namen:</p>
+<ul>
+  <li>uporabi <strong>predpripravljeno plačilno stran z vnosno masko</strong> ali pa</li>
+  <li>izvede <strong>integracijo na svojo spletno stran</strong>.</li>
+  <li>Možno je tudi <strong>shranjevanje podatkov o plačilni kartici</strong>, pri čemer se občutljivi podatki o kartici shranijo na strani Payment Gateway-a, trgovec pa rokuje le s token-om posamezne kartice.</li>
+</ul>
+<p>Bolj podroben opis je podan v nadaljevanju.</p>
+<p>Za sam postopek avtentikacije in avtorizacije transakcije so <strong>pomembni spodaj navedeni podatki kupca</strong>, ki jih pridobi trgovec iz uporabniškega računa ali ob vpisu kontaktnih podatkov, <strong>pred vnosom kartičnih podatkov</strong>.</p>
+<div class="callout note"><p><strong>Nasvet:</strong> Priporočljivo je, da trgovec <strong>preverja, ali jih je kupec zapisal v pravilni obliki</strong>, saj je tako transakcija bolj verjetno uspešno izvedena.</p></div>
+<table>
+  <thead>
+    <tr><th>Ime polja</th><th>Opis</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>billAddrCity</code></td><td>Mesto prebivališča.<br><u>Format:</u> spremenljiva dolžina, maximum 50 znakov</td></tr>
+    <tr><td><code>billAddrCountry</code></td><td>Država prebivališča.<br><u>Format:</u> max. 3 znake, JSON Data Type: String, potrebno napolnit s številčno 3-mestno kodo pod standardu ISO 3166-1 (izjeme so v tabeli Table A.5 v EMV 3DS specifikaciji)</td></tr>
+    <tr><td><code>billAddrLine1</code></td><td>Naslov prebivališča.<br><u>Format:</u> spremenljiva dolžina, max. 50 znakov, Data Type: String</td></tr>
+    <tr><td><code>billAddrPostCode</code></td><td>Poštna številka prebivališča.<br><u>Format:</u> spremenljiva dolžina, max. 16 znakov, Data Type: String</td></tr>
+    <tr><td><code>email</code></td><td>E-mail naslov plačnika.<br><u>Format:</u> spremenljiva dolžina, max. 254 znakov, potrebno napolniti s podatki, ki izpolnjujejo zahteve v tabeli v poglavju 3.4 znotraj dokumenta IETF RFC 5322.</td></tr>
+    <tr><td><code>cardholderName</code></td><td>Ime lastnika kartice.<br><u>Format:</u> spremenljiva dolžina, 2–45 znakov (preverja Bankart)</td></tr>
+  </tbody>
+</table>
+<div class="callout" id="zakaj-podatki-kupca">
+<p><strong>Zakaj so ti podatki potrebni?</strong></p>
+<ul>
+  <li><strong>Ocena tveganja pri EMV 3D Secure:</strong> Payment Gateway podatke ob vsaki spletni kartični transakciji posreduje banki izdajateljici kartice v zahtevi za avtentikacijo (EMV 3DS). Banka na njihovi podlagi oceni tveganje – med drugim preveri, ali se naslov, država in e-pošta ujemajo s tem, kar o imetniku kartice že ve.</li>
+  <li><strong>Manj dodatnega potrjevanja:</strong> pri nizkem tveganju lahko banka transakcijo odobri brez dodatnega koraka (t. i. <em>frictionless</em> potek), sicer kupca pozove k potrditvi v mobilni banki ali z enkratnim geslom. Popolni in pravilni podatki pomenijo hitrejši nakup.</li>
+  <li><strong>Manj zavrnitev:</strong> manjkajoči ali napačno oblikovani podatki (npr. napačna koda države ali predolgo polje) povečajo verjetnost neuspešne avtentikacije ali zavrnitve transakcije.</li>
+  <li><strong>Zahteve kartičnih shem:</strong> Visa in Mastercard te podatke zahtevata za EMV 3DS, zato jih Payment Gateway pričakuje pri vsaki kartični transakciji – tudi pri <a data-to="6-1" href="card/sl/6-1/">Pay by Link</a>.</li>
+  <li><strong>Google Pay, Apple Pay in Click to Pay:</strong> podatke pošljete enako kot pri kartičnem plačilu in iz enakih razlogov. Ne pridobijo se iz denarnice, ampak praviloma iz kupčevega uporabniškega računa ali jih kupec vpiše na blagajni; če drugih ni, so lahko prednapolnjeni z nadomestnimi (dummy) vrednostmi – glejte <a data-to="3-6" data-anchor="xpays-podatki-kupca" href="card/sl/3-6/">4.4.1 (Google Pay, Apple Pay)</a> in <a data-to="3-6" data-anchor="c2p-podatki-kupca" href="card/sl/3-6/">4.4.3 (Click to Pay)</a>. Pri Click to Pay mora biti e-poštni naslov vedno pravi, saj se z njim poišče kupčeva denarnica.</li>
+</ul>
+<p><strong>Kako se polja v API klicu preslikajo v EMV 3DS:</strong></p>
+<table>
+  <thead><tr><th>Polje v API klicu</th><th>Polje v EMV 3DS</th><th>Opomba</th></tr></thead>
+  <tbody>
+    <tr><td><code>customer.billingAddress1</code></td><td><code>billAddrLine1</code></td><td>ulica in hišna številka, max. 50 znakov</td></tr>
+    <tr><td><code>customer.billingCity</code></td><td><code>billAddrCity</code></td><td>max. 50 znakov</td></tr>
+    <tr><td><code>customer.billingPostcode</code></td><td><code>billAddrPostCode</code></td><td>max. 16 znakov</td></tr>
+    <tr><td><code>customer.billingCountry</code></td><td><code>billAddrCountry</code></td><td>v API klicu 2-mestna koda ISO 3166-1 (npr. <code>"SI"</code>), kot v primerih kode; v številčno kodo jo za EMV 3DS pretvori Payment Gateway</td></tr>
+    <tr><td><code>customer.email</code></td><td><code>email</code></td><td>e-poštni naslov kupca, max. 254 znakov; uporabi se tudi za Click to Pay</td></tr>
+    <tr><td>ime imetnika kartice</td><td><code>cardholderName</code></td><td>vpiše ga kupec v vnosno masko (HPP ali payment.js), 2–45 znakov</td></tr>
+  </tbody>
+</table>
+<p>Pri kartičnem plačilu <strong>pošiljajte dejanske podatke kupca</strong>. Če kupec naslova ni podal, ga zahtevajte na blagajni, preden ga preusmerite na plačilo.</p>
+</div>
+<h2 id="s-3-4-1">4.2.1 Oblikovanje plačilne strani z vnosno masko</h2>
+<p>Na plačilno stran (HPP – Hosted Payment Page), ki prikaže vnosno masko za kartične podatke in se prikaže v primeru preusmeritve iz trgovčeve strani, lahko dodamo <strong>trgovčev logotip</strong>.</p>
+<ul>
+  <li>Tega naj trgovec v <strong><em>.png</em> formatu</strong> posreduje na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a> <strong>pred vključitvijo v produkcijo</strong>.</li>
+  <li>Največja dovoljena velikost slike je <strong><em>500px</em> x <em>130px</em></strong>.</li>
+  <li>Za logotipe vključenih plačilnih shem se <strong>obrnite na vašo banko</strong>.</li>
+</ul>
+<p>Trenutno je HPP stran lahko prikazana v <strong>19 različnih jezikih</strong>. To so: slovenščina, angleščina, nemščina, italijanščina, bolgarščina, bosanščina, češčina, slovaščina, španščina, hrvaščina, madžarščina, črnogorščina, makedonščina, poljščina, romunščina, ruščina, albanščina, srbščina in turščina. Za možnost dodatnih jezikov se lahko <strong>obrnete na vašo banko</strong>.</p>
+<h2 id="s-3-4-2">4.2.2 Plačilna stran po meri</h2>
+<p>Trgovcem, ki želijo plačilno stran po meri, predlagamo <strong>payment.js integracijo</strong>, o kateri je več napisano v API dokumentaciji, ki je razvijalcem prosto dostopna na spletni strani: <a href="https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/gateway#paymentjs-javascript-integration</a></p>
+<div class="callout warn"><p><strong>Pozor:</strong> Če trgovec prehaja iz HPP maske na payment.js integracijo, ali se za to odloči že na začetku integracije, je potrebno izvesti <strong>dodatne teste API klicev</strong>, ki omogočajo to implementacijo. Za ureditev tega postopka se trgovec <strong>obrne na Bankartovo podporo za stranke</strong> (customer support)</p></div>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

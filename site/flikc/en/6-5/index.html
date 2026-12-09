@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--seo-->
+<base href="../../../">
+<script>(function(){var b=document.baseURI;history.replaceState(null,"",b+(location.hash||"#flikc-en-6-5"));})();</script>
+<title>4.8 Checking the payment status – Flik Connect | Bankart Payment Gateway</title>
+<meta name="description" content="Checks the payment status if the result did not arrive on the callbackUrl . Instead of by-transaction-id/{transactionId} you can also use …">
+<link rel="canonical" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-5/">
+<link rel="alternate" hreflang="en" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-5/">
+<link rel="alternate" hreflang="sl" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/6-5/">
+<link rel="alternate" hreflang="x-default" href="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/sl/6-5/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bankart Payment Gateway">
+<meta property="og:title" content="4.8 Checking the payment status – Flik Connect | Bankart Payment Gateway">
+<meta property="og:description" content="Checks the payment status if the result did not arrive on the callbackUrl . Instead of by-transaction-id/{transactionId} you can also use …">
+<meta property="og:url" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-5/">
+<meta property="og:image" content="https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "4.8 Checking the payment status", "description": "Checks the payment status if the result did not arrive on the callbackUrl . Instead of by-transaction-id/{transactionId} you can also use …", "inLanguage": "en", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-5/", "image": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/og.png", "publisher": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "author": {"@type": "Organization", "name": "Bankart d.o.o.", "url": "https://www.bankart.si/", "logo": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/assets/logo.png"}, "isPartOf": {"@type": "CreativeWork", "name": "Flik Connect – technical documentation for integrating online Flik payments", "url": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/quickstart/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/en/"}, {"@type": "ListItem", "position": 2, "name": "Flik Connect", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/quickstart/"}, {"@type": "ListItem", "position": 3, "name": "4.8 Checking the payment status", "item": "https://bankart-pgw.github.io/bankart-ecomm-navodilaTrgovci/flikc/en/6-5/"}]}]}</script>
+<!--/seo-->
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="#" id="home">
+    <img src="assets/logo-white.png" alt="Bankart" width="154" height="26">
+    <span class="sep" aria-hidden="true"></span>
+    <strong id="site-title">Payment Gateway – navodila za trgovce</strong>
+  </a>
+  <div class="seg doc" role="group" id="doc-switch" aria-label="Navodila">
+    <button type="button" data-doc="card" aria-pressed="true">Kartična plačila</button>
+    <button type="button" data-doc="flik" aria-pressed="false">Flik</button>
+    <button type="button" data-doc="faq" aria-pressed="false">Pogosta vprašanja</button>
+  </div>
+  <div class="hdr-r">
+    <span class="date" id="date"></span>
+    <div class="seg lang" role="group" id="lang-switch" aria-label="Jezik / Language">
+      <button type="button" data-lang="sl" aria-pressed="true" lang="sl" title="Slovenščina">SL</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Poglavja" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="home" id="home-view" hidden aria-labelledby="home-h1"></section>
+<section class="faqhub" id="faq-view" hidden aria-labelledby="faq-h1"></section>
+
+<div class="wrap" id="wrap">
+  <aside class="side" id="side" aria-label="Poglavja">
+    <div class="doc-meta"><div class="t" id="doc-title"></div><nav class="flik-sys" id="flik-sys" hidden></nav><div class="d" id="doc-date"></div></div>
+    <div class="search" role="search">
+      <label for="q" id="q-label">Iskanje po navodilih</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="nav" id="nav" aria-label="Kazalo"><div class="gt">Flik Connect</div><ul><li><a href="flikc/en/quickstart/">Quick start</a></li><li><a href="flikc/en/1-1/">1.1 Flik online via the Flik Connect interface</a></li><li><a href="flikc/en/1-2/">1.2 Glossary of terms</a></li><li><a href="flikc/en/2/">2.1 What you need</a></li><li><a href="flikc/en/requirements/">2.2 Technical requirements</a></li><li><a href="flikc/en/contacts/">2.3 Contacts and support</a></li><li><a href="flikc/en/3-1/">3.1 Creating an account</a></li><li><a href="flikc/en/3-2/">3.2 Creating an application</a></li><li><a href="flikc/en/3-3/">3.3 Subscribing to the API</a></li><li><a href="flikc/en/3-4/">3.4 Generating a Hash Key</a></li><li><a href="flikc/en/4-1/">4.1 Signing requests</a></li><li><a href="flikc/en/4-2/">4.2 Identifiers</a></li><li><a href="flikc/en/5-1/">4.3 Payment flow – without an available alias (with redirection)</a></li><li><a href="flikc/en/5-2/">4.4 Payment flow – with an available alias (without redirection)</a></li><li><a href="flikc/en/6-1/">4.5 Initial API call</a></li><li><a href="flikc/en/6-2/">4.6 API call response – with customer redirect</a></li><li><a href="flikc/en/6-3/">4.7 API call response – without redirect</a></li><li><a href="flikc/en/6-5/">4.8 Checking the payment status</a></li><li><a href="flikc/en/5-3/">4.9 Refund and payout flow (Refund / Payout)</a></li><li><a href="flikc/en/7-1/">4.10 Refund</a></li><li><a href="flikc/en/7-2/">4.11 Payout</a></li><li><a href="flikc/en/4-3/">5.1 Request statuses</a></li><li><a href="flikc/en/6-4/">5.2 Payment result (callback)</a></li><li><a href="flikc/en/errors/">5.3 Errors and what to do</a></li><li><a href="flikc/en/8-1/">6.1 Test call</a></li><li><a href="flikc/en/8-2/">6.2 Signing test requests</a></li><li><a href="flikc/en/test-scenarios/">6.3 Test scenarios</a></li><li><a href="flikc/en/production/">7 Moving to the production environment</a></li><li><a href="flikc/en/monitoring/">8 Monitoring transactions</a></li><li><a href="flikc/en/9-1/">9.1 Functionality overview</a></li><li><a href="flikc/en/9-2/">9.2 User experience</a></li><li><a href="flikc/en/9-3/">9.3 Technical integration of exceptions</a></li><li><a href="flikc/en/changelog/">Change log</a></li></ul></nav>
+    <div class="results" id="results" hidden></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="crumb" id="crumb">4. Technical integration › Checking the payment status</div>
+    <h1 id="h1">Checking the payment status</h1>
+    <article class="content" id="content"><!--api--><div class="apicard"><p class="api-desc">Checks the payment status if the result did not arrive on the <code>callbackUrl</code>. Instead of <code>by-transaction-id/{transactionId}</code> you can also use <code>by-payment-id/{paymentId}</code>.</p><div class="ep"><span class="m get">GET</span><code>https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}</code><button type="button" class="cp" data-copy="https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}">Copy</button></div><div class="facts"><span>Authentication: <b>ClientID and ClientSecret</b></span><span>Signature: <b>Hash Key</b></span><span>Format: <b>JSON</b></span><span>Environment: <b>sandbox and production</b></span></div><p class="api-h">Responses and result</p><div class="resp"><div><span class="code c2">200</span><span>Current payment status – <a data-to="4-3" href="flikc/en/4-3/">5.1</a></span></div></div><p class="api-h">Status flow</p><div class="sflow"><span class="">RQST</span><i>→</i><span class="ok">ACCP</span><i>or</i><span class="bad">RJCT</span><i>or</i><span class="bad">ERRR</span><i>· result on callbackUrl</i></div><div class="code-sample" data-title="Example call: rtp/by-transaction-id"><pre data-label="cURL" data-lang="bash"># Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+curl -X GET "https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}" \
+  -H "X-Request-ID: $(uuidgen)" \
+  -H "X-IBM-Client-Id: {clientId}" \
+  -H "X-IBM-Client-Secret: {clientSecret}"</pre><pre data-label="PHP" data-lang="php">&lt;?php
+// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+$ch = curl_init("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{$transactionId}");
+curl_setopt_array($ch, [
+  CURLOPT_CUSTOMREQUEST =&gt; 'GET',
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; [
+    'X-Request-ID: ' . bin2hex(random_bytes(16)),
+    'X-IBM-Client-Id: ' . $clientId,
+    'X-IBM-Client-Secret: ' . $clientSecret,
+  ],
+]);
+$response = json_decode(curl_exec($ch), true);
+curl_close($ch);</pre><pre data-label="Node.js" data-lang="js">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+const res = await fetch(`https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/${transactionId}`, {
+  method: 'GET',
+  headers: {
+    'X-Request-ID': crypto.randomUUID(),
+    'X-IBM-Client-Id': clientId,
+    'X-IBM-Client-Secret': clientSecret,
+  },
+});
+const data = await res.json();</pre><pre data-label="Java" data-lang="java">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/" + transactionId))
+    .header("X-Request-ID", UUID.randomUUID().toString())
+    .header("X-IBM-Client-Id", clientId)
+    .header("X-IBM-Client-Secret", clientSecret)
+    .GET()
+    .build();
+HttpResponse&lt;String&gt; response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString());</pre><pre data-label="C#" data-lang="csharp">// Sign the request with the Hash Key as described in the Flik Connect API specification – see 4.1. Use X-State in the sandbox only.
+using var http = new HttpClient();
+var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.bankart.si/psd2/hub/v1/fc/requests-for-payments/rtp/by-transaction-id/{transactionId}");
+request.Headers.Add("X-Request-ID", Guid.NewGuid().ToString());
+request.Headers.Add("X-IBM-Client-Id", clientId);
+request.Headers.Add("X-IBM-Client-Secret", clientSecret);
+var response = await http.SendAsync(request);
+var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
+<p>If, for any reason, the merchant <strong>does not receive information about the executed payment via the callback</strong>, they can <strong>check the payment status</strong> with a GET call to <code>requests-for-payments/rtp/by-transaction-id/{{transactionid}}</code> or <code>requests-for-payments/rtp/by-payment-id/{{paymentId}}</code>.</p>
+<div class="code-sample" data-title="Checking the payment status">
+<pre data-label="By transaction ID" data-lang="http">GET requests-for-payments/rtp/by-transaction-id/{{transactionid}}</pre>
+<pre data-label="By payment ID" data-lang="http">GET requests-for-payments/rtp/by-payment-id/{{paymentId}}</pre>
+</div>
+</article>
+    <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <aside class="rail" id="rail" aria-label="Primeri kode"></aside>
+</div>
+
+<dialog class="fpick-dlg" id="fpick" aria-labelledby="fp-h"></dialog>
+<dialog class="lb" id="lb"><div class="lb-stage" id="lb-stage"><img id="lb-img" alt="" draggable="false"></div><div class="lb-bar"><button type="button" id="lb-out" aria-label="−">−</button><span id="lb-pct">100 %</span><button type="button" id="lb-in" aria-label="+">+</button><button type="button" id="lb-fit" class="lb-fit"></button></div><p class="lb-hint" id="lb-hint"></p><button type="button" id="lb-x" class="lb-x" aria-label="Zapri">×</button></dialog>
+
+<noscript><p style="padding:24px">Za prikaz navodil omogočite JavaScript. / Please enable JavaScript to view the instructions.</p></noscript>
+
+<script src="content/card-sl.js"></script>
+<script src="content/card-en.js"></script>
+<script src="content/flik-sl.js"></script>
+<script src="content/flik-en.js"></script>
+<script src="content/flikc-sl.js"></script>
+<script src="content/flikc-en.js"></script>
+<script src="content/faq-sl.js"></script>
+<script src="content/faq-en.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/assist.js"></script>
+</body>
+</html>

@@ -243,7 +243,7 @@ function render(){
   document.body.classList.toggle('is-home', !!state.home);
   document.body.classList.toggle('is-faq', !!state.faq);
   $('home-view').hidden = !state.home; $('faq-view').hidden = !state.faq; $('wrap').hidden = !!(state.home || state.faq);
-  if (state.faq) { document.title = t.faq + ' – Bankart Payment Gateway'; renderFaq(); closeNav(); return; }
+  if (state.faq) { const fq = state.qid && window.BKFAQ?.[state.lang]?.items?.find(x => x.id === state.qid); document.title = fq ? (fq.q.length > 90 ? fq.q.slice(0, 90).replace(/\s+\S*$/, '') + ' …' : fq.q) + ' | Bankart Payment Gateway' : t.faq + ' – Bankart Payment Gateway'; renderFaq(); closeNav(); return; }
   if (state.home) { document.title = t.homeTitle; renderHome(); closeNav(); window.scrollTo(0, 0); return; }
   $('doc-title').innerHTML = (isFlik(state.doc) ? '<img class="flik-logo" src="assets/flik-logo.png" alt="Flik" width="40" height="40">' : '') + `<span>${esc(d?.meta?.title || '')}</span>`;
   const sys = $('flik-sys'); sys.hidden = !isFlik(state.doc);
@@ -253,6 +253,7 @@ function render(){
   const pages = flatPages(d);
   const i = pages.findIndex(p => p.id === state.page);
   const page = pages[i];
+  if (page) document.title = (page.num ? page.num + ' ' : '') + page.title + ' – ' + (d?.meta?.short || t[state.doc]) + ' | Bankart Payment Gateway';
 
   // nav
   $('nav').innerHTML = (d?.meta?.chapters || []).map(ch => {
