@@ -985,3 +985,9 @@ body.nav-open .ba-fab{display:none}
 .nav a.gt-link{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);padding:6px 8px;line-height:1.35}
 .nav a.gt-link:hover{color:var(--ink)}
 .nav a.gt-link[aria-current=page]{color:light-dark(var(--navy),#fff);background:var(--sel)}
+.ab-bgrp{margin:0 0 14px}
+.ab-bgrp h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--ink)}
+.ab-bnote{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.ab-off{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--mute);vertical-align:1px}
+.ab-off.flik{background:light-dark(#eaf6fb,#13303d);border-color:light-dark(#bfe6f3,#24526a);color:light-dark(#0b5a78,#bfe6f3)}
+.ab-off.both{background:light-dark(#eef7ee,#163021);border-color:light-dark(#c6e5c6,#2b5a3b);color:light-dark(#2a6a2a,#bfe6c8)}

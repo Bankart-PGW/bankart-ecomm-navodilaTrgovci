@@ -433,7 +433,7 @@ const HOME = {
       h: 'O Bankart Payment Gatewayu',
       lead: '<b>Bankart Payment Gateway</b> je platforma za trgovce s tehničnimi komponentami za integracijo v <b>spletno ali mobilno trgovino</b>, ki omogočajo izvajanje oddaljenih plačil. Kupcem omogoča <b>varno</b> (skladnost s PCI DSS, EMV 3D Secure, PSD2 RTS …) in <b>prijazno plačevanje</b> z različnimi plačilnimi instrumenti, trgovcem pa enostavno integracijo z uporabo sodobnih tehnologij in storitev.',
       cols: [
-        ['Plačilni instrumenti', ['Maestro', 'Mastercard', 'Visa', 'Diners', 'Flik', 'PSD2 PISP (na zahtevo)']],
+        ['Plačilni instrumenti', ['Mastercard', 'Visa', 'Diners', 'DinaCard', 'Flik', 'Google Pay', 'Apple Pay', 'Click to Pay', 'PSD2 PISP (na zahtevo)']],
         ['Tehnologije', ['Integracija s <b>Payment.js</b>', '<a data-doc="card" data-to="3-2" data-anchor="s-plugins">Vtičniki</a> za <b>WooCommerce, PrestaShop, OpenCart</b> in <b>Magento</b>', '<b>Varno shranjevanje kartičnih podatkov</b> – kupec lahko kartico shrani za ponovne nakupe', 'Ponavljajoča se plačila (<i>recurring</i>) in plačila na pobudo trgovca (<i>merchant initiated</i>)']],
         ['Varnost in standardi', ['Skladnost s <b>PSD2 RTS</b>', 'Skladnost s <b>PCI DSS</b>', 'Podpora za <b>EMV 3D Secure</b> avtentikacijo']]
       ],
@@ -451,7 +451,11 @@ const HOME = {
         ['Testiranje in produkcija', 'Po uspešnem <b>testiranju</b> vam omogočimo sprejem plačil v <b>produkcijskem okolju</b>.']
       ],
       banksH: 'Banke, ki ponujajo Bankart Payment Gateway',
-      banks: ['NLB Ljubljana', 'OTP banka d.d.', 'Delavska hranilnica', 'Deželna banka Slovenije', 'Gorenjska banka', 'Hranilnica Lon', 'Primorska hranilnica Vipava', 'NLB Banja Luka', 'NLB Sarajevo', 'NLB Skopje', 'NLB Podgorica', 'NLB Priština', 'Sparkasse Pay'],
+      offer: { both: 'kartice + Flik', card: 'kartice', flik: 'Flik' },
+      banks: [
+        ['Kartična plačila in Flik', ['NLB Ljubljana', 'OTP banka d.d.']],
+        ['Samo kartična plačila', ['Sparkasse Pay', 'NLB Skopje', 'NLB Sarajevo', 'NLB Banja Luka', 'NLB Podgorica', 'NLB Priština'], 'Flik je na voljo le v Sloveniji.'],
+        ['Samo Flik', ['Delavska hranilnica', 'Gorenjska banka', 'Deželna banka Slovenije', 'Primorska hranilnica Vipava', 'Intesa Sanpaolo']]],
       contactsH: 'Kontakti bank za sklenitev pogodbe o sprejemu plačil',
       docs: 'Splošna tehnična dokumentacija platforme:'
     }
@@ -483,7 +487,7 @@ const HOME = {
       h: 'About the Bankart Payment Gateway',
       lead: 'The <b>Bankart Payment Gateway</b> is a platform for merchants with technical components for integration into an <b>online or mobile store</b> that enable remote payments. It gives customers <b>secure</b> (PCI DSS, EMV 3D Secure, PSD2 RTS compliance …) and <b>user-friendly payments</b> with various payment instruments, and gives merchants simple integration using modern technologies and services.',
       cols: [
-        ['Payment instruments', ['Maestro', 'Mastercard', 'Visa', 'Diners', 'Flik', 'PSD2 PISP (on request)']],
+        ['Payment instruments', ['Mastercard', 'Visa', 'Diners', 'DinaCard', 'Flik', 'Google Pay', 'Apple Pay', 'Click to Pay', 'PSD2 PISP (on request)']],
         ['Technologies', ['Integration with <b>Payment.js</b>', '<a data-doc="card" data-to="3-2" data-anchor="s-plugins">Plugins</a> for <b>WooCommerce, PrestaShop, OpenCart</b> and <b>Magento</b>', '<b>Secure storage of card data</b> – the customer can save the card for repeat purchases', 'Recurring payments and <i>merchant initiated</i> payments']],
         ['Security and standards', ['<b>PSD2 RTS</b> compliance', '<b>PCI DSS</b> compliance', 'Support for <b>EMV 3D Secure</b> authentication']]
       ],
@@ -501,14 +505,18 @@ const HOME = {
         ['Testing and production', 'After successful <b>testing</b> we enable you to accept payments in the <b>production environment</b>.']
       ],
       banksH: 'Banks offering the Bankart Payment Gateway',
-      banks: ['NLB Ljubljana', 'OTP banka d.d.', 'Delavska hranilnica', 'Deželna banka Slovenije', 'Gorenjska banka', 'Hranilnica Lon', 'Primorska hranilnica Vipava', 'NLB Banja Luka', 'NLB Sarajevo', 'NLB Skopje', 'NLB Podgorica', 'NLB Priština', 'Sparkasse Pay'],
+      offer: { both: 'cards + Flik', card: 'cards', flik: 'Flik' },
+      banks: [
+        ['Card payments and Flik', ['NLB Ljubljana', 'OTP banka d.d.']],
+        ['Card payments only', ['Sparkasse Pay', 'NLB Skopje', 'NLB Sarajevo', 'NLB Banja Luka', 'NLB Podgorica', 'NLB Priština'], 'Flik is available in Slovenia only.'],
+        ['Flik only', ['Delavska hranilnica', 'Gorenjska banka', 'Deželna banka Slovenije', 'Primorska hranilnica Vipava', 'Intesa Sanpaolo']]],
       contactsH: 'Bank contacts for a payment acceptance contract',
       docs: 'General technical documentation of the platform:'
     }
   }
 };
 /* bank contacts for a payment acceptance contract (also on the contacts pages in content-src/<doc>-<lang>/contacts.html) */
-const BANK_CONTACTS = [['NLB Ljubljana', 'prodajna.mesta@nlb.si'], ['OTP banka d.d.', 'obracunski.center@otpbanka.si'], ['Sparkasse Pay', 'prodajna.mesta@sparkassepay.si'], ['Delavska hranilnica', 'flik-ecomm@dh.si'], ['Primorska hranilnica Vipava', 'info@phv.si'], ['Deželna banka Slovenije', 'flikpos@dbs.si'], ['Gorenjska banka', 'flik@gbkr.si'], ['Intesa Sanpaolo', 'info@intesasanpaolobank.si']];
+const BANK_CONTACTS = [['NLB Ljubljana', 'prodajna.mesta@nlb.si', 'both'], ['OTP banka d.d.', 'obracunski.center@otpbanka.si', 'both'], ['Sparkasse Pay', 'prodajna.mesta@sparkassepay.si', 'card'], ['Delavska hranilnica', 'flik-ecomm@dh.si', 'flik'], ['Primorska hranilnica Vipava', 'info@phv.si', 'flik'], ['Deželna banka Slovenije', 'flikpos@dbs.si', 'flik'], ['Gorenjska banka', 'flik@gbkr.si', 'flik'], ['Intesa Sanpaolo', 'info@intesasanpaolobank.si', 'flik']];
 function aboutBand(L){
   const A = HOME[L].about, mail = m => `<a href="mailto:${esc(m)}">${esc(m)}</a>`;
   return `<div class="band about" id="about">
@@ -520,8 +528,8 @@ function aboutBand(L){
       <h3 class="ab-h">${esc(A.startH)}</h3>
       <ol class="ab-start">${A.start.map(([h, d]) => `<li><b>${esc(h)}</b><p>${d}</p></li>`).join('')}</ol>
       <div class="ab-banks">
-        <section><h3>${esc(A.banksH)}</h3><div class="ab-chips plain">${A.banks.map(b => `<span>${esc(b)}</span>`).join('')}</div></section>
-        <section><h3>${esc(A.contactsH)}</h3><ul class="ab-contacts">${BANK_CONTACTS.map(([n, m]) => `<li><span>${esc(n)}</span>${mail(m)}</li>`).join('')}</ul></section>
+        <section><h3>${esc(A.banksH)}</h3>${A.banks.map(([g, list, note]) => `<div class="ab-bgrp"><h4>${esc(g)}</h4><div class="ab-chips plain">${list.map(b => `<span>${esc(b)}</span>`).join('')}</div>${note ? `<p class="ab-bnote">${esc(note)}</p>` : ''}</div>`).join('')}</section>
+        <section><h3>${esc(A.contactsH)}</h3><ul class="ab-contacts">${BANK_CONTACTS.map(([n, m, o]) => `<li><span>${esc(n)}<small class="ab-off ${o}">${esc(A.offer[o])}</small></span>${mail(m)}</li>`).join('')}</ul></section>
       </div>
       <p class="ab-docs">${esc(A.docs)} <a href="https://gateway.bankart.si/documentation" target="_blank" rel="noopener">gateway.bankart.si/documentation</a></p>
     </div>`;
