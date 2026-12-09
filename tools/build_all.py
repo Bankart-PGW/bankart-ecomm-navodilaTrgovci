@@ -7,7 +7,7 @@ Steps (all idempotent): illustrations -> code samples -> 3.7.1 instalments -> FA
 """
 import os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-STEPS = ['illustrations.py', 'samples.py', 'instalments.py', 'devkit.py', 'contacts.py', 'check_faq.py', 'build.py']
+STEPS = ['illustrations.py', 'samples.py', 'instalments.py', 'devkit.py', 'contacts.py', 'banks.py', 'check_faq.py', 'build.py']
 for s in STEPS:
     print(f'== {s}', flush=True)
     r = subprocess.run([sys.executable, '-I', os.path.join(HERE, s)])

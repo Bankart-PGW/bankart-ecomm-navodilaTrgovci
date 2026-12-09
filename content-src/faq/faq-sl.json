@@ -52,7 +52,7 @@
    "id": "q-start-how-to-enable",
    "cat": "start",
    "q": "Kako omogočimo spletna plačila preko Bankart Payment Gatewaya?",
-   "a": "<p>Na področju spletnih trgovin kot procesni center sodelujemo z naslednjimi bankami: NLB, OTP in Sparkasse Pay. Prvi dve omogočata plačila s karticami Mastercard, Visa in Maestro, zadnja pa omogoča plačila s karticami Diners. Za Flik spletna plačila sodelujemo z bankami NLB, OTP, DH, PHV, LON, GB in DBS.</p><p>Ko imate z eno od teh bank podpisano pogodbo za odprtje spletnega terminala, vam pošljemo API podatke, dokumentacijo in navodila za implementacijo.</p>",
+   "a": "<p>Na področju spletnih trgovin kot procesni center sodelujemo z naslednjimi bankami:</p><ul><li><strong>kartična plačila:</strong> NLB in OTP (Mastercard, Visa ter Apple Pay in Google Pay), Sparkasse Pay (Diners in Discover) ter banke skupine NLB izven Slovenije (NLB Skopje, NLB Sarajevo, NLB Banja Luka, NLB Podgorica, NLB Priština in NLB Komercijalna banka Beograd),</li><li><strong>Flik P2eM na Payment Gatewayu:</strong> NLB, OTP, DH, PHV, LON, GB, DBS in Intesa Sanpaolo,</li><li><strong>Flik Connect:</strong> NLB, OTP, LON in UniCredit.</li></ul><p>Ko imate z eno od teh bank podpisano pogodbo za odprtje spletnega terminala, vam pošljemo API podatke, dokumentacijo in navodila za implementacijo. Pregled ponudbe in kontakte bank najdete na domači strani in v poglavju s kontakti.</p>",
    "links": [
     {
      "doc": "card",
@@ -77,7 +77,7 @@
    "id": "q-start-add-cards",
    "cat": "start",
    "q": "Na svoji spletni trgovini imamo preko Bankarta že omogočena Flik plačila. Kako dodamo še kartična plačila?",
-   "a": "<p>Če že imate sklenjeno pogodbo za spletna Flik plačila, se lahko za dodajanje kartičnih spletnih plačil obrnete na vašo banko. Pogodbo za kartična spletna plačila lahko sklenete z naslednjimi bankami: NLB, OTP (ti dve omogočata plačila s karticami Visa in Mastercard) in Sparkasse Pay (za kartice Diners).</p><p>Ostale banke (DH, DBS, GB, LON, PHV) z nami sodelujejo le pri Flik spletnih trgovcih, zato žal ne omogočajo tudi kartičnih spletnih plačil preko našega Payment Gatewaya.</p>",
+   "a": "<p>Če že imate sklenjeno pogodbo za spletna Flik plačila, se lahko za dodajanje kartičnih spletnih plačil obrnete na vašo banko. Pogodbo za kartična spletna plačila lahko v Sloveniji sklenete z naslednjimi bankami: NLB, OTP (ti dve omogočata plačila s karticami Visa in Mastercard) in Sparkasse Pay (za kartice Diners in Discover).</p><p>Ostale slovenske banke (DH, DBS, GB, LON, PHV, Intesa Sanpaolo in UniCredit) z nami sodelujejo le pri Flik spletnih trgovcih, zato žal ne omogočajo tudi kartičnih spletnih plačil preko našega Payment Gatewaya.</p>",
    "links": [
     {
      "doc": "card",
@@ -90,7 +90,7 @@
    "id": "q-start-add-flik",
    "cat": "start",
    "q": "Na svoji spletni trgovini imamo preko Bankarta že omogočena kartična plačila. Kako dodamo še Flik plačila?",
-   "a": "<p>Če že imate sklenjeno pogodbo za spletna kartična plačila, se lahko za dodajanje Flik spletnih plačil obrnete na vašo banko. Pogodbo za Flik spletna plačila lahko sklenete z naslednjimi bankami: NLB, OTP (ti dve omogočata tudi kartična plačila) ali pa DH, PHV, DBS, LON in GB, ki z nami sodelujejo na področju Flik spletnih plačil.</p>",
+   "a": "<p>Če že imate sklenjeno pogodbo za spletna kartična plačila, se lahko za dodajanje Flik spletnih plačil obrnete na vašo banko. Pogodbo za Flik spletna plačila lahko sklenete z naslednjimi bankami: NLB, OTP (ti dve omogočata tudi kartična plačila) ali pa DH, PHV, DBS, LON, GB in Intesa Sanpaolo, ki z nami sodelujejo na področju Flik spletnih plačil. Flik Connect ponujajo NLB, OTP, LON in UniCredit.</p><p>Flik je na voljo le v Sloveniji.</p>",
    "links": [
     {
      "doc": "flik",
@@ -103,7 +103,7 @@
    "id": "q-start-diners",
    "cat": "start",
    "q": "Ali lahko preko svoje spletne trgovine sprejemam plačila s karticami Diners?",
-   "a": "<p>Za spletna plačila s karticami Diners se obrnite na Sparkasse Pay (<a href=\"mailto:prodajna.mesta@sparkassepay.si\">prodajna.mesta@sparkassepay.si</a>), s katero morate podpisati ločeno pogodbo.</p><p>Ko imate podpisano pogodbo za odprtje spletnega terminala, vam pošljemo nove testne API podatke, s katerimi testirate transakcije.</p>",
+   "a": "<p>Za spletna plačila s karticami Diners (in Discover) se v Sloveniji obrnite na Sparkasse Pay (<a href=\"mailto:prodajna.mesta@sparkassepay.si\">prodajna.mesta@sparkassepay.si</a>), s katero morate podpisati ločeno pogodbo. V Severni Makedoniji kartice Diners in Discover omogoča NLB Skopje.</p><p>Ko imate podpisano pogodbo za odprtje spletnega terminala, vam pošljemo nove testne API podatke, s katerimi testirate transakcije.</p>",
    "links": [
     {
      "doc": "card",
@@ -658,7 +658,7 @@
    "id": "q-test-cards",
    "cat": "testing",
    "q": "Kje najdem testne kartice za testne scenarije? Ali lahko v testni fazi uporabljam prave kartice?",
-   "a": "<p>Testne kartice najdete v navodilih, <a data-doc=\"card\" data-to=\"4-3\">poglavje 6.2 Testne kartice</a>. Pri tem uporabljajte le kartice, ki so vam omogočene s strani banke – kartice Diners namreč delujejo le preko terminalov trgovcev Sparkasse Pay.</p><p>V testni fazi uporabljajte izključno testne kartice, ki jih nato v produkciji ni dovoljeno uporabljati.</p>",
+   "a": "<p>Testne kartice najdete v navodilih, <a data-doc=\"card\" data-to=\"4-3\">poglavje 6.2 Testne kartice</a>. Pri tem uporabljajte le kartice, ki so vam omogočene s strani banke – kartice Diners namreč delujejo le preko terminalov trgovcev Sparkasse Pay (v Sloveniji) oziroma NLB Skopje.</p><p>V testni fazi uporabljajte izključno testne kartice, ki jih nato v produkciji ni dovoljeno uporabljati.</p>",
    "links": [
     {
      "doc": "card",
@@ -803,7 +803,7 @@
    "id": "q-test-sandbox-access",
    "cat": "sandbox",
    "q": "Bankartov Payment Gateway bi radi preizkusili, preden podpišemo pogodbo z banko. Kako pridobimo dostop do okolja sandbox?",
-   "a": "<p>Okolje sandbox za potrebe testiranja vam lahko omogoči ena od bank, s katerimi sodelujemo pri procesiranju spletnih plačil za trgovce – trenutno so to NLB, OTP (za kartice Visa in Mastercard) ter Sparkasse Pay (Diners).</p><p>Če želite, vam lahko omogočimo tudi testiranje Flik spletnih plačil, vendar le za slovenske banke in kupce.</p>",
+   "a": "<p>Okolje sandbox za potrebe testiranja vam lahko omogoči ena od bank, s katerimi sodelujemo pri procesiranju spletnih plačil za trgovce – v Sloveniji so to NLB, OTP (za kartice Visa in Mastercard) ter Sparkasse Pay (Diners in Discover).</p><p>Če želite, vam lahko omogočimo tudi testiranje Flik spletnih plačil, vendar le za slovenske banke in kupce.</p>",
    "links": [
     {
      "doc": "card",
@@ -1558,6 +1558,47 @@
     }
    ],
    "source": "added"
+  },
+  {
+   "id": "q-xpays-api-key",
+   "cat": "xpays",
+   "q": "Pri plačilih z Google Pay ali Apple Pay transakcija ne uspe, kartična plačila pa delujejo. Ali uporabljamo prave API podatke?",
+   "a": "<p>Pogost vzrok je <strong>napačen API ključ</strong>. Če je terminal za Google Pay in Apple Pay <strong>ločen od kartičnega</strong>, ima <strong>svoje API podatke</strong>: <strong>API Key</strong>, <strong>Shared Secret</strong> in <strong>Public Integration Key</strong>. Pri plačilih z Google Pay in Apple Pay morate uporabiti podatke tega terminala, ne podatkov kartičnega.</p><p>Preverite tudi, da ne mešate <strong>testnih in produkcijskih</strong> podatkov. API podatke konektorjev najdete na portalu na zavihku <strong>Connectors</strong> (gumb »Show« pri posameznem konektorju).</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-5"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-xpays-apple-not-completed",
+   "cat": "xpays",
+   "q": "Pri testiranju Apple Pay s testnim Apple računom in testnimi karticami dobimo sporočilo »Payment not Completed«. Kaj je narobe?",
+   "a": "<p>Napaka se največkrat pojavi, ko testni Apple račun ali testne kartice niso pravilno pripravljeni. Preverite:</p><ul><li>ali je e-poštni naslov, s katerim ste prijavljeni na napravi Apple, <strong>dodan med testne uporabnike</strong> – pošljete ga Bankartovi podpori, naslov pa <strong>ne sme biti povezan z nobenim drugim Apple ID</strong>,</li><li>ali ste na napravi <strong>prijavljeni s tem testnim računom</strong> in ne z osebnim Apple ID,</li><li>ali ste v Apple Wallet dodali <strong>Applove testne kartice</strong> (Mastercard in Visa) – prave kartice v testnem okolju ne delujejo. <strong>Najlažje jih dodate preko iPhona</strong> v aplikacijo Apple Wallet.</li></ul><p>Če težava ostane, pišite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a> in navedite <strong>UUID transakcije</strong> in <strong>TID (Terminal ID)</strong> terminala, na katerem testirate.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-5",
+     "anchor": "s-4-5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-xpays-config-errors",
+   "cat": "xpays",
+   "q": "Pri plačilu z Google Pay ali Apple Pay prejmemo napako »Connector is disabled«, »No terminals configured« ali »3D-Secure mandatory but not available«. Kaj naj naredimo?",
+   "a": "<p>Te napake so posledica <strong>nastavitev terminala na strani Bankarta</strong>, zato jih <strong>ne morete odpraviti sami</strong>:</p><ul><li><strong>Connector is disabled</strong> – konektor za to plačilno metodo v tem okolju še ni vklopljen,</li><li><strong>No terminals configured</strong> – terminal za Apple Pay oziroma Google Pay ni pravilno nastavljen,</li><li><strong>3D-Secure mandatory but not available</strong> – pri Apple Pay se kupec avtenticira na svoji napravi, zato mora biti 3-D Secure na terminalu nastavljen kot neobvezen (<em>optional</em>).</li></ul><p>Pišite na <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a> in navedite <strong>UUID transakcije</strong> ter <strong>TID (Terminal ID)</strong> terminala, na katerem se napaka pojavlja. Nastavitev popravimo mi.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "contacts",
+     "anchor": "s-what-to-send"
+    }
+   ],
+   "source": "support"
   },
   {
    "id": "q-pbl-no-website",

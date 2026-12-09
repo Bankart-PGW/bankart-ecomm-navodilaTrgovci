@@ -52,7 +52,7 @@
    "id": "q-start-how-to-enable",
    "cat": "start",
    "q": "How do we enable online payments via the Bankart Payment Gateway?",
-   "a": "<p>As a processing centre for online shops, we work with the following banks: NLB, OTP and Sparkasse Pay. The first two enable payments with Mastercard, Visa and Maestro cards, and the last one enables payments with Diners cards. For Flik online payments, we work with NLB, OTP, DH, PHV, LON, GB and DBS.</p><p>Once you have signed a contract with one of these banks for opening an online terminal, we will send you the API data, documentation and implementation instructions.</p>",
+   "a": "<p>As a processing centre for online shops, we work with the following banks:</p><ul><li><strong>card payments:</strong> NLB and OTP (Mastercard, Visa, and Apple Pay and Google Pay), Sparkasse Pay (Diners and Discover) and the NLB Group banks outside Slovenia (NLB Skopje, NLB Sarajevo, NLB Banja Luka, NLB Podgorica, NLB Priština and NLB Komercijalna banka Beograd),</li><li><strong>Flik P2eM on the Payment Gateway:</strong> NLB, OTP, DH, PHV, LON, GB, DBS and Intesa Sanpaolo,</li><li><strong>Flik Connect:</strong> NLB, OTP, LON and UniCredit.</li></ul><p>Once you have signed a contract with one of these banks for opening an online terminal, we will send you the API data, documentation and implementation instructions. An overview of what each bank offers and the bank contacts are on the home page and in the contacts chapter.</p>",
    "links": [
     {
      "doc": "card",
@@ -77,7 +77,7 @@
    "id": "q-start-add-cards",
    "cat": "start",
    "q": "We already have Flik payments enabled in our online shop via Bankart. How do we add card payments?",
-   "a": "<p>If you already have a contract for Flik online payments, contact your bank to add card online payments. A contract for card online payments can be concluded with the following banks: NLB, OTP (these two enable payments with Visa and Mastercard cards) and Sparkasse Pay (for Diners cards).</p><p>The other banks (DH, DBS, GB, LON, PHV) work with us only for Flik online merchants, so unfortunately they do not offer card online payments via our Payment Gateway.</p>",
+   "a": "<p>If you already have a contract for Flik online payments, contact your bank to add card online payments. In Slovenia, a contract for card online payments can be concluded with the following banks: NLB, OTP (these two enable payments with Visa and Mastercard cards) and Sparkasse Pay (for Diners and Discover cards).</p><p>The other Slovenian banks (DH, DBS, GB, LON, PHV, Intesa Sanpaolo and UniCredit) work with us only for Flik online merchants, so unfortunately they do not offer card online payments via our Payment Gateway.</p>",
    "links": [
     {
      "doc": "card",
@@ -90,7 +90,7 @@
    "id": "q-start-add-flik",
    "cat": "start",
    "q": "We already have card payments enabled in our online shop via Bankart. How do we add Flik payments?",
-   "a": "<p>If you already have a contract for card online payments, contact your bank to add Flik online payments. A contract for Flik online payments can be concluded with the following banks: NLB, OTP (these two also enable card payments), or DH, PHV, DBS, LON and GB, which work with us in the area of Flik online payments.</p>",
+   "a": "<p>If you already have a contract for card online payments, contact your bank to add Flik online payments. A contract for Flik online payments can be concluded with the following banks: NLB, OTP (these two also enable card payments), or DH, PHV, DBS, LON, GB and Intesa Sanpaolo, which work with us in the area of Flik online payments. Flik Connect is offered by NLB, OTP, LON and UniCredit.</p><p>Flik is available in Slovenia only.</p>",
    "links": [
     {
      "doc": "flik",
@@ -103,7 +103,7 @@
    "id": "q-start-diners",
    "cat": "start",
    "q": "Can I accept Diners card payments in my online shop?",
-   "a": "<p>For online payments with Diners cards, contact Sparkasse Pay (<a href=\"mailto:prodajna.mesta@sparkassepay.si\">prodajna.mesta@sparkassepay.si</a>), with whom you must sign a separate contract.</p><p>Once you have signed the contract for opening an online terminal, we will send you new test API data with which you can test transactions.</p>",
+   "a": "<p>For online payments with Diners (and Discover) cards in Slovenia, contact Sparkasse Pay (<a href=\"mailto:prodajna.mesta@sparkassepay.si\">prodajna.mesta@sparkassepay.si</a>), with whom you must sign a separate contract. In North Macedonia, Diners and Discover cards are offered by NLB Skopje.</p><p>Once you have signed the contract for opening an online terminal, we will send you new test API data with which you can test transactions.</p>",
    "links": [
     {
      "doc": "card",
@@ -658,7 +658,7 @@
    "id": "q-test-cards",
    "cat": "testing",
    "q": "Where can I find test cards for the test scenarios? Can I use real cards in the test phase?",
-   "a": "<p>You can find the test cards in the instructions, <a data-doc=\"card\" data-to=\"4-3\">chapter 6.2 Test cards</a>. Use only the cards enabled for you by your bank – Diners cards work only via the terminals of Sparkasse Pay merchants.</p><p>In the test phase, use only the test cards intended for this purpose; they must not be used in production.</p>",
+   "a": "<p>You can find the test cards in the instructions, <a data-doc=\"card\" data-to=\"4-3\">chapter 6.2 Test cards</a>. Use only the cards enabled for you by your bank – Diners cards work only via the terminals of Sparkasse Pay merchants (in Slovenia) or NLB Skopje.</p><p>In the test phase, use only the test cards intended for this purpose; they must not be used in production.</p>",
    "links": [
     {
      "doc": "card",
@@ -803,7 +803,7 @@
    "id": "q-test-sandbox-access",
    "cat": "sandbox",
    "q": "We would like to try out Bankart's Payment Gateway before signing a contract with a bank. How do we get access to the sandbox environment?",
-   "a": "<p>Access to the sandbox environment for testing can be arranged by one of the banks we work with in processing online payments for merchants – currently NLB, OTP (for Visa and Mastercard cards) and Sparkasse Pay (Diners).</p><p>If you wish, we can also enable testing of Flik online payments, but only for Slovenian banks and customers.</p>",
+   "a": "<p>Access to the sandbox environment for testing can be arranged by one of the banks we work with in processing online payments for merchants – in Slovenia these are NLB, OTP (for Visa and Mastercard cards) and Sparkasse Pay (Diners and Discover).</p><p>If you wish, we can also enable testing of Flik online payments, but only for Slovenian banks and customers.</p>",
    "links": [
     {
      "doc": "card",
@@ -1558,6 +1558,47 @@
     }
    ],
    "source": "added"
+  },
+  {
+   "id": "q-xpays-api-key",
+   "cat": "xpays",
+   "q": "Payments with Google Pay or Apple Pay fail, while card payments work. Are we using the right API data?",
+   "a": "<p>A common cause is a <strong>wrong API key</strong>. If the terminal for Google Pay and Apple Pay is <strong>separate from the card terminal</strong>, it has <strong>its own API data</strong>: <strong>API Key</strong>, <strong>Shared Secret</strong> and <strong>Public Integration Key</strong>. For Google Pay and Apple Pay payments, use the data of that terminal, not the card terminal’s data.</p><p>Also check that you are not mixing <strong>test and production</strong> data. You can find the connectors’ API data on the portal on the <strong>Connectors</strong> tab (the “Show” button next to each connector).</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-5"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-xpays-apple-not-completed",
+   "cat": "xpays",
+   "q": "When testing Apple Pay with a test Apple account and test cards, we get the message “Payment not Completed”. What is wrong?",
+   "a": "<p>The error usually appears when the test Apple account or the test cards are not set up correctly. Check:</p><ul><li>that the e-mail address you are signed in with on the Apple device has been <strong>added as a test user</strong> – you send it to Bankart support, and it <strong>must not be linked to any other Apple ID</strong>,</li><li>that you are <strong>signed in to the device with this test account</strong> and not with a personal Apple ID,</li><li>that you have added <strong>Apple’s test cards</strong> (Mastercard and Visa) to Apple Wallet – real cards do not work in the test environment. <strong>The easiest way is to add them via an iPhone</strong> in the Apple Wallet app.</li></ul><p>If the problem persists, write to <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a> and include the <strong>transaction UUID</strong> and the <strong>TID (Terminal ID)</strong> of the terminal you are testing on.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "4-5",
+     "anchor": "s-4-5-1"
+    }
+   ],
+   "source": "support"
+  },
+  {
+   "id": "q-xpays-config-errors",
+   "cat": "xpays",
+   "q": "When paying with Google Pay or Apple Pay, we get the error “Connector is disabled”, “No terminals configured” or “3D-Secure mandatory but not available”. What should we do?",
+   "a": "<p>These errors are caused by <strong>terminal settings on Bankart’s side</strong>, so you <strong>cannot fix them yourself</strong>:</p><ul><li><strong>Connector is disabled</strong> – the connector for this payment method is not yet enabled in this environment,</li><li><strong>No terminals configured</strong> – the Apple Pay or Google Pay terminal is not configured correctly,</li><li><strong>3D-Secure mandatory but not available</strong> – with Apple Pay the customer authenticates on their device, so 3-D Secure on the terminal must be set as <em>optional</em>.</li></ul><p>Write to <a href=\"mailto:customer.support@bankart.si\">customer.support@bankart.si</a> and include the <strong>transaction UUID</strong> and the <strong>TID (Terminal ID)</strong> of the terminal where the error occurs. We will correct the setting.</p>",
+   "links": [
+    {
+     "doc": "card",
+     "page": "contacts",
+     "anchor": "s-what-to-send"
+    }
+   ],
+   "source": "support"
   },
   {
    "id": "q-pbl-no-website",
