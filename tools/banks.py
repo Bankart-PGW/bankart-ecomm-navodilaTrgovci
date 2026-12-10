@@ -41,7 +41,7 @@ BANKS = [
   'https://abrs.ba/wp-content/uploads/2023/10/nlb_logo.jpg', ''),
  ('nlbpg', 'NLB Podgorica', 'NLB', 'ex', 'ecommerce@nlb.me', 'mv xpay',
   'https://www.nlb.si/etc.clientlibs/nlb/clientlibs/clientlib-site/resources/images/favicon/NLB-og-1200x630.jpg', ''),
- ('nlbpr', 'NLB Priština', 'NLB', 'ex', '', 'mv',
+ ('nlbpr', 'NLB Priština', 'NLB', 'ex', 'UTMS_POS@nlb-kos.com', 'mv',
   'https://cdn.brandfetch.io/idCnGqQpi8/w/400/h/400/theme/dark/icon.png?c=1bxid64Mup7aczewSAYMX&t=1711372359621', ''),
  ('kbb', 'NLB Komercijalna banka Beograd', 'KBB', 'ex', 'ecommerce@nlbkb.rs', 'mv dina',
   'https://www.sinpeks.com/rs/wp-content/uploads/2024/10/logo-nlb-komercijalna-banka.jpg', ''),
@@ -60,6 +60,15 @@ T = {
 }
 WANT = {'card': {'mv', 'dd', 'dina'}, 'flik': {'p2em'}, 'flikc': {'fc'}}
 B, E = '<!--banks-->', '<!--/banks-->'
+LOGO_DIR = os.path.join(ROOT, 'site', 'assets', 'banks')
+
+
+def logo_url(b):
+    """A logo saved in site/assets/banks/<key>.<ext> wins over the remote URL (remote images may be blocked by the bank's server)."""
+    for ext in ('svg', 'png', 'webp', 'jpg', 'jpeg'):
+        if os.path.exists(os.path.join(LOGO_DIR, f'{b[0]}.{ext}')):
+            return f'assets/banks/{b[0]}.{ext}'
+    return b[6]
 
 
 def esc(s):
@@ -67,10 +76,10 @@ def esc(s):
 
 
 def logo(b):
-    ini, url = b[2], b[6]
+    ini, url = b[2], logo_url(b)
     if not url:
         return f'<span class="bk-logo bk-ini" aria-hidden="true">{esc(ini)}</span>'
-    return (f'<img class="bk-logo" src="{esc(url)}" alt="" width="72" height="28" loading="lazy" '
+    return (f'<img class="bk-logo" src="{esc(url)}" alt="" width="96" height="34" loading="lazy" '
             f'referrerpolicy="no-referrer" data-ini="{esc(ini)}">')
 
 
@@ -114,7 +123,7 @@ for doc in WANT:
             open(p, 'w', encoding='utf-8').write(s2); n += 1
 
 # home page data
-js = json.dumps([{'k': b[0], 'n': b[1], 'i': b[2], 'r': b[3], 'm': b[4], 'o': b[5].split(), 'u': b[6], 'note': b[7]}
+js = json.dumps([{'k': b[0], 'n': b[1], 'i': b[2], 'r': b[3], 'm': b[4], 'o': b[5].split(), 'u': logo_url(b), 'note': b[7]}
                  for b in BANKS], ensure_ascii=False)
 ap = os.path.join(ROOT, 'site', 'assets', 'app.js')
 a = open(ap, encoding='utf-8').read()
