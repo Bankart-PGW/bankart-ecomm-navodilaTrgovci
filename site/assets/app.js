@@ -17,7 +17,7 @@ const UI = {
     onPage: 'On this page', samples: 'Code examples', prev: 'Previous', next: 'Next',
     copy: 'Copy', copied: 'Copied', example: 'Code example', results: n => `Results: ${n}`,
     none: 'No results.', menu: 'Chapters', close: 'Close', zin: 'Zoom in', zout: 'Zoom out', zfit: 'Fit to screen', zhint: 'Mouse wheel, double-click or pinch to zoom · drag to move', loading: 'Loading …',
-    missing: 'The content of this page is not available yet.', state: 'Instructions as of', homeTitle: 'Bankart Payment Gateway – merchant instructions', faq: 'FAQ', faqShort: 'FAQ', allFaq: 'All frequently asked questions', faqEye: 'Questions you may have', faqSub: 'Click a question to see the answer. Each answer links to the chapter with all the details.',
+    missing: 'The content of this page is not available yet.', state: 'Instructions as of', homeTitle: 'Bankart Payment Gateway – instructions for merchants', faq: 'FAQ', faqShort: 'FAQ', allFaq: 'All frequently asked questions', faqEye: 'Questions you may have', faqSub: 'Click a question to see the answer. Each answer links to the chapter with all the details.',
     foot: 'Bankart d.o.o. · Instructions for merchants. For questions, contact your bank or Bankart.',
     cTitle: 'Need help?', aud: { dev: 'For developers', biz: 'For business users', all: 'For everyone' }, env: { test: 'Test environment', prod: 'Production' }, read: n => `${n} min read`, print: 'Print / PDF', done: (a, b) => `${a} of ${b} done`, reset: 'Reset', other: 'Other instructions', qs: 'Quick start', cText: 'Your main contact at Bankart is customer support at', cHours: 'We are available on working days between 8:00 and 15:00.'
   }
@@ -231,7 +231,9 @@ function render(){
   if (state.faq && (!wasFaq || state.qid || state.faqQuery)) faqCat = 'all';
   const t = UI[state.lang], d = data();
   document.documentElement.lang = state.lang;
-  document.title = (d?.meta?.short || t[state.doc]) + ' – Bankart Payment Gateway';
+  // tab name: always starts with the name of the instructions, the current page follows after »|« (for search engines)
+  const setTitle = x => { document.title = x ? t.homeTitle + ' | ' + x : t.homeTitle; };
+  setTitle('');
   $('site-title').textContent = t.site;
   $('date').textContent = monthYear(state.lang);
   $('q-label').innerHTML = esc(t.search) + ' <kbd title="/">/</kbd>'; $('q').placeholder = t.ph;
@@ -243,8 +245,8 @@ function render(){
   document.body.classList.toggle('is-home', !!state.home);
   document.body.classList.toggle('is-faq', !!state.faq);
   $('home-view').hidden = !state.home; $('faq-view').hidden = !state.faq; $('wrap').hidden = !!(state.home || state.faq);
-  if (state.faq) { const fq = state.qid && window.BKFAQ?.[state.lang]?.items?.find(x => x.id === state.qid); document.title = fq ? (fq.q.length > 90 ? fq.q.slice(0, 90).replace(/\s+\S*$/, '') + ' …' : fq.q) + ' | Bankart Payment Gateway' : t.faq + ' – Bankart Payment Gateway'; renderFaq(); closeNav(); return; }
-  if (state.home) { document.title = t.homeTitle; renderHome(); closeNav(); window.scrollTo(0, 0); return; }
+  if (state.faq) { const fq = state.qid && window.BKFAQ?.[state.lang]?.items?.find(x => x.id === state.qid); setTitle(fq ? (fq.q.length > 70 ? fq.q.slice(0, 70).replace(/\s+\S*$/, '') + ' …' : fq.q) : t.faq); renderFaq(); closeNav(); return; }
+  if (state.home) { renderHome(); closeNav(); window.scrollTo(0, 0); return; }
   $('doc-title').innerHTML = (isFlik(state.doc) ? '<img class="flik-logo" src="assets/flik-logo.png" alt="Flik" width="40" height="40">' : '') + `<span>${esc(d?.meta?.title || '')}</span>`;
   const sys = $('flik-sys'); sys.hidden = !isFlik(state.doc);
   if (isFlik(state.doc)) { const F = FP[state.lang]; sys.setAttribute('aria-label', F.sysLabel); sys.innerHTML = ['flik', 'flikc'].map(k => `<a href="#${k}-${state.lang}" data-sys="${k}"${k === state.doc ? ' aria-current="true"' : ''}>${esc(F[k].short)}</a>`).join(''); }
@@ -253,7 +255,7 @@ function render(){
   const pages = flatPages(d);
   const i = pages.findIndex(p => p.id === state.page);
   const page = pages[i];
-  if (page) document.title = (page.num ? page.num + ' ' : '') + page.title + ' – ' + (d?.meta?.short || t[state.doc]) + ' | Bankart Payment Gateway';
+  if (page) setTitle((page.num ? page.num + ' ' : '') + page.title);
 
   // nav
   $('nav').innerHTML = (d?.meta?.chapters || []).map(ch => {

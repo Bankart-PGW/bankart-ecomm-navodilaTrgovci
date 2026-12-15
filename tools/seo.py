@@ -181,7 +181,7 @@ for d in DOCS:
             raw = open(f, encoding='utf-8').read()
             body = link_fix(raw, L, d)
             title_p = (p['num'] + ' ' if p['num'] else '') + p['title']
-            title = f'{title_p} – {doc_name} | {SITE_NAME}'
+            title = f'{T[L]["home_t"]} | {title_p}'
             desc = plain(raw, 158) or m['title']
             path = u_doc(d, L, p['id'])
             alt = {L: path}
@@ -210,7 +210,7 @@ for L in ('sl', 'en'):
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'CollectionPage', 'name': t['faq_t'], 'description': t['faq_d'], 'inLanguage': L, 'url': BASE + hub, 'publisher': ORG},
         crumbs([(t['home'], '' if L == 'sl' else 'en/'), (t['faq_t'], hub)])]}
-    seo = head(f'{t["faq_t"]} | {SITE_NAME}', t['faq_d'], hub, L, {'sl': u_faq('sl'), 'en': u_faq('en')}, ld)
+    seo = head(f'{t["home_t"]} | {t["faq_t"]}', t['faq_d'], hub, L, {'sl': u_faq('sl'), 'en': u_faq('en')}, ld)
     write(hub, page(seo, L, f'#faq-{L}', h1=t['faq_t'], body=f'<p>{esc(t["faq_d"])}</p>{lst}', depth=2))
     urls.append(hub)
     for it in fq['items']:
@@ -225,7 +225,7 @@ for L in ('sl', 'en'):
             {'@type': 'FAQPage', 'inLanguage': L, 'url': BASE + path, 'mainEntity': [
                 {'@type': 'Question', 'name': it['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': plain(it['a'])}}]},
             crumbs([(t['home'], '' if L == 'sl' else 'en/'), (t['faq_t'], hub), (cut(it['q'], 80), path)])]}
-        seo = head(f'{cut(it["q"], 90)} | {SITE_NAME}', desc, path, L, alt, ld)
+        seo = head(f'{t["home_t"]} | {cut(it["q"], 70)}', desc, path, L, alt, ld)
         write(path, page(seo, L, f'#faq-{L}-{it["id"]}', h1=it['q'], crumb=esc(t['faq_t'] + ' › ' + cats.get(it['cat'], '')),
                          body=body, depth=3))
         urls.append(path); nq += 1

@@ -1023,3 +1023,8 @@ table.bm{width:100%;min-width:900px;border-collapse:collapse;margin:0;font-size:
 .bm td.bm-mail small{color:var(--mute)}
 .bm tbody tr:hover>*{background:light-dark(#e6effb,#1d2b40)}
 .bm sup,.ab-bnote sup{font-size:10px;margin-left:2px}
+
+/* body text of the instructions and FAQ answers: justified, with hyphenation (language from <html lang>) */
+.content p,.content li,.qa-a p,.qa-a li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.content td p,.content td li,.content th p,.content .illo p,.content .illo li,.content p.small,.content .crumb{text-align:left;hyphens:manual}
+@media (max-width:560px){.content p,.content li,.qa-a p,.qa-a li{text-align:left}}
