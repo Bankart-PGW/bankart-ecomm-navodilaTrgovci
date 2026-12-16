@@ -30,7 +30,7 @@ const T = {
     share: 'Kopiraj povezavo do moje izbire', shared: 'Povezava je kopirana', print: 'Natisni / PDF', reset: 'Začni znova',
     hSteps: 'Koraki do začetka', hCalls: 'API klici, ki jih potrebujete', hTest: 'Testiranje', hNotes: 'Pomembno za vas',
     callsLead: 'Za vsak klic so navedeni pot, namen in primer kode. Vsi primeri imajo zavihek »Endpoint« s produkcijsko in testno potjo.',
-    noSample: 'Pot je enaka kot pri ostalih klicih, telo zahteve pa vsebuje referenco na prvotno transakcijo – podrobnosti v poglavju',
+    showCode: 'Prikaži primer kode', noSample: 'Pot je enaka kot pri ostalih klicih, telo zahteve pa vsebuje referenco na prvotno transakcijo – podrobnosti v poglavju',
     more: 'Več v poglavju', bankC: 'Kontakt banke', chosen: 'Izbrali ste',
     o: { mv: 'Kartice Mastercard in Visa', dd: 'Kartice Diners in Discover', dina: 'DinaCard', xpay: 'Apple Pay in Google Pay', inst: 'Plačilo na obroke', p2em: 'Flik – plačila prek Payment Gatewaya (P2eM)', fc: 'Flik Connect' },
     od: { inst: 'Na voljo pri bankah NLB.', xpay: 'Kupec izbere Apple Pay ali Google Pay na Bankartovi plačilni strani.', p2em: 'Flik plačila prek istega Payment Gatewaya kot kartice.', fc: 'Flik plačila prek ločenega API vmesnika (API Hub).' },
@@ -89,7 +89,7 @@ const T = {
     share: 'Copy a link to my selection', shared: 'Link copied', print: 'Print / PDF', reset: 'Start over',
     hSteps: 'Steps to get started', hCalls: 'API calls you need', hTest: 'Testing', hNotes: 'Important for you',
     callsLead: 'Each call lists its endpoint, purpose and a code example. All examples have an »Endpoint« tab with the production and test path.',
-    noSample: 'The endpoint follows the same pattern as the other calls, and the request body references the original transaction – details in chapter',
+    showCode: 'Show code example', noSample: 'The endpoint follows the same pattern as the other calls, and the request body references the original transaction – details in chapter',
     more: 'More in chapter', bankC: 'Bank contact', chosen: 'You selected',
     o: { mv: 'Mastercard and Visa cards', dd: 'Diners and Discover cards', dina: 'DinaCard', xpay: 'Apple Pay and Google Pay', inst: 'Instalment payments', p2em: 'Flik – payments via the Payment Gateway (P2eM)', fc: 'Flik Connect' },
     od: { inst: 'Available at NLB banks.', xpay: 'The customer chooses Apple Pay or Google Pay on Bankart’s payment page.', p2em: 'Flik payments via the same Payment Gateway as cards.', fc: 'Flik payments via a separate API (API Hub).' },
@@ -229,6 +229,9 @@ function build(root){
   root.innerHTML = h;
   root.dataset.built = L;
   BK.enhance?.(document.getElementById('content'));
+  // guide: code stays folded in the page, so no copies in the right column
+  document.querySelectorAll('#rail .cs, #rail .h2').forEach(x => x.remove());
+  root.querySelectorAll('.vd-code .cs-ref').forEach(x => x.remove());
 }
 
 function result(L, t, b){
@@ -273,7 +276,7 @@ function result(L, t, b){
   h += C.map(c => {
     const [name, why] = t.c[c.k];
     const s = c.titles ? sample(c.doc, L, c.page, c.titles) : '';
-    return `<div class="vd-call"><div class="vd-call-h"><b>${esc(name)}</b><code>${esc(c.ep)}</code></div><p>${why} <span class="vd-ln">${s ? esc(t.more) : esc(t.noSample)} ${link(c.doc, L, c.page)}.</span></p>${s}</div>`;
+    return `<div class="vd-call"><div class="vd-call-h"><b>${esc(name)}</b><code>${esc(c.ep)}</code></div><p>${why} <span class="vd-ln">${s ? esc(t.more) : esc(t.noSample)} ${link(c.doc, L, c.page)}.</span></p>${s ? `<details class="vd-code"><summary>${esc(t.showCode)}</summary>${s}</details>` : ''}</div>`;
   }).join('');
 
   // tests

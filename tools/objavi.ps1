@@ -156,7 +156,24 @@ Step 4 'Shranjevanje sprememb (commit)'
 $msgFile = [IO.Path]::GetTempFileName()
 [IO.File]::WriteAllText($msgFile, $msg, (New-Object Text.UTF8Encoding $false))
 try {
-  GLive @('add', '-A') | Out-Null
+  # Windows med razpakiranjem ali kopiranjem ustvarja začasne datoteke {…}.tmp; počakamo, da izginejo.
+  $sw = [Diagnostics.Stopwatch]::StartNew(); $i = 0
+  while ($sw.Elapsed.TotalSeconds -lt 120) {
+    # samo sveže (zadnji 2 minuti); stare ostanke git ne upošteva (.gitignore: *.tmp)
+    $tmp = @(Get-ChildItem -Path $repo -Recurse -File -Force -Filter '{*}.tmp' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' -and $_.LastWriteTime -gt (Get-Date).AddMinutes(-2) })
+    if (-not $tmp.Count) { break }
+    Live $i $sw.Elapsed.TotalSeconds "Čakam, da se konča kopiranje/razpakiranje ($($tmp.Count) začasnih datotek) ..."
+    $i++; Start-Sleep -Milliseconds 500
+  }
+  Live-Clear
+  $stale = @(Get-ChildItem -Path $repo -Recurse -File -Force -Filter '{*}.tmp' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' -and $_.LastWriteTime -le (Get-Date).AddMinutes(-2) })
+  if ($stale.Count) { Say "      Opomba: v mapi je $($stale.Count) starih začasnih datotek {…}.tmp – git jih ne upošteva, lahko jih izbrišete:" 'DarkGray'; $stale | Select-Object -First 5 | ForEach-Object { Say "        $($_.FullName.Substring($repo.Length))" 'DarkGray' } }
+  if ($tmp.Count) { Stop-Here "V mapi so še začasne datoteke {…}.tmp (npr. $($tmp[0].FullName.Substring($repo.Length)))`nPočakajte, da se razpakiranje zipa konča (ali ga ponovite z ""Zamenjaj vse""), nato znova zaženite Objavi.bat." }
+  # git add: brez opozoril LF/CRLF; ob trenutni zasedenosti datoteke poskusimo še dvakrat
+  for ($try = 1; $try -le 3; $try++) {
+    try { GLive @('-c', 'core.safecrlf=false', 'add', '-A') 'git add -A' | Out-Null; break }
+    catch { if ($try -eq 3) { throw }; Say "      Datoteka je bila zasedena, poskušam znova ($($try + 1)/3) ..." 'Yellow'; Start-Sleep -Seconds 3 }
+  }
   GLive @('commit', '-F', $msgFile) "git commit -m `"$msg`"" | Out-Null
 } catch { Stop-Here "Commit ni uspel. Odprite GitHub Desktop in preverite, ali je nastavljeno ime in e-pošta (File -> Options -> Git).`n$($_.Exception.Message)" }
 finally { Remove-Item $msgFile -Force -ErrorAction SilentlyContinue }

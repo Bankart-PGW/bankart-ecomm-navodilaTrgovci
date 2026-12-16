@@ -30,3 +30,13 @@
 .vd-call p{margin:0 0 8px;text-align:left;hyphens:manual}
 .vd-call p:last-child{margin-bottom:0}
 @media print{.vd-banks,.vd fieldset,.vd-act,.vd .callout.warn{display:none}}
+.vd-code{margin-top:8px;min-width:0}
+.vd-code>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--link);padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);list-style:none}
+.vd-code>summary::-webkit-details-marker{display:none}
+.vd-code>summary::before{content:'{ }';font:600 11px "JetBrains Mono",monospace;color:var(--cyan);background:var(--code-bg);border-radius:4px;padding:2px 5px}
+.vd-code>summary::after{content:'▸';color:var(--mute);transition:transform .15s}
+.vd-code[open]>summary::after{transform:rotate(90deg)}
+.vd-code[open]>summary{margin-bottom:10px}
+.content .vd-code .cs{display:block!important;max-width:100%}
+.vd-code pre{max-width:100%;overflow:auto}
+@media print{.vd-code>summary{display:none}}
