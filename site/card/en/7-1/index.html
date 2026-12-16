@@ -88,12 +88,12 @@ curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
-    "billingAddress1": "Testni naslov 1",
+    "billingAddress1": "Test address 1",
     "billingCity": "Ljubljana",
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -114,12 +114,12 @@ $body = &lt;&lt;&lt;'JSON'
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
-    "billingAddress1": "Testni naslov 1",
+    "billingAddress1": "Test address 1",
     "billingCity": "Ljubljana",
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -151,12 +151,12 @@ const body = {
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
-    "billingAddress1": "Testni naslov 1",
+    "billingAddress1": "Test address 1",
     "billingCity": "Ljubljana",
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -185,12 +185,12 @@ String body = """
     "customer": {
       "firstName": "Janez",
       "lastName": "Novak",
-      "billingAddress1": "Testni naslov 1",
+      "billingAddress1": "Test address 1",
       "billingCity": "Ljubljana",
       "billingPostcode": "1000",
       "billingCountry": "SI",
       "email": "janez.novak@kupec.si",
-      "ipAddress": "98.765.432.10"
+      "ipAddress": "91.208.168.48"
     },
     "language": "sl",
     "payByLink": {
@@ -223,12 +223,12 @@ var body = """
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
-    "billingAddress1": "Testni naslov 1",
+    "billingAddress1": "Test address 1",
     "billingCity": "Ljubljana",
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -251,7 +251,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <tr><td><code>cancelUrl</code></td><td>The page shown to the customer if the transaction was cancelled by the customer</td><td>YES</td></tr>
 <tr><td><code>errorUrl</code></td><td>The page shown to the customer if the transaction is unsuccessful for any reason</td><td>YES</td></tr>
 <tr><td><code>callbackUrl</code></td><td>The URL where the merchant receives the result and data of the transaction</td><td>YES</td></tr>
-<tr><td><strong><code>sendByEmail</code></strong></td><td>By default "false". More <a data-to="7-2" data-anchor="s-7-2-1" href="card/en/7-2/">below</a> in the subsection</td><td>YES</td></tr>
+<tr><td><strong><code>sendByEmail</code></strong></td><td>By default "false". More <a data-to="7-2" data-anchor="s-7-2-1" href="card/en/7-2/">below</a> in the subsection</td><td>NO</td></tr>
 <tr><td><code>merchantTransactionId</code></td><td>The merchant's transaction ID</td><td>YES</td></tr>
 <tr><td><code>billingAddress1</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/en/3-4/">Obtaining card data from the customer</a> – why the field is needed is explained in 4.2</td><td>YES</td></tr>
 <tr><td><code>billingCity</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/en/3-4/">Obtaining card data from the customer</a> – why the field is needed is explained in 4.2</td><td>YES</td></tr>
@@ -271,9 +271,9 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "amount": "9.99",
   "currency": "EUR",
   "successUrl": "https://primer.si/en/finalize/SUCCESS=1",
-  "cancelUrl": " https://primer.si/en/finalize/CANCEL=1",
-  "errorUrl": " https://primer.si/en/finalize/ERROR=1",
-  "callbackUrl": " https://primer.si/en/finalize/postback",
+  "cancelUrl": "https://primer.si/en/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/en/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/en/finalize/postback",
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
@@ -282,7 +282,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "en",
   "payByLink": {

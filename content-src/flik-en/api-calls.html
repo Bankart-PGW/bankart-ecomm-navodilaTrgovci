@@ -143,7 +143,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <p>Example of the content of the call to the gateway:</p>
 
 <div class="code-sample" data-title="Initial API call – request">
-<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/api-key/debit</pre>
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -152,9 +152,9 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "errorUrl": "https://merchants.address.si/error",
   "cancelUrl": "https://merchants.address.si/cancel",
   "callbackUrl": "https://merchants.address.si/callback",
-  "description": "sporočilo kupcu",
+  "description": "message to the buyer",
   "extraData": {
-    "alias": "0038641147148",
+    "alias": "0038641147148"
   },
   "customer": {
     "ipAddress": "46.123.232.123"
@@ -173,12 +173,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>merchantTransactionId</code></td><td>Unique transaction ID assigned by merchant.<br>If the transaction ID is not unique, the gateway <strong>will reject the transaction</strong>.</td></tr>
     <tr><td><code>amount</code></td><td>In the amount use a <strong>decimal point</strong> and a <strong>maximum of two decimal places</strong>.</td></tr>
     <tr><td><code>currency</code></td><td><strong>The currency should always be EUR!</strong></td></tr>
-    <tr><td><code>Success/error/cancelUrl</code></td><td>URL Addresses for redirecting the customer back to your online store after the purchase on Bankart's site ends.</td></tr>
-    <tr><td><code>callbackUrl</code></td><td>You receive the result of the payment to this address.</td></tr>
+    <tr><td><code>successUrl</code>, <code>errorUrl</code>, <code>cancelUrl</code></td><td>URL Addresses for redirecting the customer back to your online store after the purchase on Bankart's site ends.</td></tr>
+    <tr><td><code>callbackUrl</code></td><td>You receive the result of the payment to this address, so this field is <strong>mandatory in every call!</strong></td></tr>
     <tr><td><code>description</code></td><td>In this field, you write a message that will be displayed to the customer in the Flik payment application. This message will also be <strong>visible as a transaction description in bank statements</strong>.</td></tr>
-    <tr><td><code>extradata: alias</code></td><td>In the extraData element, add the user's contact information (alias) for Flik (GSM or e-mail). <strong>If the data is not sent by the merchant when initiating the transaction, the Payment Gateway retrieves it by displaying a dynamic entry page to the customer - a common approach.</strong></td></tr>
+    <tr><td><code>extraData: alias</code></td><td>In the extraData element, add the user's contact information (alias) for Flik (GSM or e-mail). <strong>If the data is not sent by the merchant when initiating the transaction, the Payment Gateway retrieves it by displaying a dynamic entry page to the customer - a common approach.</strong></td></tr>
     <tr><td><code>customer: ipAddress</code></td><td>In this field the <strong>IP address of the user</strong> who confirmed the purchase <strong>must be provided</strong>.<br>The data is used for security purposes to prevent fraud.</td></tr>
-    <tr><td><code>Language</code></td><td>Value: <code>sl</code> (static)</td></tr>
+    <tr><td><code>language</code></td><td>Value: <code>sl</code> (static)</td></tr>
   </tbody>
 </table>
 
@@ -187,7 +187,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   <li>successUrl: <code>https://merchants.address.si/redirect?status=success&amp;transactionId=1234</code></li>
   <li>errorUrl: <code>https://merchants.address.si/redirect?status=error&amp;transactionId=1234</code></li>
   <li>cancelUrl: <code>https://merchants.address.si/redirect?status=cancel&amp;transactionId=1234</code></li>
-  <li>CallbackUrl: <code>https://merchants.address.si/callback?transactionId=1234</code></li>
+  <li>callbackUrl: <code>https://merchants.address.si/callback?transactionId=1234</code> – <strong>this field is mandatory</strong></li>
 </ul>
 
 <p><strong>Depending on the agreement between the merchant and the bank</strong>, Bankart can enable sending of the following additional parameters in the <code>extraData</code> set:</p>
@@ -252,14 +252,14 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <h2 id="s-no-redirect-response">4.1.3 API call response - without redirection</h2>
 
-<p>This is the default mode of operation of the <strong>In-Person and Out-of-Band (oob)</strong> point of sale - the merchant receives <strong>status "PENDING"</strong> on the initial API call.</p>
+<p>This is the default mode of operation of the <strong>In-Person (<code>inperson</code>), Out-of-Band (<code>oob</code>) and Payout</strong> point of sale - the merchant receives <strong>status "PENDING"</strong> on the initial API call.</p>
 
 <p>Example of a response to the merchant's initial API call:</p>
 
 <div class="code-sample" data-title="API call response – without redirection">
 <pre data-label="Response" data-lang="json">{
   "success": true,
-  "uuid": " c5b92e902dc9e4b0edea",
+  "uuid": "c5b92e902dc9e4b0edea",
   "purchaseId": "20210413-c5b92e902dc9e4b0edea",
   "returnType": "PENDING",
   "paymentMethod": "FlikPayments",
@@ -285,8 +285,8 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>returnType</code></td><td>The field tells what type of call it is - with or without redirection forwarding.</td></tr>
     <tr><td><code>redirectUrl</code></td><td><strong>Only in the case of a redirect transaction</strong>, this field is filled with the URL address where the merchant redirects the customer to enter the alias.</td></tr>
     <tr><td><code>paymentMethod</code></td><td>The field tells us that it is a payment with the Flik payment method.</td></tr>
-    <tr><td><code>extradata: expiresDateTime</code></td><td>It is informative. After the transaction, the system sends the result to the merchant's system, or after the expiration, it reports a failed transaction to the callbackUrl that you provided in the initial API call.</td></tr>
-    <tr><td><code>extradata: adapterReferenceId</code></td><td>A unique transaction ID that is sent across all backend systems.</td></tr>
+    <tr><td><code>extraData: expiresDateTime</code></td><td>It is informative. After the transaction, the system sends the result to the merchant's system, or after the expiration, it reports a failed transaction to the callbackUrl that you provided in the initial API call.</td></tr>
+    <tr><td><code>extraData: adapterReferenceId</code></td><td>A unique transaction ID that is sent across all backend systems.</td></tr>
   </tbody>
 </table>
 
@@ -297,15 +297,15 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <div class="code-sample" data-title="Payment result – callback">
 <pre data-label="Callback" data-lang="json">{
   "result": "OK",
-  "uuid": " c5b92e902dc9e4b0edea",
-  "merchantTransactionId": " Flik-20210413133336-d3898",
+  "uuid": "c5b92e902dc9e4b0edea",
+  "merchantTransactionId": "Flik-20210413133336-d3898",
   "purchaseId": "20210413-c5b92e902dc9e4b0edea",
   "transactionType": "DEBIT",
   "paymentMethod": "FlikPayments",
   "amount": "11.11",
   "currency": "EUR",
   "extraData": {
-    "adapterReferenceId": " PGTASI20IT5100410416121751elbN05"
+    "adapterReferenceId": "PGTASI20IT5100410416121751elbN05"
   }
 }</pre>
 </div>
@@ -314,7 +314,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <p>The response can be combined with the request based on:</p>
 <ul>
-  <li><strong><code>merchantTransactionID</code></strong> – provided by the merchant in the initial API call</li>
+  <li><strong><code>merchantTransactionId</code></strong> – provided by the merchant in the initial API call</li>
   <li><strong><code>uuid</code></strong> – unique ID that the gateway provides in response to the initial API call</li>
 </ul>
 
@@ -339,13 +339,13 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
   "currency": "EUR",
-  "successUrl": "https://naslov.trgovca.si/success",
-  "errorUrl": "https:// naslov.trgovca.si/error",
-  "cancelUrl": "https://naslov.trgovca.si/cancel",
-  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "successUrl": "https://merchants.address.si/success",
+  "errorUrl": "https://merchants.address.si/error",
+  "cancelUrl": "https://merchants.address.si/cancel",
+  "callbackUrl": "https://merchants.address.si/callback",
   "description": "unstructured message to the buyer",
   "extraData": {
-    "alias": "0038641147148",
+    "alias": "0038641147148"
   },
   "customer": {
     "ipAddress": "46.123.232.123"
@@ -365,15 +365,15 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
   "currency": "EUR",
-  "successUrl": "https://naslov.trgovca.si/success",
-  "errorUrl": "https:// naslov.trgovca.si/error",
-  "cancelUrl": "https://naslov.trgovca.si/cancel",
-  "callbackUrl": "https://naslov.trgovca.si/callback",
+  "successUrl": "https://merchants.address.si/success",
+  "errorUrl": "https://merchants.address.si/error",
+  "cancelUrl": "https://merchants.address.si/cancel",
+  "callbackUrl": "https://merchants.address.si/callback",
   "description": "structured reference",
   "extraData": {
     "alias": "0038641147148",
     "referenceType": "structured",
-    "purposeCode": "XXXX",
+    "purposeCode": "XXXX"
   },
   "customer": {
     "ipAddress": "46.123.232.123"

@@ -95,7 +95,7 @@
 <tr><td>International format without +</td><td><code>38641147148</code></td><td><code>0038641147148</code></td></tr>
 <tr><td>National format (9 digits, starting with 0)</td><td><code>041147148</code></td><td><code>0038641147148</code></td></tr>
 <tr><td>With brackets or dashes</td><td><code>(041)147-148</code></td><td><code>0038641147148</code></td></tr>
-<tr><td>E-mail</td><td><code>moj@mail.si</code></td><td>moj@mail.si (only the format is checked)</td></tr>
+<tr><td>E-mail</td><td><code>my@mail.si</code></td><td>my@mail.si (only the format is checked)</td></tr>
 <tr><td>Other formats</td><td><code>41147148</code></td><td>invalid input – ask the customer to correct it</td></tr>
 </tbody>
 </table><!--/atab-->
@@ -139,20 +139,29 @@ function checkAndFormatNumber(phoneNumber) {
 
 <h2 id="s-declined-alias">7.2 Declined transaction due to non-existent alias</h2>
 
-<p>If the customer who wants to make a payment via Flik does not have his alias registered (<strong>he is not yet a Flik user</strong>) or if he <strong>made a typo</strong> when entering the alias, the merchant receives the following error in the transaction result at the <code>callbackURL</code>:</p>
+<p>If the customer who wants to make a payment via Flik does not have his alias registered (<strong>he is not yet a Flik user</strong>) or if he <strong>made a typo</strong> when entering the alias, the merchant receives the following error in the transaction result at the <code>callbackUrl</code>:</p>
 
 <div class="code-sample" data-title="Error: alias does not exist">
-<pre data-label="Callback error" data-lang="xml">&lt;errors&gt;
-&lt;error&gt;
-&lt;message&gt;Alias does not exist&lt;/message&gt;
-&lt;code&gt;2007&lt;/code&gt;
-&lt;adapterMessage&gt;Did not exist&lt;/adapterMessage&gt;
-&lt;adapterCode&gt;03&lt;/adapterCode&gt;
-&lt;/error&gt;
-&lt;/errors&gt;</pre>
+<pre data-label="Callback error" data-lang="json">{
+  "result": "ERROR",
+  "uuid": "c5b92e902dc9e4b0edea",
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "transactionType": "DEBIT",
+  "paymentMethod": "FlikPayments",
+  "amount": "11.11",
+  "currency": "EUR",
+  "errors": [
+    {
+      "message": "Alias does not exist",
+      "code": "2007",
+      "adapterMessage": "Did not exist",
+      "adapterCode": "03"
+    }
+  ]
+}</pre>
 </div>
 
-<p>In the case of receiving the mentioned error, it is recommended that the merchant <strong>informs the debtor about the reason for the error</strong> and <strong>directs him to the page with information about the registration process</strong>. The example of the text that could be shown to the customer on the errorURL page that merchant sent in the initial call is shown below:</p>
+<p>In the case of receiving the mentioned error, it is recommended that the merchant <strong>informs the debtor about the reason for the error</strong> and <strong>directs him to the page with information about the registration process</strong>. The example of the text that could be shown to the customer on the <code>errorUrl</code> page that merchant sent in the initial call is shown below:</p>
 
 <blockquote>
   <p>You have entered the wrong contact information (alias). You can check your alias in the settings in the Flik Payments app. This is usually a phone number or e-mail.</p>

@@ -150,7 +150,7 @@
     <tr><th scope="row"><code>transaction Type</code></th><td>REGISTER</td><td>PREAUTHORIZE</td><td>PREAUTHORIZE/DEBIT</td><td>PREAUT/DEBIT</td></tr>
     <tr><th scope="row"><code>transactionIndicator</code></th><td>\</td><td>SINGLE</td><td>SINGLE</td><td>CARDONFILE</td></tr>
     <tr><th scope="row"><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>\</td><td>\</td><td>UUID(register)</td></tr>
-    <tr><th scope="row"><code>withRegister</code></th><td>\</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+    <tr><th scope="row"><code>withRegister</code></th><td>\</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
     <tr><th scope="row"><code>authenticationIndicator</code></th><td>\</td><td>04</td><td>04</td><td>\</td></tr>
     <tr><th scope="row"><code>recurringFrequency</code></th><td>\</td><td>\</td><td>\</td><td>\</td></tr>
     <tr><th scope="row"><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>\</td></tr>
@@ -196,21 +196,57 @@
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
   "extraData": {
-    "userField1": "00",
+    "userField1": "00"
   },
   "threeDSecureData":{
-    "authenticationIndicator":"04"
-  }
+    "authenticationIndicator": "04",
+    "challengeIndicator": "04"
+  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
-  "callbackUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": true,
   "transactionIndicator": "SINGLE",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Primer kode za INITIAL transakcijo z zneskom 0 (REGISTER – samo shranitev kartice), v JSON formatu:</p>
+<ul>
+<li>klic se pošlje na končno točko <code>…/transaction/{apiKey}/register</code>,</li>
+<li>zneska, valute, <code>withRegister</code> in <code>transactionIndicator</code> se ne pošilja,</li>
+<li>v <code>threeDSecureData</code> se pošlje samo <code>challengeIndicator</code>,</li>
+<li>UUID te transakcije uporabite v polju <code>referenceUuid</code> pri nadaljnjih transakcijah.</li>
+</ul>
+<div class="code-sample" data-title="CoF – INITIAL z zneskom 0 (REGISTER)">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "R-2022-04-07-624eb6a1c27f0",
+  "extraData": {
+    "userField1": "00"
+  },
+  "threeDSecureData": {
+    "challengeIndicator": "04"
+  },
+  "merchantMetaData": "Transaction:Register;Description:test",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "Shranitev kartice",
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
@@ -235,9 +271,9 @@
   "referenceUuid": "a4189ed3a0ea2546826a",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": false,
@@ -266,9 +302,9 @@
     <tr><th scope="row">Type</th><td colspan="2"><strong>MIT</strong> establish</td><td colspan="2"><strong>MIT</strong> establish</td><td><strong>MIT</strong></td></tr>
     <tr><th scope="row">Card number</th><td>enter</td><td>stored</td><td>enter</td><td>stored</td><td>stored</td></tr>
     <tr><th scope="row"><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTH or DEBIT</td><td>DEBIT</td></tr>
-    <tr><th scope="row"><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>CARDONFILE-MIT</td></tr>
+    <tr><th scope="row"><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>CARDONFILE-MERCHANT-INITIATED</td></tr>
     <tr><th scope="row"><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
-    <tr><th scope="row"><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+    <tr><th scope="row"><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
     <tr><th scope="row"><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
     <tr><th scope="row"><code>recurringFrequency</code></th><td>1</td><td>1</td><td>1</td><td>1</td><td>\</td></tr>
     <tr><th scope="row"><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
@@ -301,7 +337,7 @@
     <p>Gre za transakcijo, sproženo s strani trgovca (MIT), kjer uporabi že prej shranjeno kartico.</p>
     <ul>
       <li>Polje »<em>transaction Type</em>« se označi z <strong>DEBIT</strong>, ker gre za enofazno transakcijo.</li>
-      <li>V polju »<em>transaction Indicator</em>« je transakcijo potrebno označiti s <strong>CARDONFILE-MIT</strong>, s tem se ve, da gre za nadaljnjo transakcijo, ki pa je vezana na prvo.
+      <li>V polju »<em>transaction Indicator</em>« je transakcijo potrebno označiti s <strong>CARDONFILE-MERCHANT-INITIATED</strong>, s tem se ve, da gre za nadaljnjo transakcijo, ki pa je vezana na prvo.
         <ul>
           <li>Zato je <strong>potrebno polje »<em>referenceTransactionId</em>« napolniti z UUID</strong> (enkratnim indikatorjem) Initial oz. začetne transakcije, ker sistem tako ve, da je bila močna avtentikacija opravljena že pri prvi transakciji in je tu ni potrebno izvajat.</li>
         </ul>
@@ -315,18 +351,60 @@
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9146f6bf",
   "extraData": {
-    "userField1": "00",
-  }
+    "userField1": "00"
+  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
-    "recurringFrequency": "1"
+    "recurringFrequency": "1",
+    "challengeIndicator": "04"
   },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Primer kode za INITIAL transakcijo s <strong>shranjeno kartico</strong> (kartica je bila predhodno shranjena z REGISTER), v JSON formatu:</p>
+<ul>
+<li>kupec kartice ne vnaša ponovno, v polju <code>referenceUuid</code> se pošlje UUID transakcije REGISTER,</li>
+<li>ostala polja so enaka kot pri INITIAL transakciji z vnosom kartice (<code>INITIAL</code>, <code>withRegister</code> TRUE, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> 1, <code>challengeIndicator</code> 04),</li>
+<li>UUID te transakcije nato uporabite v polju <code>referenceUuid</code> pri nadaljnjih transakcijah v seriji.</li>
+</ul>
+<div class="code-sample" data-title="MIT – INITIAL s shranjeno kartico">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9146f5a1",
+  "extraData": {
+    "userField1": "00"
+  },
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "1",
+    "challengeIndicator": "04"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "7c1e0f9b2d4a6e8c3b51",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": true,
@@ -355,9 +433,9 @@
   "referenceUuid": "2a06c2a09b69c8eced14",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": false,
@@ -388,7 +466,7 @@
     <tr><th scope="row"><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTHORIZE or DEBIT</td><td>DEBIT</td></tr>
     <tr><th scope="row"><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>RECURRING</td></tr>
     <tr><th scope="row"><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
-    <tr><th scope="row"><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+    <tr><th scope="row"><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
     <tr><th scope="row"><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
     <tr><th scope="row"><code>recurringFrequency</code></th><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>\</td></tr>
     <tr><th scope="row"><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
@@ -436,17 +514,60 @@
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9951e2ac",
   "extraData": {
-    "userField1": "05",
+    "userField1": "00"
+  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
-    "recurringFrequency": "2"
+    "recurringFrequency": "2",
+    "challengeIndicator": "04"
   },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p>Primer kode za INITIAL transakcijo s <strong>shranjeno kartico</strong> (kartica je bila predhodno shranjena z REGISTER), v JSON formatu:</p>
+<ul>
+<li>kupec kartice ne vnaša ponovno, v polju <code>referenceUuid</code> se pošlje UUID transakcije REGISTER,</li>
+<li>ostala polja so enaka kot pri INITIAL transakciji z vnosom kartice (<code>INITIAL</code>, <code>withRegister</code> TRUE, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> različen od 1, <code>challengeIndicator</code> 04),</li>
+<li>UUID te transakcije nato uporabite v polju <code>referenceUuid</code> pri nadaljnjih transakcijah v seriji.</li>
+</ul>
+<div class="code-sample" data-title="Recurring – INITIAL s shranjeno kartico">
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9951e5a1",
+  "extraData": {
+    "userField1": "00"
+  },
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "2",
+    "challengeIndicator": "04"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "9d3b7a2e5f1c8046ab27",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": true,
@@ -475,9 +596,9 @@
   "referenceUuid": "4a58b83ad5794fa66041",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "Par čevljev",
   "withRegister": false,
@@ -492,7 +613,8 @@
     "email": "test@email.com",
     "ipAddress": "91.208.168.48"
   },
-  "language": "sl"</pre>
+  "language": "sl"
+}</pre>
 </div>
 </article>
     <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>

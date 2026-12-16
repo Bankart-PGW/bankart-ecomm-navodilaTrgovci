@@ -71,7 +71,7 @@ document.querySelectorAll('input[name="payment"]').forEach(r =&gt;
 
 // NEOBVEZNO: največ obrokov glede na znesek nakupa (primer pravil)
 // do 100 € največ 3 obroke, do 300 € največ 6, sicer največ po pogodbi z banko (12)
-const total = 100.00;  // znesek nakupa
+const total = 600.00;  // znesek nakupa
 function maxInstalmentsFor(amount) {
   if (amount &lt;= 100) return 3;
   if (amount &lt;= 300) return 6;

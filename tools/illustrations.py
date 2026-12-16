@@ -105,11 +105,11 @@ ILL[('flik', 'main-steps')] = {
 # 3.2 documentation & requirements
 ILL[('card', '3-2')] = {
  'sl': ('top', fig('seq', seq(('store','Vaša trgovina'), ('screen','Bankart Payment Gateway'),
-     [('API klic v JSON + podpis (Shared Secret)', False), ('rezultat na <code>callbackURL</code> – prav tako podpisan', True)])
+     [('API klic v JSON + podpis (Shared Secret)', False), ('rezultat na <code>callbackUrl</code> – prav tako podpisan', True)])
      + chips(['Podpis preverite tudi pri callbacku', 'Neobvezna polja se lahko spremenijo', 'Vzorčna koda: PHP, Java, C#', 'Vtičniki: WooCommerce, PrestaShop, Magento, OpenCart']),
      'Vsak API klic in vsak povratni klic je podpisan z deljeno skrivnostjo – tako obe strani preverita verodostojnost vsebine.')),
  'en': ('top', fig('seq', seq(('store','Your store'), ('screen','Bankart Payment Gateway'),
-     [('API call in JSON + signature (Shared Secret)', False), ('result to <code>callbackURL</code> – also signed', True)])
+     [('API call in JSON + signature (Shared Secret)', False), ('result to <code>callbackUrl</code> – also signed', True)])
      + chips(['Verify the signature of the callback too', 'Optional fields may change', 'Sample code: PHP, Java, C#', 'Plugins: WooCommerce, PrestaShop, Magento, OpenCart']),
      'Every API call and every callback is signed with the shared secret, so both sides can verify that the content is authentic.'))}
 

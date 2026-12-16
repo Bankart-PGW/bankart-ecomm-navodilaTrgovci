@@ -64,7 +64,7 @@
 <p>Po zaključku uporabniške izkušnje se samodejno izvede preusmeritev nazaj na HPP, kjer se sproži nadaljevanje plačilnega procesa. Podatki o plačilu se samodejno posredujejo na Payment Gateway, ki po izvedeni avtorizaciji trgovcu vrne rezultat transakcije.</p>
 <h3>Rezultat transakcije/statusne strani</h3>
 <p><strong>Trgovec mora spremeniti tudi ekran, kjer prikaže rezultat transakcije</strong>, kjer mora v skladu z oblikovnimi in funkcionalnimi smernica <a href="https://developers.google.com/pay/api/web/guides/brand-guidelines" target="_blank" rel="noopener">Google</a> in <a href="https://developer.apple.com/apple-pay/marketing/" target="_blank" rel="noopener">Apple</a> dodat ekran, kjer piše, da je bila transakcija uspešno opravljena z eno izmed plačilnih metod. Podrobnosti so na voljo na povezavah.</p>
-<p>Informacijo, s katero plačilno metodo je bila izvedena transakcija, trgovec pridobi na callbackURLjih v polju <code>cardHolder</code>.</p>
+<p>Informacijo, s katero plačilno metodo je bila izvedena transakcija, trgovec pridobi v callbacku (na naslov <code>callbackUrl</code>) v polju <code>cardHolder</code>.</p>
 <div class="code-sample" data-title="Polje cardHolder v callbacku">
 <pre data-label="Apple Pay" data-lang="json">"returnData": {
   "_TYPE": "cardData",

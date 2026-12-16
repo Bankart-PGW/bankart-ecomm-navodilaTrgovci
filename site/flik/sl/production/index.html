@@ -134,19 +134,28 @@ function checkAndFormatNumber(phoneNumber) {
 </div>
 
 <h2 id="s-declined-alias">7.2 Zavrnitev transakcije zaradi neobstoječega aliasa</h2>
-<p>Če kupec, ki želi izvesti plačilo preko Flika, nima registriranega svojega aliasa (še ni Flik uporabnik) ali pa se je zatipkal pri vnosu aliasa trgovec v rezultatu transakcije na <code>callbackURL</code> prejme spodnjo napako:</p>
+<p>Če kupec, ki želi izvesti plačilo preko Flika, nima registriranega svojega aliasa (še ni Flik uporabnik) ali pa se je zatipkal pri vnosu aliasa trgovec v rezultatu transakcije na <code>callbackUrl</code> prejme spodnjo napako:</p>
 <div class="code-sample" data-title="Napaka: alias ne obstaja">
-<pre data-label="Callback" data-lang="xml">&lt;errors&gt;
-&lt;error&gt;
-&lt;message&gt;Alias does not exist&lt;/message&gt;
-&lt;code&gt;2007&lt;/code&gt;
-&lt;adapterMessage&gt;Did not exist&lt;/adapterMessage&gt;
-&lt;adapterCode&gt;03&lt;/adapterCode&gt;
-&lt;/error&gt;
-&lt;/errors&gt;</pre>
+<pre data-label="Callback" data-lang="json">{
+  "result": "ERROR",
+  "uuid": "c5b92e902dc9e4b0edea",
+  "merchantTransactionId": "Flik-20210413133336-d3898",
+  "transactionType": "DEBIT",
+  "paymentMethod": "FlikPayments",
+  "amount": "11.11",
+  "currency": "EUR",
+  "errors": [
+    {
+      "message": "Alias does not exist",
+      "code": "2007",
+      "adapterMessage": "Did not exist",
+      "adapterCode": "03"
+    }
+  ]
+}</pre>
 </div>
-<p>V primeru prejema omenjene napake je priporočljivo, da trgovec <strong>informira plačnika o razlogu napake</strong> ter ga <strong>napotijo na stran s podatki o postopku registracije</strong>. To storijo tako, da na <code>errorURL</code> strani, ki nam jo pošljejo v inicialnem klicu, <strong>prikažejo spodnji napis</strong>:</p>
-<div class="code-sample" data-title="Besedilo za prikaz na errorURL strani">
+<p>V primeru prejema omenjene napake je priporočljivo, da trgovec <strong>informira plačnika o razlogu napake</strong> ter ga <strong>napotijo na stran s podatki o postopku registracije</strong>. To storijo tako, da na <code>errorUrl</code> strani, ki nam jo pošljejo v inicialnem klicu, <strong>prikažejo spodnji napis</strong>:</p>
+<div class="code-sample" data-title="Besedilo za prikaz na errorUrl strani">
 <pre data-label="Besedilo" data-lang="text">Vnesli ste napačen kontaktni podatek (alias). Svoj alias lahko preverite v nastavitvah v aplikaciji za Flik plačila. Običajno je to telefonska številka ali e-mail.
 
 Če še nimate omogočenega Flik plačevanja, je postopek registracije opisan na sledeči povezavi:

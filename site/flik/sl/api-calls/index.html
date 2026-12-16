@@ -212,21 +212,21 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 </ul>
 
 <h2 id="s-initial-api-call">4.1.1 Inicialni API klic</h2>
-<p>Flik zahtevek za plačilo uporablja API klic za DEBIT transakcijo, ki jo je potrebno poslati na pravi naslov: <code>https://gateway.bankart.si/api/v3/transaction/api-key/debit</code> (<em>API Key dobite v sklopu dostopnih podatkov za povezavo z Bankart Payment Gatewayem</em>)</p>
+<p>Flik zahtevek za plačilo uporablja API klic za DEBIT transakcijo, ki jo je potrebno poslati na pravi naslov: <code>https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</code> (<em>API Key dobite v sklopu dostopnih podatkov za povezavo z Bankart Payment Gatewayem</em>)</p>
 <p>Primer vsebine klica na gateway:</p>
 <div class="code-sample" data-title="Inicialni API klic">
-<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/api-key/debit</pre>
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
   "currency": "EUR",
   "successUrl": "https://naslov.trgovca.si/success",
-  "errorUrl": "https:// naslov.trgovca.si/error",
+  "errorUrl": "https://naslov.trgovca.si/error",
   "cancelUrl": "https://naslov.trgovca.si/cancel",
   "callbackUrl": "https://naslov.trgovca.si/callback",
   "description": "sporočilo kupcu",
   "extraData": {
-    "alias": "0038641147148",
+    "alias": "0038641147148"
   },
   "customer": {
     "ipAddress": "46.123.232.123"
@@ -241,12 +241,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>merchantTransactionId</code></td><td>Unikatni ID transakcije, ki ga določi trgovec.<br><strong>Če ID transakcije ni unikaten, bo gateway transakcijo zavrnil.</strong></td></tr>
     <tr><td><code>amount</code></td><td>v zneseku uporabite <strong>decimalno piko</strong> in <strong>maksimalno dve decimalni mesti</strong>.</td></tr>
     <tr><td><code>currency</code></td><td><strong>Valuta naj bo vedno EUR!</strong></td></tr>
-    <tr><td><code>Success/error/cancelUrl</code></td><td>Naslovi za preusmeritev kupca nazaj na vašo spletno trgovino po tem ko se konča nakup na Bankartovi strani.</td></tr>
+    <tr><td><code>successUrl</code>, <code>errorUrl</code>, <code>cancelUrl</code></td><td>Naslovi za preusmeritev kupca nazaj na vašo spletno trgovino po tem ko se konča nakup na Bankartovi strani.</td></tr>
     <tr><td><code>callbackUrl</code></td><td>Na ta naslov prejmete rezultat plačila, zato je ta podatek <strong>pri vsakem klicu obvezen!</strong></td></tr>
     <tr><td><code>description</code></td><td>V to polje zapišete sporočilo, ki se bo kupcu prikazalo v aplikaciji za Flik plačila. To sporočilo bo vidno še kot opis transakcije v bančnih izpiskih.</td></tr>
-    <tr><td><code>extradata: alias</code></td><td>V extraData element dodajte uporabnikov kontaktni podatek (alias) za Flik (GSM ali e-mail). <strong>Če podatka trgovec ne pošlje v iniciiranju transakcije, ga pridobi Payment Gateway s prikazom dinamične strani za vnos kupcu – običajni pristop.</strong></td></tr>
+    <tr><td><code>extraData: alias</code></td><td>V extraData element dodajte uporabnikov kontaktni podatek (alias) za Flik (GSM ali e-mail). <strong>Če podatka trgovec ne pošlje v iniciiranju transakcije, ga pridobi Payment Gateway s prikazom dinamične strani za vnos kupcu – običajni pristop.</strong></td></tr>
     <tr><td><code>customer: ipAddress</code></td><td>V tem polju posredujte IP naslov uporabnika, ki je potrdil nakup. Podatek se uporablja v varnostne namene za preprečevanje zlorab.</td></tr>
-    <tr><td><code>Language</code></td><td>Value: <code>sl</code> (statično)</td></tr>
+    <tr><td><code>language</code></td><td>Value: <code>sl</code> (statično)</td></tr>
   </tbody>
 </table>
 <p>Pri URL naslovih, se lahko uporabijo tudi <em>query string</em>-i. Primer:</p>
@@ -254,7 +254,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   <li><code>successUrl</code>: <code>https://nek.naslov.trgovca.si/redirect?status=success&amp;transactionId=1234</code></li>
   <li><code>errorUrl</code>: <code>https://nek.naslov.trgovca.si/redirect?status=error&amp;transactionId=1234</code></li>
   <li><code>cancelUrl</code>: <code>https://nek.naslov.trgovca.si/redirect?status=cancel&amp;transactionId=1234</code></li>
-  <li><code>CallbackUrl</code>: <code>https://naslov.trgovca.si/callback?transactionId=1234</code> – <strong>podatek je obvezen</strong></li>
+  <li><code>callbackUrl</code>: <code>https://naslov.trgovca.si/callback?transactionId=1234</code> – <strong>podatek je obvezen</strong></li>
 </ul>
 <p><strong>Glede na dogovor med trgovcem in banko</strong>, Bankart lahko omogoči pošiljanje naslednjih dodatnih parametrov v <code>extraData</code> sklopu:</p>
 <table>
@@ -306,7 +306,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <div class="code-sample" data-title="Odgovor na API klic – brez preusmeritve">
 <pre data-label="Response" data-lang="json">{
   "success": true,
-  "uuid": " c5b92e902dc9e4b0edea",
+  "uuid": "c5b92e902dc9e4b0edea",
   "purchaseId": "20210413-c5b92e902dc9e4b0edea",
   "returnType": "PENDING",
   "paymentMethod": "FlikPayments",
@@ -327,8 +327,8 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>returnType</code></td><td>Polje pove za kakšen tip klica gre. Če gre za klic s preusmeritvijo ali brez.</td></tr>
     <tr><td><code>redirectUrl</code></td><td>Samo v primeru, da gre za transakcijo s preusmeritvijo, se to polje polni z URL naslovom, kamor trgovec preusmeri kupca za vnos aliasa.</td></tr>
     <tr><td><code>paymentMethod</code></td><td>Polje nam pove, da gre za plačilo s plačilno metodo Flik.</td></tr>
-    <tr><td><code>extradata: expiresDateTime</code></td><td>Je informativne narave. Sistem po izvedeni transakciji posreduje sistemu trgovca rezultat ali pa po preteku veljavnosti sporoči neuspelo transakcijo na callbackUrl, ki ste ga posredovali v inicialnem API klicu.</td></tr>
-    <tr><td><code>extradata: adapterReferenceId</code></td><td>Edinstven ID transakcije, ki se pošilja po vseh zalednih sistemih</td></tr>
+    <tr><td><code>extraData: expiresDateTime</code></td><td>Je informativne narave. Sistem po izvedeni transakciji posreduje sistemu trgovca rezultat ali pa po preteku veljavnosti sporoči neuspelo transakcijo na callbackUrl, ki ste ga posredovali v inicialnem API klicu.</td></tr>
+    <tr><td><code>extraData: adapterReferenceId</code></td><td>Edinstven ID transakcije, ki se pošilja po vseh zalednih sistemih</td></tr>
   </tbody>
 </table>
 
@@ -337,22 +337,22 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <div class="code-sample" data-title="Rezultat plačila (callback)">
 <pre data-label="Callback" data-lang="json">{
   "result": "OK",
-  "uuid": " c5b92e902dc9e4b0edea",
-  "merchantTransactionId": " Flik-20210413133336-d3898",
+  "uuid": "c5b92e902dc9e4b0edea",
+  "merchantTransactionId": "Flik-20210413133336-d3898",
   "purchaseId": "20210413-c5b92e902dc9e4b0edea",
   "transactionType": "DEBIT",
   "paymentMethod": "FlikPayments",
   "amount": "11.11",
   "currency": "EUR",
   "extraData": {
-    "adapterReferenceId": " PGTASI20IT5100410416121751elbN05"
+    "adapterReferenceId": "PGTASI20IT5100410416121751elbN05"
   }
 }</pre>
 </div>
 <p>Gateway bo prvi poskus posredovanja odgovora na callback naslov naredil pred preusmeritvijo kupca na trgovčevo stran (success/error/cancelUrl). V primeru neuspešne potrditve rezultata, bo Gateway <strong>periodično ponovno pošiljal</strong> status plačila na callback naslov.</p>
 <p>Odgovor se z zahtevkom lahko upari na podlagi:</p>
 <ul>
-  <li><code>merchantTransactionID</code> – posredovan iz strani trgovca v inicialnem API klicu</li>
+  <li><code>merchantTransactionId</code> – posredovan iz strani trgovca v inicialnem API klicu</li>
   <li><code>uuid</code> – unikatni ID, ki ga gateway posreduje v odgovoru na inicialni API klic</li>
 </ul>
 <div class="callout note"><p><strong>OPOMBA</strong></p><p><strong>Poizvedba za status transakcije:</strong> Na podlagi zgornjih vrednosti se lahko izvede ročna poizvedba z uporabo status klica (Status API klic): <a href="https://gateway.bankart.si/documentation/apiv3#status-request" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3#status-request</a>.</p></div>
@@ -369,12 +369,12 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "amount": "11.11",
   "currency": "EUR",
   "successUrl": "https://naslov.trgovca.si/success",
-  "errorUrl": "https:// naslov.trgovca.si/error",
+  "errorUrl": "https://naslov.trgovca.si/error",
   "cancelUrl": "https://naslov.trgovca.si/cancel",
   "callbackUrl": "https://naslov.trgovca.si/callback",
   "description": "nestrukturirano sporočilo kupcu",
   "extraData": {
-    "alias": "0038641147148",
+    "alias": "0038641147148"
   },
   "customer": {
     "ipAddress": "46.123.232.123"
@@ -391,14 +391,14 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "amount": "11.11",
   "currency": "EUR",
   "successUrl": "https://naslov.trgovca.si/success",
-  "errorUrl": "https:// naslov.trgovca.si/error",
+  "errorUrl": "https://naslov.trgovca.si/error",
   "cancelUrl": "https://naslov.trgovca.si/cancel",
   "callbackUrl": "https://naslov.trgovca.si/callback",
   "description": "strukturirana referenca",
   "extraData": {
     "alias": "0038641147148",
     "referenceType": "structured",
-    "purposeCode": "XXXX",
+    "purposeCode": "XXXX"
   },
   "customer": {
     "ipAddress": "46.123.232.123"

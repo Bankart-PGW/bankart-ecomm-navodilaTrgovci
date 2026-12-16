@@ -93,7 +93,7 @@ curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -119,7 +119,7 @@ $body = &lt;&lt;&lt;'JSON'
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -156,7 +156,7 @@ const body = {
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -190,7 +190,7 @@ String body = """
       "billingPostcode": "1000",
       "billingCountry": "SI",
       "email": "janez.novak@kupec.si",
-      "ipAddress": "98.765.432.10"
+      "ipAddress": "91.208.168.48"
     },
     "language": "sl",
     "payByLink": {
@@ -228,7 +228,7 @@ var body = """
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl",
   "payByLink": {
@@ -254,7 +254,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     <tr><td><code>cancelUrl</code></td><td>Stran, ki se prikaže kupcu v primeru, da je bila transakcija prekinjena iz strani kupca</td><td>DA</td></tr>
     <tr><td><code>errorUrl</code></td><td>Stran, ki se prikaže kupcu v primeru, da je transakcija neuspešna iz kakršnegakoli razloga</td><td>DA</td></tr>
     <tr><td><code>callbackUrl</code></td><td>URL, kamor trgovec dobi rezultat in podatke o transakciji</td><td>DA</td></tr>
-    <tr><td><strong><code>sendByEmail</code></strong></td><td>V osnovi je »false«. Več <a data-to="7-2" data-anchor="s-7-2-1" href="card/sl/7-2/">spodaj</a> v podpoglavju</td><td>DA</td></tr>
+    <tr><td><strong><code>sendByEmail</code></strong></td><td>V osnovi je »false«. Več <a data-to="7-2" data-anchor="s-7-2-1" href="card/sl/7-2/">spodaj</a> v podpoglavju</td><td>NE</td></tr>
     <tr><td><code>merchantTransactionId</code></td><td>ID transakcije pri trgovcu</td><td>DA</td></tr>
     <tr><td><code>billingAddress1</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/sl/3-4/">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 4.2</td><td>DA</td></tr>
     <tr><td><code>billingCity</code></td><td><a data-to="3-4" data-anchor="zakaj-podatki-kupca" href="card/sl/3-4/">Pridobivanje kartičnih podatkov od kupca</a> – zakaj je polje potrebno, je razloženo v 4.2</td><td>DA</td></tr>
@@ -273,10 +273,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   "merchantTransactionId": "20250425123456",
   "amount": "9.99",
   "currency": "EUR",
-  "successUrl": "https://primer.si/en/finalize/SUCCESS=1",
-  "cancelUrl": " https://primer.si/en/finalize/CANCEL=1",
-  "errorUrl": " https://primer.si/en/finalize/ERROR=1",
-  "callbackUrl": " https://primer.si/en/finalize/postback",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
@@ -285,9 +285,9 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
-  "language": "en",
+  "language": "sl",
   "payByLink": {
     "sendByEmail": false,
     "expirationInMinute": 120

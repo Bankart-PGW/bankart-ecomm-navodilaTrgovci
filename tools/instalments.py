@@ -69,7 +69,7 @@ document.querySelectorAll('input[name="payment"]').forEach(r =>
 
 // {t['cm_opt']}
 // {t['cm_rule']}
-const total = 100.00;  // {t['cm_tot']}
+const total = 600.00;  // {t['cm_tot']}
 function maxInstalmentsFor(amount) {{
   if (amount <= 100) return 3;
   if (amount <= 300) return 6;

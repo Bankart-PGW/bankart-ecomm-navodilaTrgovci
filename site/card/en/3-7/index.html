@@ -144,7 +144,7 @@ document.querySelectorAll('input[name="payment"]').forEach(r =&gt;
 
 // OPTIONAL: maximum instalments by purchase amount (example rules)
 // up to €100 at most 3 instalments, up to €300 at most 6, otherwise the bank contract maximum (12)
-const total = 100.00;  // purchase amount
+const total = 600.00;  // purchase amount
 function maxInstalmentsFor(amount) {
   if (amount &lt;= 100) return 3;
   if (amount &lt;= 300) return 6;

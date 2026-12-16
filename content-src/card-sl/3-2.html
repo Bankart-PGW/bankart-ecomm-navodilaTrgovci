@@ -18,7 +18,7 @@ curl -X POST "https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit" \
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl"
 }'</pre><pre data-label="PHP" data-lang="php">&lt;?php
@@ -40,7 +40,7 @@ $body = &lt;&lt;&lt;'JSON'
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl"
 }
@@ -73,7 +73,7 @@ const body = {
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl"
 };
@@ -103,7 +103,7 @@ String body = """
       "billingPostcode": "1000",
       "billingCountry": "SI",
       "email": "janez.novak@kupec.si",
-      "ipAddress": "98.765.432.10"
+      "ipAddress": "91.208.168.48"
     },
     "language": "sl"
   }
@@ -137,7 +137,7 @@ var body = """
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },
   "language": "sl"
 }
@@ -145,13 +145,13 @@ var body = """
 request.Content = new StringContent(body, Encoding.UTF8, "application/json");
 var response = await http.SendAsync(request);
 var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api-->
-<!--illo--><figure class="illo illo-seq"><div class="seq"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Vaša trgovina</b></div><div class="msgs"><div class="msg"><span>API klic v JSON + podpis (Shared Secret)</span></div><div class="msg back"><span>rezultat na <code>callbackURL</code> – prav tako podpisan</span></div></div><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Bankart Payment Gateway</b></div></div><div class="chips"><span class="chip">Podpis preverite tudi pri callbacku</span><span class="chip">Neobvezna polja se lahko spremenijo</span><span class="chip">Vzorčna koda: PHP, Java, C#</span><span class="chip">Vtičniki: WooCommerce, PrestaShop, Magento, OpenCart</span></div><figcaption>Vsak API klic in vsak povratni klic je podpisan z deljeno skrivnostjo – tako obe strani preverita verodostojnost vsebine.</figcaption></figure><!--/illo-->
+<!--illo--><figure class="illo illo-seq"><div class="seq"><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13zM5 9v11h14V9M9.5 20v-6h5v6"/></svg></span><b>Vaša trgovina</b></div><div class="msgs"><div class="msg"><span>API klic v JSON + podpis (Shared Secret)</span></div><div class="msg back"><span>rezultat na <code>callbackUrl</code> – prav tako podpisan</span></div></div><div class="n"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Bankart Payment Gateway</b></div></div><div class="chips"><span class="chip">Podpis preverite tudi pri callbacku</span><span class="chip">Neobvezna polja se lahko spremenijo</span><span class="chip">Vzorčna koda: PHP, Java, C#</span><span class="chip">Vtičniki: WooCommerce, PrestaShop, Magento, OpenCart</span></div><figcaption>Vsak API klic in vsak povratni klic je podpisan z deljeno skrivnostjo – tako obe strani preverita verodostojnost vsebine.</figcaption></figure><!--/illo-->
 <p>Splošna dokumentacija Payment Gateway-a je dostopna na spletni strani: <a href="https://gateway.bankart.si/documentation/gateway" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/gateway</a></p>
 
 <p>API dokumentacija za povezovanje in integracijo je dostopna na spletni strani: <a href="https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v3-0" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v3-0</a> (JSON)</p>
 <p><strong>Podpis:</strong> Vsi API klici <strong>morajo vsebovati podpis</strong>, ki se generira na podlagi poslane vsebine in <strong>deljene skrivnosti</strong>. Povratni (callback) klici so prav tako podpisani, tako lahko sami preverite verodostojnost prejete vsebine.</p>
 <p><strong>Spremembe API-ja:</strong> API klici se na strani Payment gateway-a lahko v delu <strong>neobveznih polj</strong> spreminjajo. Podpora na strani trgovca mora biti narejena na način, da <strong>sprememba ne bo imela vpliva na delovanje</strong>.</p>
-<div class="callout warn"><p><strong>Pozor:</strong> Tu je nujno poudariti, da trgovec pri iniciaciji transakcije z API klicem v JSON-u, <strong>ne sme pozabit poslati polja <code>callbackURL</code></strong>, saj na ta URL naslov dobi <strong>rezultat transakcije</strong>, ko je le ta zaključena.</p>
+<div class="callout warn"><p><strong>Pozor:</strong> Tu je nujno poudariti, da trgovec pri iniciaciji transakcije z API klicem v JSON-u, <strong>ne sme pozabit poslati polja <code>callbackUrl</code></strong>, saj na ta URL naslov dobi <strong>rezultat transakcije</strong>, ko je le ta zaključena.</p>
 <!--sample--><div class="code-sample" data-title="Iniciacija transakcije – naslov in callbackUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Izsek zahteve" data-lang="json">{
   "merchantTransactionId": "20250425123456",
   "amount": "9.99",

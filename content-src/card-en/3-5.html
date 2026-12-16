@@ -52,7 +52,7 @@
 <tr><th><code>transaction Type</code></th><td>REGISTER</td><td>PREAUTHORIZE</td><td>PREAUTHORIZE/DEBIT</td><td>PREAUT/DEBIT</td></tr>
 <tr><th><code>transactionIndicator</code></th><td>\</td><td>SINGLE</td><td>SINGLE</td><td>CARDONFILE</td></tr>
 <tr><th><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>\</td><td>\</td><td>UUID(register)</td></tr>
-<tr><th><code>withRegister</code></th><td>\</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+<tr><th><code>withRegister</code></th><td>\</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
 <tr><th><code>authenticationIndicator</code></th><td>\</td><td>04</td><td>04</td><td>\</td></tr>
 <tr><th><code>recurringFrequency</code></th><td>\</td><td>\</td><td>\</td><td>\</td></tr>
 <tr><th><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>\</td></tr>
@@ -89,26 +89,60 @@
 </ul></li>
 </ul></li>
 </ul>
-<p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
+<p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format.</p>
+<p>The <b>INITIAL – REGISTER</b> tab shows an initial transaction with amount 0 (card storage only):</p>
+<ul>
+<li>it is sent to the <code>…/transaction/{apiKey}/register</code> endpoint,</li>
+<li>amount, currency, <code>withRegister</code> and <code>transactionIndicator</code> are not sent,</li>
+<li><code>threeDSecureData</code> contains only <code>challengeIndicator</code>,</li>
+<li>use the UUID of this transaction in the <code>referenceUuid</code> field of subsequent transactions.</li>
+</ul>
 <div class="code-sample" data-title="CoF transactions – JSON examples">
 <pre data-label="INITIAL" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
   "extraData": {
-    "userField1": "00",
+    "userField1": "00"
   },
   "threeDSecureData":{
-    "authenticationIndicator":"04"
-  }
+    "authenticationIndicator": "04",
+    "challengeIndicator": "04"
+  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
-  "callbackUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": true,
   "transactionIndicator": "SINGLE",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+<pre data-label="INITIAL – REGISTER" data-lang="json">{
+  "merchantTransactionId": "R-2022-04-07-624eb6a1c27f0",
+  "extraData": {
+    "userField1": "00"
+  },
+  "threeDSecureData": {
+    "challengeIndicator": "04"
+  },
+  "merchantMetaData": "Transaction:Register;Description:test",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "Card registration",
   "customer": {
     "firstName": "Janez",
     "lastName": "Novak",
@@ -130,9 +164,9 @@
   "referenceUuid": "a4189ed3a0ea2546826a",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": false,
@@ -161,9 +195,9 @@
 <tr><th>Type</th><td colspan="2"><strong>MIT</strong> establish</td><td colspan="2"><strong>MIT</strong> establish</td><td><strong>MIT</strong></td></tr>
 <tr><th>Card number</th><td>enter</td><td>stored</td><td>enter</td><td>stored</td><td>stored</td></tr>
 <tr><th><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTH or DEBIT</td><td>DEBIT</td></tr>
-<tr><th><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>CARDONFILE-MIT</td></tr>
+<tr><th><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>CARDONFILE-MERCHANT-INITIATED</td></tr>
 <tr><th><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
-<tr><th><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+<tr><th><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
 <tr><th><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
 <tr><th><code>recurringFrequency</code></th><td>1</td><td>1</td><td>1</td><td>1</td><td>\</td></tr>
 <tr><th><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
@@ -194,7 +228,7 @@
 <p>This is a transaction initiated by the merchant (MIT), which uses an already stored card.</p>
 <ul>
 <li>The field "<em>transaction Type</em>" is marked with DEBIT, since it is a single-phase transaction.</li>
-<li>In the field "<em>transaction Indicator</em>" the transaction must be marked with CARDONFILE-MIT; this indicates that it is a subsequent transaction, tied to the first one.
+<li>In the field "<em>transaction Indicator</em>" the transaction must be marked with CARDONFILE-MERCHANT-INITIATED; this indicates that it is a subsequent transaction, tied to the first one.
 <ul>
 <li>The field "<em>referenceTransactionId</em>" must therefore be filled with the UUID (unique indicator) of the Initial transaction, because this lets the system know that <strong>strong authentication was already performed</strong> at the first transaction and does not need to be performed here.</li>
 </ul></li>
@@ -202,22 +236,62 @@
 </ul></li>
 </ul>
 <p>Example code for INITIAL (first) transactions in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
+<p>The <b>INITIAL – STORED CARD</b> tab shows an initial transaction with a card that was previously stored with REGISTER:</p>
+<ul>
+<li>the customer does not enter the card again; the UUID of the REGISTER transaction is sent in the <code>referenceUuid</code> field,</li>
+<li>all other fields are the same as for the initial transaction with card entry (<code>INITIAL</code>, <code>withRegister</code> TRUE, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> 1, <code>challengeIndicator</code> 04),</li>
+<li>use the UUID of this transaction in the <code>referenceUuid</code> field of subsequent transactions in the series.</li>
+</ul>
 <div class="code-sample" data-title="MIT transactions – JSON examples">
 <pre data-label="INITIAL" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9146f6bf",
   "extraData": {
-    "userField1": "00",
-  }
+    "userField1": "00"
+  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
-    "recurringFrequency": "1"
+    "recurringFrequency": "1",
+    "challengeIndicator": "04"
   },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+<pre data-label="INITIAL – STORED CARD" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9146f5a1",
+  "extraData": {
+    "userField1": "00"
+  },
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "1",
+    "challengeIndicator": "04"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "7c1e0f9b2d4a6e8c3b51",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": true,
@@ -243,9 +317,9 @@
   "referenceUuid": "2a06c2a09b69c8eced14",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": false,
@@ -276,7 +350,7 @@
 <tr><th><code>transaction Type</code></th><td colspan="2">PREAUTHORIZE</td><td colspan="2">PREAUTHORIZE or DEBIT</td><td>DEBIT</td></tr>
 <tr><th><code>transactionIndicator</code></th><td colspan="2">INITIAL</td><td colspan="2">INITIAL</td><td>RECURRING</td></tr>
 <tr><th><code>referenceTransactionId</code> (<code>referenceUuid</code>)</th><td>\</td><td>UUID(register)</td><td>\</td><td>UUID(register)</td><td>UUID(initial)</td></tr>
-<tr><th><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>\</td></tr>
+<tr><th><code>withRegister</code></th><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
 <tr><th><code>authenticationIndicator</code></th><td>02</td><td>02</td><td>02</td><td>02</td><td>\</td></tr>
 <tr><th><code>recurringFrequency</code></th><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>&lt;&gt;1</td><td>\</td></tr>
 <tr><th><code>challengeIndicator</code></th><td>04</td><td>04</td><td>04</td><td>04</td><td>\</td></tr>
@@ -316,21 +390,62 @@
 </ul></li>
 </ul>
 <p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
+<p>The <b>INITIAL – STORED CARD</b> tab shows an initial transaction with a card that was previously stored with REGISTER:</p>
+<ul>
+<li>the customer does not enter the card again; the UUID of the REGISTER transaction is sent in the <code>referenceUuid</code> field,</li>
+<li>all other fields are the same as for the initial transaction with card entry (<code>INITIAL</code>, <code>withRegister</code> TRUE, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> other than 1, <code>challengeIndicator</code> 04),</li>
+<li>use the UUID of this transaction in the <code>referenceUuid</code> field of subsequent transactions in the series.</li>
+</ul>
 <div class="code-sample" data-title="Recurring transactions – JSON examples">
 <pre data-label="INITIAL" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9951e2ac",
   "extraData": {
-    "userField1": "05",
+    "userField1": "00"
+  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
-    "recurringFrequency": "2"
+    "recurringFrequency": "2",
+    "challengeIndicator": "04"
   },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
+  "description": "One pair of shoes",
+  "withRegister": true,
+  "transactionIndicator": "INITIAL",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Street 1",
+    "billingCity": "City",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "test@email.com",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+<pre data-label="INITIAL – STORED CARD" data-lang="json">{
+  "merchantTransactionId": "D-2022-04-07-624eb9951e5a1",
+  "extraData": {
+    "userField1": "00"
+  },
+  "threeDSecureData":{
+    "authenticationIndicator": "02",
+    "recurringFrequency": "2",
+    "challengeIndicator": "04"
+  },
+  "merchantMetaData": "Transaction:Debit;Description:test",
+  "referenceUuid": "9d3b7a2e5f1c8046ab27",
+  "amount": "1.99",
+  "currency": "EUR",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "One pair of shoes",
   "withRegister": true,
@@ -356,9 +471,9 @@
   "referenceUuid": "4a58b83ad5794fa66041",
   "amount": "1.99",
   "currency": "EUR",
-  "successUrl": https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
-  "cancelUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
-  "errorUrl": " https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
+  "successUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentOK.php",
+  "cancelUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentCancel.php",
+  "errorUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/PaymentNOK.php",
   "callbackUrl": "https://mydomain.com/PHPPaymentGatewayJson/examples/Callback.php",
   "description": "Pair of shoes",
   "withRegister": false,
@@ -373,5 +488,6 @@
     "email": "test@email.com",
     "ipAddress": "91.208.168.48"
   },
-  "language": "sl"</pre>
+  "language": "sl"
+}</pre>
 </div>

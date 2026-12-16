@@ -13,7 +13,9 @@ B, E = '<!--api-->', '<!--/api-->'
 CB, CE = '<!--ck-->', '<!--/ck-->'
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 def rd(doc, L, page): return open(os.path.join(SRC, f'{doc}-{L}', page + '.html'), encoding='utf-8').read()
-def wr(doc, L, page, s): open(os.path.join(SRC, f'{doc}-{L}', page + '.html'), 'w', encoding='utf-8').write(s)
+def wr(doc, L, page, s):
+    if L == 'en': s = s.replace('"Testni naslov 1"', '"Test address 1"')
+    open(os.path.join(SRC, f'{doc}-{L}', page + '.html'), 'w', encoding='utf-8').write(s)
 def strip(s, b, e): return re.sub(r'\n?' + re.escape(b) + '.*?' + re.escape(e) + r'\n?', '\n', s, flags=re.S).lstrip('\n')
 
 # ======================================================================= code generator
@@ -110,7 +112,7 @@ CUST = '''  "customer": {
     "billingPostcode": "1000",
     "billingCountry": "SI",
     "email": "janez.novak@kupec.si",
-    "ipAddress": "98.765.432.10"
+    "ipAddress": "91.208.168.48"
   },'''
 URLS_PG = '''  "successUrl": "https://primer.si/finalize/SUCCESS=1",
   "cancelUrl": "https://primer.si/finalize/CANCEL=1",
@@ -129,7 +131,7 @@ FC_RTP = '{\n  "merchantTransactionId": "flik-0001",\n  "paymentIdentification":
 FC_REFUND = '{\n  "merchantTransactionId": "flik-0002",\n  "paymentIdentification": {\n    "instructionId": "my-instruction-0002",\n    "endToEndId": "{endToEndId originalnega nakupa}"\n  },\n  "amount": 10,\n  "currency": "EUR",\n  "purposeCode": "OTHR",\n  "description": "Vračilo kupnine",\n  "alias": "0038630717166",\n  "customField": { },\n' + CBD + '\n}'
 FC_PAYOUT = '{\n  "merchantTransactionId": "flik-0003",\n  "paymentIdentification": {\n    "instructionId": "my-instruction-0003"\n  },\n  "amount": 12.00,\n  "currency": "EUR",\n  "purposeCode": "OTHR",\n  "description": "Izplačilo",\n  "alias": "0038630717166",\n  "customField": { },\n' + CBD + '\n}'
 FC_CONSENT = '{\n  "merchantTransactionId": "flik-0004",\n  "instructionId": "my-instruction-0004",\n  "description": "Soglasje za Flik Express",\n  "alias": "0038630717166",\n  "customField": {\n    "loyaltyId": "100"\n  },\n' + CBD + '\n}'
-def en_body(b): return b.replace('sporočilo kupcu', 'message to the customer').replace('Vračilo kupnine', 'Refund').replace('Izplačilo', 'Payout').replace('Soglasje za Flik Express', 'Consent for Flik Express').replace('{endToEndId originalnega nakupa}', '{endToEndId of the original purchase}')
+def en_body(b): return b.replace('Testni naslov 1', 'Test address 1').replace('sporočilo kupcu', 'message to the customer').replace('Vračilo kupnine', 'Refund').replace('Izplačilo', 'Payout').replace('Soglasje za Flik Express', 'Consent for Flik Express').replace('{endToEndId originalnega nakupa}', '{endToEndId of the original purchase}')
 
 # ======================================================================= API cards
 T = {'sl': dict(auth='Avtentikacija', sign='Podpis', fmt='Format', env='Okolje', resp='Odgovori in rezultat', flow='Potek statusov', copy='Kopiraj',

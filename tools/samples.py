@@ -11,7 +11,7 @@ def sample(title, tabs, note=None):
 EP = 'POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit'
 S = {}
 # 3.2 – endpoint + callbackUrl
-S[('card', '3-2')] = ('callbackURL', {
+S[('card', '3-2')] = ('class="callout warn"',  {
  'sl': sample('Iniciacija transakcije – naslov in callbackUrl', [
    ('Endpoint', 'http', EP),
    ('Izsek zahteve', 'json', '{\n  "merchantTransactionId": "20250425123456",\n  "amount": "9.99",\n  "currency": "EUR",\n  "successUrl": "https://primer.si/en/finalize/SUCCESS=1",\n  "cancelUrl": "https://primer.si/en/finalize/CANCEL=1",\n  "errorUrl": "https://primer.si/en/finalize/ERROR=1",\n  "callbackUrl": "https://primer.si/en/finalize/postback"\n}')]),
