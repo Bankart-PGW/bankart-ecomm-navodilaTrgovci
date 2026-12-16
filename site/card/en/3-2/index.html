@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -225,7 +226,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <p>API documentation for connecting and integration is available on the website: <a href="https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v3-0" target="_blank" rel="noopener">https://gateway.bankart.si/documentation/apiv3?php#transaction-api-v3-0</a> (JSON)</p>
 <p><strong>All API calls must contain a signature</strong> generated based on the content sent and a shared secret. Callback calls are likewise signed, so you can verify the authenticity of the content received yourself.</p><p>API calls may change on the Payment Gateway side with respect to <strong>optional fields</strong>. Support on the merchant's side must be built so that <strong>such changes do not affect operation</strong>.</p><div class="callout warn"><p><strong>Important:</strong> It is essential to emphasise here that when initiating a transaction via an API call in JSON, the merchant <strong>must not forget to send the <code>callbackUrl</code> field</strong>, since the transaction result is delivered to that URL once the transaction is completed.</p>
-<!--sample--><div class="code-sample" data-title="Initiating a transaction – address and callbackUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Request excerpt" data-lang="json">{
+<!--sample--><div class="code-sample" data-title="Initiating a transaction – address and callbackUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Request excerpt" data-lang="json">{
   "merchantTransactionId": "20250425123456",
   "amount": "9.99",
   "currency": "EUR",
@@ -260,6 +264,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

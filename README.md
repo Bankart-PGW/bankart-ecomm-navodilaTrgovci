@@ -272,3 +272,17 @@ Obiskovalec, ki pride iz iskalnika, je takoj preusmerjen na običajni naslov z `
 - Lastništvo v **Google Search Console** je potrjeno z datoteko `site/google59a7f5774ebdc525.html` (ne brišite je),
   sitemap je oddan v Google Search Console in Bing Webmaster Tools.
 - `robots.txt` iskalniki upoštevajo le v korenu domene; na `github.io/<repozitorij>/` zato velja oddani sitemap.
+
+## Vodnik »Moja integracija«
+
+Stran pod »Hiter začetek« v vseh treh navodilih: trgovec izbere banko in storitve iz pogodbe, vodnik pa pokaže korake, API klice s primeri kode, teste in opozorila.
+
+- Koda: `site/assets/vodnik.js` (besedila SL/EN, pravila, prikaz) in `site/assets/vodnik.css`.
+- Banke in njihova ponudba se vpišejo samodejno iz `tools/banks.py` (blok `/*VBANKS*/`). Obroki so na voljo pri bankah NLB.
+- Primeri kode niso podvojeni – vodnik jih ob prikazu vzame iz poglavij po naslovu primera (`data-title`). Če naslov primera v poglavju preimenujete, popravite isti naslov tudi v `vodnik.js`.
+
+**Kako vodnik odstranim:**
+1. Izbrišite `site/assets/vodnik.js` in `site/assets/vodnik.css`.
+2. V `site/index.html` izbrišite vrstici `<link rel="stylesheet" href="assets/vodnik.css">` in `<script src="assets/vodnik.js"></script>`.
+3. Neobvezno: v `tools/banks.py` izbrišite blok »Vodnik« na koncu datoteke in v `site/assets/app.js` besedo `enhance, ` v vrstici `window.BK = …` (brez vodnika ne motita).
+4. Zaženite Objavi.bat.

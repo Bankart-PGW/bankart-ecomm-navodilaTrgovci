@@ -140,7 +140,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <p>Flik zahtevek za plačilo uporablja API klic za DEBIT transakcijo, ki jo je potrebno poslati na pravi naslov: <code>https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</code> (<em>API Key dobite v sklopu dostopnih podatkov za povezavo z Bankart Payment Gatewayem</em>)</p>
 <p>Primer vsebine klica na gateway:</p>
 <div class="code-sample" data-title="Inicialni API klic">
-<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -289,6 +292,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   <li><strong>nestrukturirana referenca:</strong> se pošlje v polju »<code>description</code>« (<em>označeno spodaj z modro</em>), in to polje se lahko napolni s poljubnim opisom namena transakcije. <strong>Dodatnih indikatorjev v tem primeru ni potrebno pošiljat.</strong> Primer inicalnega API klica:</li>
 </ul>
 <div class="code-sample" data-title="Nestrukturirana referenca – inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -311,6 +318,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
   <li><strong>strukturirana referenca:</strong> tudi tu se opis namena transakcije pošlje v polju »<code>description</code>«. Ker gre tu za struktuirano referenco je potrebno v »<code>extraData</code>« arrayu potrebno poslati <strong>še dva dodatna indikatorja</strong>. Prvi je »<code>referenceType</code>« (<em>označeno spodaj z rdečo</em>), ki se napolni z vrednostjo »<code>structured</code>« in s tem se sporočilo spremeni v željeni tip, za referenco pa vzame vrednost iz polja »<code>description</code>« (<em>označeno spodaj z rdečo</em>). <strong>Po želji</strong> se lahko doda še polje, ki pove namen plačila »<code>purposeCode</code>« (<em>označeno spodaj z rdečo</em>), ki se napolni s štiri mestno kodo namena »XXXX«, kot pri izpolnjevanju UPN naloga (npr. <code>WEBI</code>). To spremeni namen plačila iz »<code>OTHR</code>«, ki je nastavljen v osnovi, v željenega. Primer inicalnega API klica:</li>
 </ul>
 <div class="code-sample" data-title="Strukturirana referenca – inicialni API klic">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",

@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -83,6 +84,10 @@
 </ul>
 <p>Primer:</p>
 <div class="code-sample" data-title="Primer polja extraData">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="extraData" data-lang="json">"extraData":{"alias":"moj@mail.si"}</pre>
 </div>
 <p>Vsi API klici <strong>morajo vsebovati podpis</strong>, ki se generira na podlagi poslane vsebine in deljene skrivnosti. Povratni (callback) klici so prav tako podpisani, tako lahko sami preverite verodostojnost prejete vsebine.</p>
@@ -129,6 +134,7 @@
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

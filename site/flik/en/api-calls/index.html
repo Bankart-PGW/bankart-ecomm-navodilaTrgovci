@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -218,7 +219,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <p>Example of the content of the call to the gateway:</p>
 
 <div class="code-sample" data-title="Initial API call – request">
-<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -410,6 +414,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <p><strong>unstructured reference:</strong> is sent in the "description" field (marked below in blue), and this field can be filled with any description of the purpose of the transaction. In this case, it is <strong>not necessary to send additional indicators</strong>. Example of the initial API call:</p>
 <div class="code-sample" data-title="Unstructured payment reference – initial API call">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -436,6 +444,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 </ul>
 <p>Example of the initial API call:</p>
 <div class="code-sample" data-title="Structured payment reference – initial API call">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -478,6 +490,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

@@ -8,6 +8,10 @@
 </ul>
 <p>Primer:</p>
 <div class="code-sample" data-title="Primer polja extraData">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="extraData" data-lang="json">"extraData":{"alias":"moj@mail.si"}</pre>
 </div>
 <p>Vsi API klici <strong>morajo vsebovati podpis</strong>, ki se generira na podlagi poslane vsebine in deljene skrivnosti. Povratni (callback) klici so prav tako podpisani, tako lahko sami preverite verodostojnost prejete vsebine.</p>

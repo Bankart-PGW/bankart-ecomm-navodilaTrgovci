@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -227,7 +228,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <p><strong>Podpis:</strong> Vsi API klici <strong>morajo vsebovati podpis</strong>, ki se generira na podlagi poslane vsebine in <strong>deljene skrivnosti</strong>. Povratni (callback) klici so prav tako podpisani, tako lahko sami preverite verodostojnost prejete vsebine.</p>
 <p><strong>Spremembe API-ja:</strong> API klici se na strani Payment gateway-a lahko v delu <strong>neobveznih polj</strong> spreminjajo. Podpora na strani trgovca mora biti narejena na način, da <strong>sprememba ne bo imela vpliva na delovanje</strong>.</p>
 <div class="callout warn"><p><strong>Pozor:</strong> Tu je nujno poudariti, da trgovec pri iniciaciji transakcije z API klicem v JSON-u, <strong>ne sme pozabit poslati polja <code>callbackUrl</code></strong>, saj na ta URL naslov dobi <strong>rezultat transakcije</strong>, ko je le ta zaključena.</p>
-<!--sample--><div class="code-sample" data-title="Iniciacija transakcije – naslov in callbackUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Izsek zahteve" data-lang="json">{
+<!--sample--><div class="code-sample" data-title="Iniciacija transakcije – naslov in callbackUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Izsek zahteve" data-lang="json">{
   "merchantTransactionId": "20250425123456",
   "amount": "9.99",
   "currency": "EUR",
@@ -262,6 +266,7 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -193,11 +194,13 @@
 </ul>
 <p>Primer kode za INITIAL (prve) transakcije, v JSON formatu:</p>
 <div class="code-sample" data-title="CoF – INITIAL (prva) transakcija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "04",
     "challengeIndicator": "04"
@@ -233,11 +236,12 @@
 <li>UUID te transakcije uporabite v polju <code>referenceUuid</code> pri nadaljnjih transakcijah.</li>
 </ul>
 <div class="code-sample" data-title="CoF – INITIAL z zneskom 0 (REGISTER)">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/register
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/register</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "R-2022-04-07-624eb6a1c27f0",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData": {
     "challengeIndicator": "04"
   },
@@ -262,11 +266,13 @@
 </div>
 <p>Primer kode za SUBSEQUENT (naslednje) transakcije, v JSON formatu:</p>
 <div class="code-sample" data-title="CoF – SUBSEQUENT (naslednja) transakcija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624ebfa95f6d9",
-  "extraData": {
-    "userField1": "00"
-  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "referenceUuid": "a4189ed3a0ea2546826a",
   "amount": "1.99",
@@ -348,11 +354,13 @@
 </ul>
 <p>Primer kode za INITIAL (prve) transakcije v JSON formatu:</p>
 <div class="code-sample" data-title="MIT – INITIAL (prva) transakcija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9146f6bf",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "1",
@@ -388,11 +396,13 @@
 <li>UUID te transakcije nato uporabite v polju <code>referenceUuid</code> pri nadaljnjih transakcijah v seriji.</li>
 </ul>
 <div class="code-sample" data-title="MIT – INITIAL s shranjeno kartico">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9146f5a1",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "1",
@@ -424,11 +434,12 @@
 </div>
 <p>Primer kode za SUBSEQUENT (naslednje) transakcije, v JSON formatu:</p>
 <div class="code-sample" data-title="MIT – SUBSEQUENT (naslednja) transakcija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624ebdc06bed2",
-  "extraData": {
-    "userField1": "00"
-  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "referenceUuid": "2a06c2a09b69c8eced14",
   "amount": "1.99",
@@ -511,11 +522,13 @@
 </ul>
 <p>Primer kode za INITIAL (prve) transakcije, v JSON formatu.</p>
 <div class="code-sample" data-title="Recurring – INITIAL (prva) transakcija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9951e2ac",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "2",
@@ -551,11 +564,13 @@
 <li>UUID te transakcije nato uporabite v polju <code>referenceUuid</code> pri nadaljnjih transakcijah v seriji.</li>
 </ul>
 <div class="code-sample" data-title="Recurring – INITIAL s shranjeno kartico">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9951e5a1",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "2",
@@ -587,11 +602,12 @@
 </div>
 <p>Primer kode za SUBSEQUENT (naslednje) transakcije, v JSON formatu:</p>
 <div class="code-sample" data-title="Recurring – SUBSEQUENT (naslednja) transakcija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624ebf19af16d",
-  "extraData": {
-    "userField1": "00"
-  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "referenceUuid": "4a58b83ad5794fa66041",
   "amount": "1.99",
@@ -637,6 +653,7 @@
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

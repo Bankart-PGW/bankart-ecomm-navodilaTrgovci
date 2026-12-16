@@ -25,7 +25,10 @@
 </tbody>
 </table>
 <p>Send the alias in the <code>alias</code> field (in the <code>extraData</code> element).</p>
-<!--sample--><div class="code-sample" data-title="Test alias in the initial call"><pre data-label="With redirection" data-lang="json">{
+<!--sample--><div class="code-sample" data-title="Test alias in the initial call"><pre data-label="Endpoint" data-lang="http">POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit
+
+# Production:
+POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre><pre data-label="With redirection" data-lang="json">{
   "extraData": {
     "alias": "redirect@bankart.flik"
   }

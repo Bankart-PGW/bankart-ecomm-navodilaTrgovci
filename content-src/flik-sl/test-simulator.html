@@ -21,7 +21,10 @@
 </tbody>
 </table>
 <p>Alias pošljete v polju <code>alias</code> (v elementu <code>extraData</code>).</p>
-<!--sample--><div class="code-sample" data-title="Testni alias v inicialnem klicu"><pre data-label="S preusmeritvijo" data-lang="json">{
+<!--sample--><div class="code-sample" data-title="Testni alias v inicialnem klicu"><pre data-label="Endpoint" data-lang="http">POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit
+
+# Produkcija:
+POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre><pre data-label="S preusmeritvijo" data-lang="json">{
   "extraData": {
     "alias": "redirect@bankart.flik"
   }

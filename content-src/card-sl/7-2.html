@@ -2,7 +2,10 @@
 
 <h2 id="s-7-2-1">10.2.1 Polje sendByEmail</h2>
 <p>Če trgovec želi prožiti Pay by Link API transakcije <strong>mora v API Requestu poslati</strong> (obvezna polja za API) <strong><code>"sendByEmail": false</code></strong>, in <strong><code>"email": "janez.novak@kupec.si"</code></strong>, kjer <strong>trgovec iz svoje domene/naslova pošlje kupcu mail</strong>, ki vsebuje povezavo do transakcije.</p>
-<!--sample--><div class="code-sample" data-title="Pay by Link – polji payByLink in redirectUrl"><pre data-label="Izsek zahteve" data-lang="json">{
+<!--sample--><div class="code-sample" data-title="Pay by Link – polji payByLink in redirectUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Izsek zahteve" data-lang="json">{
   "customer": {
     "email": "janez.novak@kupec.si"
   },

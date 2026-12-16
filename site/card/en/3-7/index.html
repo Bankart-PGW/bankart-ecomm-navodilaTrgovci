@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -88,7 +89,11 @@
 <li>If disallowed characters are received (<strong>only numeric characters are allowed</strong>), the <strong>transaction is declined</strong></li>
 <li>If the option to allow instalment payment is not enabled for the merchant, the value received in the instalments field sent by the merchant is <strong>ignored</strong>, and the transaction is carried out without instalments</li>
 </ul></li>
-<li>To pass the number of instalments to the authorization system, the existing Payment Gateway field called "<code>userField1</code>" <em>is used (visible in the JSON call examples above for card storage)</em>. Until now, this field has not been used (the value entered did not affect transaction processing). If the merchant has a signed contract for instalment support and has implemented the solution, the value in the "<code>userField1</code>" field affects processing.<!--sample--><div class="code-sample" data-title="Instalments – number of instalments in userField1"><pre data-label="Request excerpt" data-lang="json">{
+<li>To pass the number of instalments to the authorization system, the existing Payment Gateway field called "<code>userField1</code>" in the <code>extraData</code> set is used (see the example below); for transactions without instalments the field is not sent. Until now, this field has not been used (the value entered did not affect transaction processing). If the merchant has a signed contract for instalment support and has implemented the solution, the value in the "<code>userField1</code>" field affects processing.<!--sample--><div class="code-sample" data-title="Instalments – number of instalments in userField1"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Request excerpt" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
   "amount": "600.00",
   "currency": "EUR",
@@ -288,6 +293,7 @@ app.post('/checkout', (req, res) =&gt; {
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

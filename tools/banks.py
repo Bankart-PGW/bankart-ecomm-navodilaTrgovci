@@ -131,4 +131,11 @@ a2 = re.sub(r'/\*BANKS\*/.*?/\*/BANKS\*/', lambda m: f'/*BANKS*/const BANKS = {j
 assert '/*BANKS*/' in a2, 'BANKS marker missing in app.js'
 if a2 != a:
     open(ap, 'w', encoding='utf-8').write(a2); n += 1
+# Vodnik »Moja integracija« (optional module – skipped if site/assets/vodnik.js is removed)
+vp = os.path.join(ROOT, 'site', 'assets', 'vodnik.js')
+if os.path.exists(vp):
+    v = open(vp, encoding='utf-8').read()
+    v2 = re.sub(r'/\*VBANKS\*/.*?/\*/VBANKS\*/', lambda m: f'/*VBANKS*/{js}/*/VBANKS*/', v, flags=re.S)
+    if v2 != v:
+        open(vp, 'w', encoding='utf-8').write(v2); n += 1
 print('banks: updated', n, 'files')

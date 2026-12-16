@@ -10,6 +10,10 @@
 <p>Flik specifics are given via fields in the <code>extraData</code> element.</p>
 
 <div class="code-sample" data-title="Flik specifics in extraData – example">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Example" data-lang="json">"extraData":{"alias":"my@mail.si"}</pre>
 </div>
 

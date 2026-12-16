@@ -90,19 +90,21 @@
 </ul></li>
 </ul>
 <p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format.</p>
-<p>The <b>INITIAL – REGISTER</b> tab shows an initial transaction with amount 0 (card storage only):</p>
+<p>The <b>INITIAL – REGISTER</b> example shows an initial transaction with amount 0 (card storage only):</p>
 <ul>
 <li>it is sent to the <code>…/transaction/{apiKey}/register</code> endpoint,</li>
 <li>amount, currency, <code>withRegister</code> and <code>transactionIndicator</code> are not sent,</li>
 <li><code>threeDSecureData</code> contains only <code>challengeIndicator</code>,</li>
 <li>use the UUID of this transaction in the <code>referenceUuid</code> field of subsequent transactions.</li>
 </ul>
-<div class="code-sample" data-title="CoF transactions – JSON examples">
-<pre data-label="INITIAL" data-lang="json">{
+<div class="code-sample" data-title="CoF – INITIAL">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "04",
     "challengeIndicator": "04"
@@ -129,11 +131,14 @@
   },
   "language": "sl"
 }</pre>
-<pre data-label="INITIAL – REGISTER" data-lang="json">{
+</div>
+<div class="code-sample" data-title="CoF – INITIAL – REGISTER">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/register
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/register</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "R-2022-04-07-624eb6a1c27f0",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData": {
     "challengeIndicator": "04"
   },
@@ -155,11 +160,15 @@
   },
   "language": "sl"
 }</pre>
-<pre data-label="SUBSEQUENT" data-lang="json">{
+</div>
+<div class="code-sample" data-title="CoF – SUBSEQUENT">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624ebfa95f6d9",
-  "extraData": {
-    "userField1": "00"
-  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "referenceUuid": "a4189ed3a0ea2546826a",
   "amount": "1.99",
@@ -236,18 +245,20 @@
 </ul></li>
 </ul>
 <p>Example code for INITIAL (first) transactions in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
-<p>The <b>INITIAL – STORED CARD</b> tab shows an initial transaction with a card that was previously stored with REGISTER:</p>
+<p>The <b>INITIAL – STORED CARD</b> example shows an initial transaction with a card that was previously stored with REGISTER:</p>
 <ul>
 <li>the customer does not enter the card again; the UUID of the REGISTER transaction is sent in the <code>referenceUuid</code> field,</li>
 <li>all other fields are the same as for the initial transaction with card entry (<code>INITIAL</code>, <code>withRegister</code> TRUE, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> 1, <code>challengeIndicator</code> 04),</li>
 <li>use the UUID of this transaction in the <code>referenceUuid</code> field of subsequent transactions in the series.</li>
 </ul>
-<div class="code-sample" data-title="MIT transactions – JSON examples">
-<pre data-label="INITIAL" data-lang="json">{
+<div class="code-sample" data-title="MIT – INITIAL">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9146f6bf",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "1",
@@ -275,11 +286,15 @@
   },
   "language": "sl"
 }</pre>
-<pre data-label="INITIAL – STORED CARD" data-lang="json">{
+</div>
+<div class="code-sample" data-title="MIT – INITIAL – STORED CARD">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9146f5a1",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "1",
@@ -308,11 +323,14 @@
   },
   "language": "sl"
 }</pre>
-<pre data-label="SUBSEQUENT" data-lang="json">{
+</div>
+<div class="code-sample" data-title="MIT – SUBSEQUENT">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624ebdc06bed2",
-  "extraData": {
-    "userField1": "00"
-  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "referenceUuid": "2a06c2a09b69c8eced14",
   "amount": "1.99",
@@ -390,18 +408,20 @@
 </ul></li>
 </ul>
 <p>Example code for INITIAL (first) transactions, in JSON format, and example code for SUBSEQUENT (next) transactions, in JSON format:</p>
-<p>The <b>INITIAL – STORED CARD</b> tab shows an initial transaction with a card that was previously stored with REGISTER:</p>
+<p>The <b>INITIAL – STORED CARD</b> example shows an initial transaction with a card that was previously stored with REGISTER:</p>
 <ul>
 <li>the customer does not enter the card again; the UUID of the REGISTER transaction is sent in the <code>referenceUuid</code> field,</li>
 <li>all other fields are the same as for the initial transaction with card entry (<code>INITIAL</code>, <code>withRegister</code> TRUE, <code>authenticationIndicator</code> 02, <code>recurringFrequency</code> other than 1, <code>challengeIndicator</code> 04),</li>
 <li>use the UUID of this transaction in the <code>referenceUuid</code> field of subsequent transactions in the series.</li>
 </ul>
-<div class="code-sample" data-title="Recurring transactions – JSON examples">
-<pre data-label="INITIAL" data-lang="json">{
+<div class="code-sample" data-title="Recurring – INITIAL">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9951e2ac",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "2",
@@ -429,11 +449,15 @@
   },
   "language": "sl"
 }</pre>
-<pre data-label="INITIAL – STORED CARD" data-lang="json">{
+</div>
+<div class="code-sample" data-title="Recurring – INITIAL – STORED CARD">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# for pre-authorization: …/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb9951e5a1",
-  "extraData": {
-    "userField1": "00"
-  },
   "threeDSecureData":{
     "authenticationIndicator": "02",
     "recurringFrequency": "2",
@@ -462,11 +486,14 @@
   },
   "language": "sl"
 }</pre>
-<pre data-label="SUBSEQUENT" data-lang="json">{
+</div>
+<div class="code-sample" data-title="Recurring – SUBSEQUENT">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624ebf19af16d",
-  "extraData": {
-    "userField1": "00"
-  },
   "merchantMetaData": "Transaction:Debit;Description:test",
   "referenceUuid": "4a58b83ad5794fa66041",
   "amount": "1.99",

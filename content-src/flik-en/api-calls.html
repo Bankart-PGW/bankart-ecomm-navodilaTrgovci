@@ -143,7 +143,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 <p>Example of the content of the call to the gateway:</p>
 
 <div class="code-sample" data-title="Initial API call – request">
-<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit</pre>
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -335,6 +338,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 
 <p><strong>unstructured reference:</strong> is sent in the "description" field (marked below in blue), and this field can be filled with any description of the purpose of the transaction. In this case, it is <strong>not necessary to send additional indicators</strong>. Example of the initial API call:</p>
 <div class="code-sample" data-title="Unstructured payment reference – initial API call">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",
@@ -361,6 +368,10 @@ var json = await response.Content.ReadAsStringAsync();</pre></div></div><!--/api
 </ul>
 <p>Example of the initial API call:</p>
 <div class="code-sample" data-title="Structured payment reference – initial API call">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre>
 <pre data-label="Request" data-lang="json">{
   "merchantTransactionId": "Flik-20210413133336-d3898",
   "amount": "11.11",

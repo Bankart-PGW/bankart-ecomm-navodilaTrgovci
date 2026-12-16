@@ -1,7 +1,10 @@
 <p>The API call therefore also sends an additional array, <em><code>payByLink</code></em>, populated with two additional fields, which are described in more detail here.</p>
 <h2 id="s-7-2-1">10.2.1 sendByEmail field</h2>
 <p>If the merchant wants to trigger Pay by Link API transactions, the <strong>API Request must include</strong> (mandatory fields for the API) <strong><code>"sendByEmail": false</code></strong>, and <strong><code>"email": "janez.novak@kupec.si"</code></strong>, whereby the <strong>merchant sends the customer an e-mail from their own domain/address</strong> containing the link to the transaction.</p>
-<!--sample--><div class="code-sample" data-title="Pay by Link – payByLink fields and redirectUrl"><pre data-label="Request excerpt" data-lang="json">{
+<!--sample--><div class="code-sample" data-title="Pay by Link – payByLink fields and redirectUrl"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Request excerpt" data-lang="json">{
   "customer": {
     "email": "janez.novak@kupec.si"
   },

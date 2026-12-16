@@ -997,7 +997,7 @@ function openLb(img){ const lb = $('lb'), im = $('lb-img');
 })();
 
 /* ---------- small API for assets/assist.js (Bankart Assist) ---------- */
-window.BK = { get state(){ return state; }, esc, wireDocLinks, onRender: null };
+window.BK = { get state(){ return state; }, esc, wireDocLinks, enhance, onRender: null };
 
 /* ---------- start ---------- */
 const h = parseHash();

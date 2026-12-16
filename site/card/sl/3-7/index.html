@@ -30,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/vodnik.css">
 </head>
 <body>
 <header class="hdr">
@@ -88,8 +89,12 @@
       <li>V kolikor za trgovca ni označena možnost dovoljevanja plačila na obroke, se vrednost v prejetem polju z obroki s strani trgovca <strong>ignorira</strong>, transakcija se izvede <strong>brez obrokov</strong></li>
     </ul>
   </li>
-  <li><p>Za posredovanje obrokov do avtorizacijskega sistema je uporabljeno obstoječe polje v Payment Gateway-u imenovano »<code>userField1</code>« (vidno v zgornjih primerih JSON klica za shranjevanje kartice). Do sedaj to polje ni bilo v uporabi (vpisana vrednost ni vplivala na procesiranje transakcij).</p>
-<!--sample--><div class="code-sample" data-title="Plačilo na obroke – število obrokov v userField1"><pre data-label="Izsek zahteve" data-lang="json">{
+  <li><p>Za posredovanje obrokov do avtorizacijskega sistema je uporabljeno obstoječe polje v Payment Gateway-u imenovano »<code>userField1</code>« v sklopu <code>extraData</code> (glej primer spodaj); pri transakcijah brez obrokov se polja ne pošilja. Do sedaj to polje ni bilo v uporabi (vpisana vrednost ni vplivala na procesiranje transakcij).</p>
+<!--sample--><div class="code-sample" data-title="Plačilo na obroke – število obrokov v userField1"><pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/debit
+# za predavtorizacijo: …/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre><pre data-label="Izsek zahteve" data-lang="json">{
   "merchantTransactionId": "D-2022-04-07-624eb695e63d3",
   "amount": "600.00",
   "currency": "EUR",
@@ -290,6 +295,7 @@ app.post('/checkout', (req, res) =&gt; {
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
+<script src="assets/vodnik.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

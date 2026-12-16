@@ -1,0 +1,32 @@
+/* Vodnik »Moja integracija« – remove together with vodnik.js */
+#nav a[data-id="vodnik"]{background:light-dark(#eef3fa,#16263d);border:1px solid var(--note-line);font-weight:600;margin-bottom:6px}
+#nav a[data-id="vodnik"]::before{content:"🧭";margin-right:6px}
+.vd-lead{font-size:16px}
+.vd fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+.vd legend{font-weight:600;font-size:14px;color:var(--mute);margin-bottom:8px;padding:0}
+.vd-bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.vd-bank,.vd-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;hyphens:manual}
+.vd-bank:hover,.vd-opt:hover{border-color:var(--link)}
+.vd-bank.on,.vd-opt.on{border-color:var(--link);background:var(--sel)}
+.vd-bank input,.vd-opt input{margin:3px 0 0;flex:none;accent-color:var(--link)}
+.vd-grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.vd-grp legend{grid-column:1/-1}
+.vd-opt span{display:flex;flex-direction:column;gap:2px}
+.vd-opt small{font-size:13px;color:var(--mute);line-height:1.4}
+.vd-none{color:var(--mute)}
+.vd-sum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.vd-lbl{font-size:14px;color:var(--mute)}
+.vd-chip{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--sel);border:1px solid var(--note-line)}
+.vd-chip.soft{background:var(--panel);border-color:var(--line)}
+.vd-act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}
+.vd-btn{font:inherit;font-size:14px;padding:7px 14px;border-radius:8px;border:1px solid var(--navy3);background:var(--navy);color:#fff;cursor:pointer}
+.vd-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.vd-msg{font-size:13px;color:#2e9e6a}
+.vd-steps li,.vd-list li{margin-bottom:8px}
+.vd-ln{color:var(--mute);font-size:14px}
+.vd-call{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:var(--panel)}
+.vd-call-h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:4px}
+.vd-call-h code{font-size:12.5px;overflow-wrap:anywhere}
+.vd-call p{margin:0 0 8px;text-align:left;hyphens:manual}
+.vd-call p:last-child{margin-bottom:0}
+@media print{.vd-banks,.vd fieldset,.vd-act,.vd .callout.warn{display:none}}
