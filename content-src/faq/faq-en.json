@@ -1474,7 +1474,7 @@
    "id": "q-xpays-availability",
    "cat": "xpays",
    "q": "Do you also support online payments with Google Pay and Apple Pay?",
-   "a": "<p>Yes – we also support this payment method, currently via NLB and OTP. For more information, contact your bank.</p>",
+   "a": "<p>Yes – we also support this payment method, currently via NLB and OTP. For more information, contact your bank.</p><p>Google Pay and Apple Pay are not yet available to merchants using integrators or a server-to-server connection – this option is being developed and we will let you know when it becomes available.</p>",
    "links": [
     {
      "doc": "card",
@@ -1487,7 +1487,7 @@
    "id": "q-xpays-integration",
    "cat": "xpays",
    "q": "What do we need to do to offer Google Pay and Apple Pay to customers?",
-   "a": "<p>You must support a classic transaction type (debit or pre-authorisation), as only then can the HPP be displayed, where the customer selects the payment method by clicking a button.</p><ul><li><strong>Via Bankart's HPP:</strong> registration, certificates and implementation are handled by the bank and Bankart. You check the functionality with a test transaction, clearly show the option on the payment method selection screen (e.g. “Card payment / Google Pay / Apple Pay”) and adapt the status pages to show that the payment was made with Google Pay or Apple Pay.</li><li><strong>Separate terminal</strong> for Google Pay or Apple Pay via a customised HPP – each method is shown as a separate payment option.</li><li><strong>With the payment.js integration</strong>, only Google Pay can be displayed directly on your site (in an iFrame); Apple Pay must work as a separate terminal via the HPP.</li><li><strong>In a mobile app</strong>, we recommend separate terminals and displaying Bankart's payment mask in a WebView.</li></ul><p>You can tell which method was used from the <code>cardHolder</code> field in the callback. These payment methods are not available to merchants using integrators or a server-to-server connection.</p>",
+   "a": "<p>You must support a classic transaction type (debit or pre-authorisation), as only then can the HPP be displayed, where the customer selects the payment method by clicking a button.</p><ul><li><strong>Via Bankart's HPP:</strong> registration, certificates and implementation are handled by the bank and Bankart. You check the functionality with a test transaction, clearly show the option on the payment method selection screen (e.g. “Card payment / Google Pay / Apple Pay”) and adapt the status pages to show that the payment was made with Google Pay or Apple Pay.</li><li><strong>Separate terminal</strong> for Google Pay or Apple Pay via a customised HPP – each method is shown as a separate payment option.</li><li><strong>With the payment.js integration</strong>, only Google Pay can be displayed directly on your site (in an iFrame); Apple Pay must work as a separate terminal via the HPP.</li><li><strong>In a mobile app</strong>, we recommend separate terminals and displaying Bankart's payment mask in a WebView.</li></ul><p>You can tell which method was used from the <code>cardHolder</code> field in the callback. Google Pay and Apple Pay are not yet available to merchants using integrators or a server-to-server connection – this option is being developed and we will let you know when it becomes available.</p>",
    "links": [
     {
      "doc": "card",

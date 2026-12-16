@@ -2,6 +2,8 @@
 <figure class="flowfig"><img src="img/card-en/xpay-flow.webp" alt="Online transaction flow with Google Pay, Apple Pay and Click to Pay: customer, merchant, Payment Gateway, card selection in the wallet, card scheme and customer's bank, in phases 1–5" loading="lazy"><figcaption>Figure 15: Online transaction flow with Google Pay, Apple Pay and Click to Pay</figcaption></figure>
 <p>To enable these payment methods, the <strong>merchant must support the classic transaction type</strong> (<em>debit</em> or <em>pre-authorization</em>), since this is the only way the HPP can be displayed, where the customer selects the desired payment method by clicking the corresponding button.</p><p>This requires <strong>no additional work on the merchant's side</strong>, such as obtaining additional data for the integration (which is otherwise only required for the second integration type). For the last of the three integration types, <strong>additional iFrame code</strong> must also be included. In this case, an <strong>additional meeting</strong> will be organised for the merchant with the Bankart team and the bank.</p>
 
+<div class="callout note" id="xpays-s2s"><p><strong>Integrators (server-to-server):</strong> Google Pay and Apple Pay are <strong>not yet available</strong> to merchants connected to the Payment Gateway via an integrator or a server-to-server connection. This option is being developed – we will let you know when it becomes available.</p></div>
+
 <h2 id="s-3-6-1">4.4.1 Types of integration for Google Pay and Apple Pay</h2>
 <h3>Use via the Bankart entry mask (HPP)</h3>
 <p>If the merchant uses the Bankart entry mask (<strong>HPP – Hosted Payment Page</strong>), the entire process of registration, obtaining certificates, and implementing the payment methods is <strong>handled by the bank and Bankart</strong>. The merchant only needs to:</p><ul><li><strong>verify the functionality with a test transaction</strong> and</li><li><strong>set up the status pages</strong> that show that payment was made with Google or Apple Pay.</li></ul>
@@ -66,7 +68,7 @@
   "type": "visa",
   "cardHolder": "GooglePay",</pre>
 </div>
-<div class="callout note"><p><strong>Note:</strong> These payment methods are <strong>not available to merchants who use integrators or a server-to-server connection</strong>. However, they may be accessible for the transaction types described above with <a data-to="3-5" data-anchor="s-3-5-3">Storing the card</a>, if the appropriate indicators are included, as specified above.</p></div>
+<div class="callout note"><p><strong>Note:</strong> Google Pay and Apple Pay are <strong>not yet available in a server-to-server connection via integrators</strong>. This option is being developed – we will let you know when it becomes available. However, they may be accessible for the transaction types described above with <a data-to="3-5" data-anchor="s-3-5-3">Storing the card</a>, if the appropriate indicators are included, as specified above.</p></div>
 <h3>Searching for transactions on the Payment Gateway</h3>
 <p>In the graphical interface, the merchant can review all executed Google or Apple Pay transactions on the <strong>Transactions/List</strong> tab, by clicking the <strong>"CC token type"</strong> filter and selecting the desired payment method:</p>
 <figure><img src="img/card-en/p25-4.png" alt="CC Token Type filter with the options Apple Pay, Google Pay and ClickToPay" loading="lazy"><figcaption>Figure 24: Filter for searching transactions carried out with this payment method</figcaption></figure>

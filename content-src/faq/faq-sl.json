@@ -1474,7 +1474,7 @@
    "id": "q-xpays-availability",
    "cat": "xpays",
    "q": "Ali omogočate tudi spletna plačila z Google Pay in Apple Pay?",
-   "a": "<p>Da – omogočamo tudi ta način plačila, trenutno preko bank NLB in OTP. Za več informacij se obrnite na banko.</p>",
+   "a": "<p>Da – omogočamo tudi ta način plačila, trenutno preko bank NLB in OTP. Za več informacij se obrnite na banko.</p><p>Trgovcem, ki uporabljajo integratorje oz. povezavo server-to-server, Google Pay in Apple Pay še nista na voljo – razvoj te možnosti poteka in vas bomo obvestili, ko bo na voljo.</p>",
    "links": [
     {
      "doc": "card",
@@ -1487,7 +1487,7 @@
    "id": "q-xpays-integration",
    "cat": "xpays",
    "q": "Kaj moramo narediti, da kupcem ponudimo Google Pay in Apple Pay?",
-   "a": "<p>Podpirati morate klasičen tip transakcije (debit ali predavtorizacijo), saj se le tako lahko prikaže HPP, kjer kupec izbere plačilno metodo s klikom na gumb.</p><ul><li><strong>Preko Bankartove HPP:</strong> registracijo, certifikate in implementacijo uredita banka in Bankart. Vi funkcionalnost preverite s testno transakcijo, na zaslonu za izbiro plačilne metode jasno prikažete možnost (npr. »Kartično plačilo / Google Pay / Apple Pay«) in prilagodite statusne strani, da prikažejo, da je bilo plačilo izvedeno z Google Pay ali Apple Pay.</li><li><strong>Ločen terminal</strong> za Google Pay ali Apple Pay preko prilagojene HPP – vsaka metoda se prikaže kot poseben način plačila.</li><li><strong>Pri payment.js integraciji</strong> je mogoče neposredno na vaši strani (v iFrameu) prikazati le Google Pay; Apple Pay mora delovati kot ločen terminal preko HPP.</li><li><strong>V mobilni aplikaciji</strong> priporočamo ločena terminala in prikaz Bankartove plačilne maske v WebView.</li></ul><p>Katera metoda je bila uporabljena, razberete v callbacku iz polja <code>cardHolder</code>. Ti načini plačila niso na voljo trgovcem, ki uporabljajo integratorje oz. povezavo server-to-server.</p>",
+   "a": "<p>Podpirati morate klasičen tip transakcije (debit ali predavtorizacijo), saj se le tako lahko prikaže HPP, kjer kupec izbere plačilno metodo s klikom na gumb.</p><ul><li><strong>Preko Bankartove HPP:</strong> registracijo, certifikate in implementacijo uredita banka in Bankart. Vi funkcionalnost preverite s testno transakcijo, na zaslonu za izbiro plačilne metode jasno prikažete možnost (npr. »Kartično plačilo / Google Pay / Apple Pay«) in prilagodite statusne strani, da prikažejo, da je bilo plačilo izvedeno z Google Pay ali Apple Pay.</li><li><strong>Ločen terminal</strong> za Google Pay ali Apple Pay preko prilagojene HPP – vsaka metoda se prikaže kot poseben način plačila.</li><li><strong>Pri payment.js integraciji</strong> je mogoče neposredno na vaši strani (v iFrameu) prikazati le Google Pay; Apple Pay mora delovati kot ločen terminal preko HPP.</li><li><strong>V mobilni aplikaciji</strong> priporočamo ločena terminala in prikaz Bankartove plačilne maske v WebView.</li></ul><p>Katera metoda je bila uporabljena, razberete v callbacku iz polja <code>cardHolder</code>. Google Pay in Apple Pay trenutno še nista na voljo trgovcem, ki uporabljajo integratorje oz. povezavo server-to-server – razvoj te možnosti poteka in vas bomo obvestili, ko bo na voljo.</p>",
    "links": [
     {
      "doc": "card",

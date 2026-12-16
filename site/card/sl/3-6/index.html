@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/vodnik.css?v=3">
+<link rel="stylesheet" href="assets/vodnik.css?v=10">
 </head>
 <body>
 <header class="hdr">
@@ -81,6 +81,7 @@
   <li>Na strani trgovca pri tem <strong>ni dodatnega dela</strong>, kot je prevzem dodatnih podatkov za integracijo (kar je sicer potrebno le pri drugem tipu integracije).</li>
   <li>Pri zadnjem izmed treh tipov integracije pa je treba dodatno vključiti še <strong>kodo za iFrame</strong>. V tem primeru bo za trgovca organiziran <strong>dodatni sestanek</strong>, z Bankartom ekipo in banko.</li>
 </ul>
+<div class="callout note" id="xpays-s2s"><p><strong>Integratorji (server-to-server):</strong> Google Pay in Apple Pay <strong>še nista na voljo</strong> trgovcem, ki so na Payment Gateway povezani prek integratorja oziroma povezave server-to-server. Razvoj te možnosti poteka – ko bo na voljo, vas bomo obvestili.</p></div>
 
 <h2 id="s-3-6-1">4.4.1 Tipi integracije pri Google Pay in Apple Pay</h2>
 <h3>Uporaba preko Bankartove vnosne maske (HPP)</h3>
@@ -151,7 +152,7 @@
   "type": "visa",
   "cardHolder": "GooglePay",</pre>
 </div>
-<div class="callout note"><p><strong>OPOMBA:</strong> Ti načini plačila <strong>niso na voljo trgovcem, ki uporabljajo integratorje oziroma povezavo server-to-server</strong>. So pa lahko dostopni za zgoraj opisane transakcije s <a data-to="3-5" data-anchor="s-3-5-3" href="card/sl/3-5/">Shranjevanje kartice</a>, če so vključeni ustrezni indikatorji, kot je navedeno zgoraj.</p></div>
+<div class="callout note"><p><strong>OPOMBA:</strong> Google Pay in Apple Pay <strong>trenutno še nista na voljo v povezavi server-to-server prek integratorjev</strong>. Razvoj te možnosti poteka – ko bo na voljo, vas bomo obvestili. Ti načini plačila so pa lahko dostopni za zgoraj opisane transakcije s <a data-to="3-5" data-anchor="s-3-5-3" href="card/sl/3-5/">Shranjevanje kartice</a>, če so vključeni ustrezni indikatorji, kot je navedeno zgoraj.</p></div>
 <h3>Iskanje transakcij na Payment Gatewayu</h3>
 <p>V grafičnem vmesniku lahko trgovec preveri vse izvedene Google ali Apple Pay transakcije, v zavihku <strong>Transactions/List</strong>, s klikom na filter <strong>»CC token type«</strong> in izbere željeno plačilno metodo:</p>
 <figure><img src="img/card-sl/p25-4.png" alt="Filter CC Token Type z možnostmi Apple Pay, Google Pay in ClickToPay" loading="lazy"><figcaption>Slika 24: Filter za iskanje transakcij opravljenih s to plačilno metodo</figcaption></figure>
@@ -218,7 +219,7 @@
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
-<script src="assets/vodnik.js?v=3"></script>
+<script src="assets/vodnik.js?v=10"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

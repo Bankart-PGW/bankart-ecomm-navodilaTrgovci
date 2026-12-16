@@ -40,3 +40,8 @@
 .content .vd-code .cs{display:block!important;max-width:100%}
 .vd-code pre{max-width:100%;overflow:auto}
 @media print{.vd-code>summary{display:none}}
+.vd-bank{align-items:center}
+.vd-bank input{margin:0}
+.vd-logos{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:14px!important;margin:6px 0 4px!important}
+.vd-logos img.flik-logo{width:28px;height:28px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.brand.discover{content:url(brands/discover-white.png)}}

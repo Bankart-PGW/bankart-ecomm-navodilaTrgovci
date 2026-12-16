@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/vodnik.css?v=3">
+<link rel="stylesheet" href="assets/vodnik.css?v=10">
 </head>
 <body>
 <header class="hdr">
@@ -77,6 +77,8 @@
     <article class="content" id="content"><!--logo--><div class="brandrow"><img class="brand googlepay" src="assets/brands/googlepay.png" alt="Google Pay" style="height:40px"><img class="brand applepay" src="assets/brands/applepay.png" alt="Apple Pay" style="height:40px"><img class="brand clicktopay" src="assets/brands/clicktopay.png" alt="Click to Pay" style="height:30px"></div><!--/logo--><p>The Bankart Payment Gateway enables the use of modern payment methods such as <strong>Google Pay</strong>, <strong>Apple Pay</strong>, and <strong>Click to Pay</strong>.</p>
 <figure class="flowfig"><img src="img/card-en/xpay-flow.webp" alt="Online transaction flow with Google Pay, Apple Pay and Click to Pay: customer, merchant, Payment Gateway, card selection in the wallet, card scheme and customer's bank, in phases 1–5" loading="lazy"><figcaption>Figure 15: Online transaction flow with Google Pay, Apple Pay and Click to Pay</figcaption></figure>
 <p>To enable these payment methods, the <strong>merchant must support the classic transaction type</strong> (<em>debit</em> or <em>pre-authorization</em>), since this is the only way the HPP can be displayed, where the customer selects the desired payment method by clicking the corresponding button.</p><p>This requires <strong>no additional work on the merchant's side</strong>, such as obtaining additional data for the integration (which is otherwise only required for the second integration type). For the last of the three integration types, <strong>additional iFrame code</strong> must also be included. In this case, an <strong>additional meeting</strong> will be organised for the merchant with the Bankart team and the bank.</p>
+
+<div class="callout note" id="xpays-s2s"><p><strong>Integrators (server-to-server):</strong> Google Pay and Apple Pay are <strong>not yet available</strong> to merchants connected to the Payment Gateway via an integrator or a server-to-server connection. This option is being developed – we will let you know when it becomes available.</p></div>
 
 <h2 id="s-3-6-1">4.4.1 Types of integration for Google Pay and Apple Pay</h2>
 <h3>Use via the Bankart entry mask (HPP)</h3>
@@ -142,7 +144,7 @@
   "type": "visa",
   "cardHolder": "GooglePay",</pre>
 </div>
-<div class="callout note"><p><strong>Note:</strong> These payment methods are <strong>not available to merchants who use integrators or a server-to-server connection</strong>. However, they may be accessible for the transaction types described above with <a data-to="3-5" data-anchor="s-3-5-3" href="card/en/3-5/">Storing the card</a>, if the appropriate indicators are included, as specified above.</p></div>
+<div class="callout note"><p><strong>Note:</strong> Google Pay and Apple Pay are <strong>not yet available in a server-to-server connection via integrators</strong>. This option is being developed – we will let you know when it becomes available. However, they may be accessible for the transaction types described above with <a data-to="3-5" data-anchor="s-3-5-3" href="card/en/3-5/">Storing the card</a>, if the appropriate indicators are included, as specified above.</p></div>
 <h3>Searching for transactions on the Payment Gateway</h3>
 <p>In the graphical interface, the merchant can review all executed Google or Apple Pay transactions on the <strong>Transactions/List</strong> tab, by clicking the <strong>"CC token type"</strong> filter and selecting the desired payment method:</p>
 <figure><img src="img/card-en/p25-4.png" alt="CC Token Type filter with the options Apple Pay, Google Pay and ClickToPay" loading="lazy"><figcaption>Figure 24: Filter for searching transactions carried out with this payment method</figcaption></figure>
@@ -206,7 +208,7 @@
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
-<script src="assets/vodnik.js?v=3"></script>
+<script src="assets/vodnik.js?v=10"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

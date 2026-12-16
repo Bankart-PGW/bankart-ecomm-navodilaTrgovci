@@ -2,3 +2,21 @@
 <p>Pay by Link je storitev, ki je ponujena v sklopu Bankartovega Payment Gatewaya in omogoča <strong>proženje spletnih plačil preko povezave za izvedbo plačila</strong>.</p>
 <p>Povezavo za izvedbo plačila <strong>trgovec kreira v uporabniškem vmesniku</strong> in jo kupcu pošlje preko komunikacijskega kanala s katerim poteka komunikacija med trgovec in kupcem (elektronsko sporočilo, SMS sporočilo, spletni pogovor ali družbena omrežja).</p>
 <div class="callout note"><p><strong>Nasvet:</strong> V trenutni fazi je ustvarjeno povezavo potrebno <strong>ročno kopirati</strong> (s klikom na gumb) in jo prilepiti v izbran kanal komunikacije. Avtomatsko pošiljanje povezave in informacij o transakciji preko elektronske pošte je <strong>še v razvoju</strong>.</p></div>
+
+<h3 id="pbl-nacini">Načini uporabe in tipi transakcij</h3>
+<p>Pay by Link lahko uporabljate na dva načina:</p>
+<ul>
+  <li><strong>Samo Pay by Link</strong> – trgovec ima le terminal za Pay by Link, brez kartičnega terminala za spletno trgovino.</li>
+  <li><strong>Pay by Link poleg kartičnega terminala</strong> – trgovec ima kartični terminal za spletno trgovino in dodatno terminal za Pay by Link.</li>
+</ul>
+<p>Pri obeh načinih sta na plačilni strani Pay by Link lahko na voljo tudi <strong>Google Pay in Apple Pay</strong>, če ju imate v pogodbi z banko.</p>
+<p>Terminal za Pay by Link ima svoj nabor tipov transakcij. Ob vzpostavitvi se določi eden od spodnjih:</p>
+<div class="tbl"><table>
+<thead><tr><th>Tip transakcije Pay by Link</th><th>Prva transakcija</th><th>Nadaljnje transakcije</th></tr></thead>
+<tbody>
+<tr><td>Debit</td><td>debit</td><td>–</td></tr>
+<tr><td>Debit in vračilo</td><td>debit</td><td>vračilo (refund), delno vračilo</td></tr>
+<tr><td>Predavtorizacija</td><td>predavtorizacija</td><td>zajem (capture), delni zajem</td></tr>
+<tr><td>Predavtorizacija in vračilo</td><td>predavtorizacija</td><td>zajem (capture), delni zajem, vračilo (refund), delno vračilo</td></tr>
+</tbody></table></div>
+<p>Ostali tipi transakcij (shranjevanje kartice, ponavljajoča plačila, MIT, izplačila ipd.) pri Pay by Link niso na voljo.</p>

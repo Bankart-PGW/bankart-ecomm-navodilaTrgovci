@@ -25,10 +25,10 @@ const T = {
     s1: '1. Izberite banko', si: 'Banke v Sloveniji', ex: 'Banke izven Slovenije',
     s2: '2. Kaj imate v pogodbi z banko',
     warn: '<strong>Izberite samo storitve, ki so zapisane v vaši pogodbi z banko.</strong> Na voljo so le storitve, ki jih izbrana banka ponuja. Če niste prepričani, kaj vsebuje vaša pogodba, preverite pri banki',
-    gPay: 'Plačilni instrumenti', gTrx: 'Kartične transakcije, ki jih boste uporabljali', gFc: 'Flik Connect – dodatne možnosti',
+    gPay: 'Plačilni instrumenti', gTrx: 'Kartični terminal (kartice, Apple Pay, Google Pay) – transakcije, ki jih boste uporabljali', gFc: 'Flik Connect – dodatne možnosti',
     s3: '3. Vaša integracija', none: 'Izberite vsaj eno storitev, da vidite svojo integracijo.',
     share: 'Kopiraj povezavo do moje izbire', shared: 'Povezava je kopirana', print: 'Natisni / PDF', reset: 'Začni znova',
-    hSteps: 'Koraki do začetka', hCalls: 'API klici, ki jih potrebujete', hTest: 'Testiranje', hNotes: 'Pomembno za vas',
+    hSteps: 'Koraki do začetka', hCalls: 'API klici, ki jih potrebujete', hTest: 'Testiranje', hProd: 'Prehod v produkcijo', hNotes: 'Pomembno za vas',
     callsLead: 'Za vsak klic so navedeni pot, namen in primer kode. Vsi primeri imajo zavihek »Endpoint« s produkcijsko in testno potjo.',
     showCode: 'Prikaži primer kode', noSample: 'Pot je enaka kot pri ostalih klicih, telo zahteve pa vsebuje referenco na prvotno transakcijo – podrobnosti v poglavju',
     more: 'Več v poglavju', bankC: 'Kontakt banke', chosen: 'Izbrali ste',
@@ -84,10 +84,10 @@ const T = {
     s1: '1. Choose your bank', si: 'Banks in Slovenia', ex: 'Banks outside Slovenia',
     s2: '2. What is in your contract with the bank',
     warn: '<strong>Select only the services written in your contract with the bank.</strong> Only services offered by the selected bank are available. If you are not sure what your contract includes, check with your bank',
-    gPay: 'Payment instruments', gTrx: 'Card transactions you will use', gFc: 'Flik Connect – additional options',
+    gPay: 'Payment instruments', gTrx: 'Card terminal (cards, Apple Pay, Google Pay) – transactions you will use', gFc: 'Flik Connect – additional options',
     s3: '3. Your integration', none: 'Select at least one service to see your integration.',
     share: 'Copy a link to my selection', shared: 'Link copied', print: 'Print / PDF', reset: 'Start over',
-    hSteps: 'Steps to get started', hCalls: 'API calls you need', hTest: 'Testing', hNotes: 'Important for you',
+    hSteps: 'Steps to get started', hCalls: 'API calls you need', hTest: 'Testing', hProd: 'Going live', hNotes: 'Important for you',
     callsLead: 'Each call lists its endpoint, purpose and a code example. All examples have an »Endpoint« tab with the production and test path.',
     showCode: 'Show code example', noSample: 'The endpoint follows the same pattern as the other calls, and the request body references the original transaction – details in chapter',
     more: 'More in chapter', bankC: 'Bank contact', chosen: 'You selected',
@@ -139,6 +139,62 @@ const T = {
   }
 };
 
+/* ---------- Apple/Google Pay display, Pay by Link mode and transaction type ---------- */
+Object.assign(T.sl.o, { pbl: 'Pay by Link' });
+Object.assign(T.sl.od, { pbl: 'Kupcu pošljete povezavo za plačilo (prek portala ali API klica).' });
+Object.assign(T.en.o, { pbl: 'Pay by Link' });
+Object.assign(T.en.od, { pbl: 'You send the customer a payment link (via the portal or an API call).' });
+Object.assign(T.sl, {
+  gX: 'Apple Pay in Google Pay – kako ju boste ponudili',
+  x: { xb: ['Gumba na kartičnem terminalu', 'Gumba Apple Pay in Google Pay sta na Bankartovi plačilni strani (HPP) skupaj s kartičnim plačilom.'],
+       xs: ['Ločen terminal za vsako plačilno metodo', 'Apple Pay in Google Pay imata vsak svoj terminal in ju na blagajni prikažete kot ločena načina plačila.'] },
+  gP: 'Pay by Link – način uporabe',
+  p: { only: ['Samo Pay by Link', 'Imate le terminal za Pay by Link, brez kartičnega terminala za spletno trgovino.'],
+       plus: ['Pay by Link poleg kartičnega terminala', 'Imate kartični terminal za spletno trgovino in dodatno terminal za Pay by Link.'] },
+  gT: 'Terminal Pay by Link – tip transakcij (ločen šifrant, kot je dogovorjeno z banko)',
+  pt: { 1: ['Debit', 'Takojšnja bremenitev.'], 2: ['Debit in vračilo', 'Debit; kasneje vračilo ali delno vračilo.'],
+        9: ['Predavtorizacija', 'Rezervacija zneska; kasneje zajem ali delni zajem.'], 4: ['Predavtorizacija in vračilo', 'Rezervacija; kasneje zajem, delni zajem, vračilo ali delno vračilo.'] },
+  cx: {
+    pbl: ['Pay by Link – debit (API)', 'DEBIT klic s poljem <code>payByLink</code>; povezavo lahko ustvarite tudi v portalu brez razvoja.'],
+    pblPre: ['Pay by Link – predavtorizacija (API)', 'Enak klic kot pri debitu (polje <code>payByLink</code>), le na poti <code>preauthorize</code>; povezavo lahko ustvarite tudi v portalu.'],
+    capP: ['Zajem (CAPTURE)', 'Bremenitev rezerviranega zneska – celotnega ali delnega.']
+  },
+  nx: {
+    xb: 'Apple Pay in Google Pay se prikažeta kot gumba na Bankartovi plačilni strani (HPP) kartičnega terminala. Registracijo in certifikate uredita banka in Bankart; vi na blagajni prikažete možnost »Kartično plačilo / Google Pay / Apple Pay« in prilagodite statusne strani.',
+    xs: 'Za vsako plačilno metodo (Apple Pay, Google Pay) potrebujete <b>ločen terminal</b> z lastnimi podatki za povezavo (API Key, Shared Secret …). Na blagajni ju prikažete kot ločena načina plačila; za prilagojeno plačilno stran pišite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>.',
+    s2s: 'Google Pay in Apple Pay <b>še nista na voljo v povezavi server-to-server prek integratorjev</b>. Razvoj te možnosti poteka – ko bo na voljo, vas bomo obvestili.',
+    xpbl: 'Apple Pay in Google Pay sta na voljo tudi na plačilni strani Pay by Link.',
+    only: 'Pri načinu »Samo Pay by Link« so na voljo samo tipi transakcij Pay by Link (spodaj); shranjevanje kartice, MIT in ponavljajoča plačila niso na voljo.',
+    pt: 'Tip transakcij Pay by Link je omejen na dogovorjenega z banko; ostali tipi (shranjevanje kartice, ponavljajoča plačila, MIT …) pri Pay by Link niso na voljo.',
+    portal: 'Pay by Link lahko uporabljate tudi samo prek portala – brez razvoja.'
+  }
+});
+Object.assign(T.en, {
+  gX: 'Apple Pay and Google Pay – how you will offer them',
+  x: { xb: ['Buttons on the card terminal', 'The Apple Pay and Google Pay buttons are on Bankart’s payment page (HPP) together with card payment.'],
+       xs: ['A separate terminal for each payment method', 'Apple Pay and Google Pay each have their own terminal and are shown at checkout as separate payment options.'] },
+  gP: 'Pay by Link – way of use',
+  p: { only: ['Pay by Link only', 'You only have a Pay by Link terminal, without a card terminal for the web store.'],
+       plus: ['Pay by Link alongside the card terminal', 'You have a card terminal for the web store and an additional Pay by Link terminal.'] },
+  gT: 'Pay by Link terminal – transaction type (separate set, as agreed with the bank)',
+  pt: { 1: ['Debit', 'Immediate charge.'], 2: ['Debit and refund', 'Debit; later a refund or partial refund.'],
+        9: ['Pre-authorization', 'Amount reserved; later a capture or partial capture.'], 4: ['Pre-authorization and refund', 'Reservation; later a capture, partial capture, refund or partial refund.'] },
+  cx: {
+    pbl: ['Pay by Link – debit (API)', 'DEBIT call with the <code>payByLink</code> field; links can also be created in the portal without development.'],
+    pblPre: ['Pay by Link – pre-authorization (API)', 'The same call as for debit (<code>payByLink</code> field), on the <code>preauthorize</code> path; links can also be created in the portal.'],
+    capP: ['Capture (CAPTURE)', 'Charges the reserved amount – in full or in part.']
+  },
+  nx: {
+    xb: 'Apple Pay and Google Pay are shown as buttons on Bankart’s payment page (HPP) of the card terminal. Registration and certificates are handled by the bank and Bankart; at checkout you show the option »Card payment / Google Pay / Apple Pay« and adapt your status pages.',
+    xs: 'Each payment method (Apple Pay, Google Pay) needs a <b>separate terminal</b> with its own connection data (API Key, Shared Secret …). Show them at checkout as separate payment options; for the customised payment page write to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>.',
+    s2s: 'Google Pay and Apple Pay are <b>not yet available in a server-to-server connection via integrators</b>. This option is being developed – we will let you know when it becomes available.',
+    xpbl: 'Apple Pay and Google Pay are also available on the Pay by Link payment page.',
+    only: 'With »Pay by Link only«, only the Pay by Link transaction types (below) are available; card storage, MIT and recurring payments are not.',
+    pt: 'The Pay by Link transaction type is limited to the one agreed with the bank; other types (card storage, recurring payments, MIT …) are not available with Pay by Link.',
+    portal: 'Pay by Link can also be used via the portal only – no development needed.'
+  }
+});
+
 /* ---------- add the page to every document (right after »Hiter začetek«) ---------- */
 Object.keys(DOCS).forEach(k => {
   const m = /^(card|flikc|flik)-(sl|en)$/.exec(k); if (!m) return;
@@ -151,18 +207,22 @@ Object.keys(DOCS).forEach(k => {
 
 /* ---------- selection state (localStorage + shareable ?v=bank~offers~features) ---------- */
 const CARD = ['mv', 'dd', 'dina'];
-const FEAT = ['debit', 'pre', 'refund', 'cof', 'mit', 'rec', 'pbl'];
+const FEAT = ['debit', 'pre', 'refund', 'cof', 'mit', 'rec'];
 const FCF = ['fcref', 'fcexp'];
-let sel = { b: '', o: [], f: ['debit'] };
+const DEF = () => ({ b: '', o: [], f: ['debit'], x: 'xb', p: 'plus', t: '1' });
+let sel = DEF();
 function load(){
   const q = new URLSearchParams(location.search).get('v');
   const raw = q || (() => { try { return localStorage.getItem(LS); } catch(e) { return null; } })();
   if (!raw) return;
-  const [b, o, f] = raw.split('~');
-  sel = { b: b || '', o: (o || '').split('.').filter(Boolean), f: (f || '').split('.').filter(Boolean) };
+  const [b, o, f, m] = raw.split('~');
+  const [x, p, t] = (m || '').split('.');
+  sel = Object.assign(DEF(), { b: b || '', o: (o || '').split('.').filter(Boolean), f: (f || '').split('.').filter(Boolean) });
+  if (['xb', 'xs'].includes(x)) sel.x = x; if (['only', 'plus'].includes(p)) sel.p = p; if (['1', '2', '9', '4'].includes(t)) sel.t = t;
+  const j = sel.f.indexOf('pbl'); if (j >= 0) { sel.f.splice(j, 1); if (!sel.o.includes('pbl')) sel.o.push('pbl'); } // older links
 }
 function save(){ try { localStorage.setItem(LS, code()); } catch(e) {} }
-const code = () => [sel.b, sel.o.join('.'), sel.f.join('.')].join('~');
+const code = () => [sel.b, sel.o.join('.'), sel.f.join('.'), [sel.x, sel.p, sel.t].join('.')].join('~');
 load();
 
 /* ---------- helpers ---------- */
@@ -170,14 +230,18 @@ const bank = () => VB.find(b => b.k === sel.b);
 const isNlb = b => /\bNLB\b/.test(b.n);
 function offers(b){ // what the bank offers (table on the home page) + instalments at NLB banks
   if (!b) return [];
-  const o = [...b.o]; if (isNlb(b) && o.some(x => CARD.includes(x))) o.splice(o.indexOf('xpay') >= 0 ? o.indexOf('xpay') + 1 : o.length, 0, 'inst');
+  const o = [...b.o], cards = o.some(x => CARD.includes(x));
+  if (isNlb(b) && cards) o.splice(o.indexOf('xpay') >= 0 ? o.indexOf('xpay') + 1 : o.length, 0, 'inst');
+  if (cards) o.splice(o.findIndex(x => !CARD.includes(x) && !['xpay', 'inst'].includes(x)) >= 0 ? o.findIndex(x => !CARD.includes(x) && !['xpay', 'inst'].includes(x)) : o.length, 0, 'pbl');
   return o;
 }
 function clean(){ // keep only what is still possible
   const av = offers(bank()); sel.o = sel.o.filter(x => av.includes(x));
 }  // feature choices are kept; they only show (and count) when cards / Flik Connect are selected
-const has = x => sel.o.includes(x) || (sel.f.includes(x) && (FEAT.includes(x) ? hasCard() : sel.o.includes('fc')));
-const hasCard = () => sel.o.some(x => CARD.includes(x) || x === 'xpay' || x === 'inst');
+const has = x => sel.o.includes(x) || (sel.f.includes(x) && (FEAT.includes(x) ? cardTerm() : sel.o.includes('fc')));
+const hasCard = () => sel.o.some(x => CARD.includes(x) || x === 'xpay' || x === 'inst' || x === 'pbl');   // card documentation applies
+const pblOnly = () => sel.o.includes('pbl') && sel.p === 'only';
+const cardTerm = () => sel.o.some(x => CARD.includes(x) || x === 'xpay' || x === 'inst');  // card terminal (cards, Apple/Google Pay, instalments) – its own transaction set
 function meta(doc, L, id){
   const d = DOCS[doc + '-' + L]; let r = null;
   (d?.meta?.chapters || []).forEach(ch => ch.pages.forEach(p => { if (p.id === id) r = p; }));
@@ -198,19 +262,29 @@ function sample(doc, L, page, titles){ // copy a code example from the instructi
   return el ? el.outerHTML : '';
 }
 
+/* ---------- logos ---------- */
+// same logo files and proportions as the brand row on the home page (dark-mode variants come from app.css)
+const LOGO = { mv: [['mastercard', 'Mastercard', 27], ['visa', 'Visa', 16]], dd: [['diners', 'Diners Club International', 21], ['discover', 'Discover', 15]], dina: [['dinacard', 'DinaCard', 29]], xpay: [['applepay', 'Apple Pay', 24], ['googlepay', 'Google Pay', 24]] };
+function logos(k){
+  if (k === 'p2em' || k === 'fc') return '<span class="vd-logos brandrow"><img class="flik-logo" src="assets/flik-logo.png" alt="Flik" width="28" height="28"></span>';
+  const l = LOGO[k]; if (!l) return '';
+  return `<span class="vd-logos brandrow">${l.map(([f, alt, ht]) => `<img class="brand ${f}" src="assets/brands/${f}.png" alt="${esc(alt)}" height="${ht}" style="height:${ht}px">`).join('')}</span>`;
+}
+const bankLogo = b => b.u ? `<img class="bk-logo" src="${esc(b.u)}" alt="" width="96" height="34" loading="lazy" referrerpolicy="no-referrer" data-ini="${esc(b.i)}">` : `<span class="bk-logo bk-ini" aria-hidden="true">${esc(b.i)}</span>`;
+
 /* ---------- rendering ---------- */
 function build(root){
   const BK = window.BK; if (!BK) return;
   const L = BK.state.lang, t = T[L];
   clean(); save();
   const b = bank();
-  const chk = (key, label, desc, on) => `<label class="vd-opt${on ? ' on' : ''}"><input type="checkbox" data-k="${key}"${on ? ' checked' : ''}><span><b>${esc(label)}</b>${desc ? `<small>${esc(desc)}</small>` : ''}</span></label>`;
+  const chk = (key, label, desc, on) => `<label class="vd-opt${on ? ' on' : ''}"><input type="checkbox" data-k="${key}"${on ? ' checked' : ''}><span><b>${esc(label)}</b>${logos(key)}${desc ? `<small>${esc(desc)}</small>` : ''}</span></label>`;
   let h = `<p class="vd-lead">${esc(t.lead)}</p>`;
 
   // 1 – bank
   h += `<h2 id="vd-banka">${esc(t.s1)}</h2><div class="vd-banks">` + ['si', 'ex'].map(r =>
     `<fieldset><legend>${esc(t[r])}</legend><div class="vd-bl">${VB.filter(x => x.r === r).map(x =>
-      `<label class="vd-bank${x.k === sel.b ? ' on' : ''}"><input type="radio" name="vd-b" value="${esc(x.k)}"${x.k === sel.b ? ' checked' : ''}><span>${esc(x.n)}</span></label>`).join('')}</div></fieldset>`).join('') + `</div>`;
+      `<label class="vd-bank${x.k === sel.b ? ' on' : ''}"><input type="radio" name="vd-b" value="${esc(x.k)}"${x.k === sel.b ? ' checked' : ''}>${bankLogo(x)}<span>${esc(x.n)}</span></label>`).join('')}</div></fieldset>`).join('') + `</div>`;
 
   if (b) {
     // 2 – contract
@@ -218,7 +292,13 @@ function build(root){
     h += `<h2 id="vd-pogodba">${esc(t.s2)}</h2>`;
     h += `<div class="callout warn"><p>${t.warn}${b.m ? `: <a href="mailto:${esc(b.m)}">${esc(b.m)}</a>` : ''}.</p>${b.note ? `<p>${esc(b.note)}</p>` : ''}</div>`;
     h += `<fieldset class="vd-grp"><legend>${esc(t.gPay)}</legend>${av.map(x => chk(x, t.o[x], t.od[x], sel.o.includes(x))).join('')}</fieldset>`;
-    if (hasCard()) h += `<fieldset class="vd-grp"><legend>${esc(t.gTrx)}</legend>${FEAT.map(x => chk(x, t.f[x], t.fd[x], sel.f.includes(x))).join('')}</fieldset>`;
+    const rad = (name, val, cur, [label, desc]) => `<label class="vd-opt${val === cur ? ' on' : ''}"><input type="radio" name="${name}" value="${val}"${val === cur ? ' checked' : ''}><span><b>${esc(label)}</b><small>${esc(desc)}</small></span></label>`;
+    if (sel.o.includes('xpay') && cardTerm()) h += `<fieldset class="vd-grp vd-sub"><legend>${esc(t.gX)}</legend>${['xb', 'xs'].map(v => rad('vd-x', v, sel.x, t.x[v])).join('')}</fieldset>`;
+    if (cardTerm()) h += `<fieldset class="vd-grp"><legend>${esc(t.gTrx)}</legend>${FEAT.map(x => chk(x, t.f[x], t.fd[x], sel.f.includes(x))).join('')}</fieldset>`;
+    if (sel.o.includes('pbl')) {
+      h += `<fieldset class="vd-grp vd-sub"><legend>${esc(t.gP)}</legend>${['plus', 'only'].map(v => rad('vd-p', v, sel.p, t.p[v])).join('')}</fieldset>`;
+      h += `<fieldset class="vd-grp vd-sub"><legend>${esc(t.gT)}</legend>${['1', '2', '9', '4'].map(v => rad('vd-t', v, sel.t, t.pt[v])).join('')}</fieldset>`;
+    }
     if (sel.o.includes('fc')) h += `<fieldset class="vd-grp"><legend>${esc(t.gFc)}</legend>${FCF.map(x => chk(x, t.f[x], t.fd[x], sel.f.includes(x))).join('')}</fieldset>`;
 
     // 3 – result
@@ -235,8 +315,8 @@ function build(root){
 }
 
 function result(L, t, b){
-  const card = hasCard(), p2em = sel.o.includes('p2em'), fc = sel.o.includes('fc');
-  let h = `<div class="vd-sum"><span class="vd-lbl">${esc(t.chosen)}:</span> <span class="vd-chip">${esc(b.n)}</span>${sel.o.map(x => `<span class="vd-chip">${esc(t.o[x])}</span>`).join('')}${sel.f.filter(has).map(x => `<span class="vd-chip soft">${esc(t.f[x])}</span>`).join('')}</div>`;
+  const card = hasCard(), term = cardTerm(), pbl = sel.o.includes('pbl'), p2em = sel.o.includes('p2em'), fc = sel.o.includes('fc');
+  let h = `<div class="vd-sum"><span class="vd-lbl">${esc(t.chosen)}:</span> <span class="vd-chip">${esc(b.n)}</span>${sel.o.map(x => `<span class="vd-chip">${esc(t.o[x])}</span>`).join('')}${sel.o.includes('xpay') && term ? `<span class="vd-chip soft">${esc(t.x[sel.x][0])}</span>` : ''}${pbl ? `<span class="vd-chip soft">${esc(t.p[sel.p][0])}</span><span class="vd-chip soft">PBL: ${esc(t.pt[sel.t][0])}</span>` : ''}${sel.f.filter(has).map(x => `<span class="vd-chip soft">${esc(t.f[x])}</span>`).join('')}</div>`;
   h += `<div class="vd-act"><button type="button" class="vd-btn" data-act="share">${esc(t.share)}</button><button type="button" class="vd-btn" data-act="print">${esc(t.print)}</button><button type="button" class="vd-btn ghost" data-act="reset">${esc(t.reset)}</button><span class="vd-msg" aria-live="polite"></span></div>`;
 
   // steps
@@ -254,8 +334,8 @@ function result(L, t, b){
 
   // calls
   const C = [];
-  const add = (k, ep, doc, page, titles) => C.push({ k, ep, doc, page, titles });
-  if (card) {
+  const add = (k, ep, doc, page, titles) => { if (!C.some(c => c.k === k)) C.push({ k, ep, doc, page, titles }); };
+  if (term) {
     if (has('debit') || !sel.f.some(x => FEAT.includes(x))) add('debit', 'POST ' + GW + 'debit', 'card', '3-2', ['Primer klica: debit', 'Example call: debit']);
     if (has('pre')) { add('pre', 'POST ' + GW + 'preauthorize', 'card', '3-5'); add('cap', 'POST ' + GW + 'capture', 'card', '3-5'); add('void', 'POST ' + GW + 'void', 'card', '3-5'); }
     if (has('refund')) add('refund', 'POST ' + GW + 'refund', 'card', '3-5');
@@ -263,7 +343,12 @@ function result(L, t, b){
     if (has('mit')) { add('mitI', 'POST ' + GW + 'debit', 'card', '3-5', ['MIT – INITIAL (prva) transakcija', 'MIT – INITIAL']); add('mitS', 'POST ' + GW + 'debit', 'card', '3-5', ['MIT – SUBSEQUENT (naslednja) transakcija', 'MIT – SUBSEQUENT']); }
     if (has('rec')) { add('recI', 'POST ' + GW + 'debit', 'card', '3-5', ['Recurring – INITIAL (prva) transakcija', 'Recurring – INITIAL']); add('recS', 'POST ' + GW + 'debit', 'card', '3-5', ['Recurring – SUBSEQUENT (naslednja) transakcija', 'Recurring – SUBSEQUENT']); }
     if (has('inst')) add('inst', 'POST ' + GW + 'debit', 'card', '3-7', ['Plačilo na obroke – število obrokov v userField1', 'Instalments – number of instalments in userField1']);
-    if (has('pbl')) add('pbl', 'POST ' + GW + 'debit', 'card', '7-1', ['Primer klica: Pay by Link', 'Example call: Pay by Link']);
+  }
+  if (pbl) {
+    const PT = ['Primer klica: Pay by Link', 'Example call: Pay by Link'];
+    if (sel.t === '1' || sel.t === '2') add('pbl', 'POST ' + GW + 'debit', 'card', '7-1', PT);
+    else { add('pblPre', 'POST ' + GW + 'preauthorize', 'card', '7-1', PT); add(C.some(c => c.k === 'cap') ? 'cap' : 'capP', 'POST ' + GW + 'capture', 'card', '3-5'); }
+    if (sel.t === '2' || sel.t === '4') add('refund', 'POST ' + GW + 'refund', 'card', '3-5');
   }
   if (p2em) add('flik', 'POST ' + GW + 'debit', 'flik', 'api-calls', ['Primer klica: debit (Flik)', 'Example call: debit (Flik)']);
   if (fc) {
@@ -274,7 +359,7 @@ function result(L, t, b){
   }
   h += `<h3 id="vd-klici">${esc(t.hCalls)}</h3><p>${esc(t.callsLead)}</p>`;
   h += C.map(c => {
-    const [name, why] = t.c[c.k];
+    const [name, why] = t.cx[c.k] || t.c[c.k];
     const s = c.titles ? sample(c.doc, L, c.page, c.titles) : '';
     return `<div class="vd-call"><div class="vd-call-h"><b>${esc(name)}</b><code>${esc(c.ep)}</code></div><p>${why} <span class="vd-ln">${s ? esc(t.more) : esc(t.noSample)} ${link(c.doc, L, c.page)}.</span></p>${s ? `<details class="vd-code"><summary>${esc(t.showCode)}</summary>${s}</details>` : ''}</div>`;
   }).join('');
@@ -286,13 +371,27 @@ function result(L, t, b){
   if (fc) te.push(links(L, [['flikc', '8-1'], ['flikc', '8-2'], ['flikc', 'test-scenarios']]));
   h += `<h3 id="vd-test">${esc(t.hTest)}</h3><ul class="vd-list">${te.map(x => `<li>${x}</li>`).join('')}</ul>`;
 
+  // going live
+  const pr = [];
+  if (card) pr.push(links(L, [['card', '4-6']]));
+  if (p2em) pr.push(links(L, [['flik', 'production']]));
+  if (fc) pr.push(links(L, [['flikc', 'production']]));
+  if (pr.some(Boolean)) h += `<h3 id="vd-prod">${esc(t.hProd)}</h3><ul class="vd-list">${pr.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
+
   // notes
   const no = [];
-  if (has('xpay')) no.push(`${t.n.xpay} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-6')}.</span>`);
+  if (has('xpay')) {
+    if (term) no.push(`${t.nx[sel.x]} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-6')}.</span>`);
+    if (pbl) no.push(t.nx.xpbl);
+    no.push(t.nx.s2s);
+  }
   if (has('inst')) no.push(`${t.n.inst} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-7')}.</span>`);
   if (has('cof') || has('mit') || has('rec')) no.push(`${t.n.cof} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-5')}.</span>`);
   if (has('pre')) no.push(t.n.pre);
-  if (has('pbl')) no.push(`${t.n.pbl} <span class="vd-ln">${esc(t.more)} ${link('card', L, '6-1')}.</span>`);
+  if (pbl) {
+    no.push(`${t.nx.pt} <span class="vd-ln">${esc(t.more)} ${link('card', L, '6-1')}.</span>`);
+    no.push(`${t.nx.portal} <span class="vd-ln">${esc(t.more)} ${links(L, [['card', '6-4'], ['card', '7-1']])}.</span>`);
+  }
   if (fc) no.push(t.n.fc);
   if (p2em && fc) no.push(t.n.both);
   if (no.length) h += `<h3 id="vd-opombe">${esc(t.hNotes)}</h3><ul class="vd-list">${no.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -303,12 +402,15 @@ function result(L, t, b){
 document.addEventListener('change', e => {
   const root = e.target.closest?.('#vd-root'); if (!root) return;
   const i = e.target;
-  if (i.name === 'vd-b') { sel.b = i.value; sel.o = []; sel.f = ['debit']; }
+  if (i.name === 'vd-b') { sel = Object.assign(DEF(), { b: i.value }); }
+  else if (i.name === 'vd-x') sel.x = i.value;
+  else if (i.name === 'vd-p') sel.p = i.value;
+  else if (i.name === 'vd-t') sel.t = i.value;
   else if (i.dataset.k) {
     const k = i.dataset.k, arr = FEAT.includes(k) || FCF.includes(k) ? sel.f : sel.o;
     const j = arr.indexOf(k); if (i.checked && j < 0) arr.push(k); if (!i.checked && j >= 0) arr.splice(j, 1);
   } else return;
-  const focus = i.name === 'vd-b' ? `input[name="vd-b"][value="${i.value}"]` : `input[data-k="${i.dataset.k}"]`;
+  const focus = i.name ? `input[name="${i.name}"][value="${i.value}"]` : `input[data-k="${i.dataset.k}"]`;
   build(root);
   root.querySelector(focus)?.focus({ preventScroll: true });
 });
@@ -316,7 +418,7 @@ document.addEventListener('click', e => {
   const btn = e.target.closest?.('#vd-root [data-act]'); if (!btn) return;
   const root = btn.closest('#vd-root'), t = T[window.BK.state.lang], msg = root.querySelector('.vd-msg');
   if (btn.dataset.act === 'print') window.print();
-  if (btn.dataset.act === 'reset') { sel = { b: '', o: [], f: ['debit'] }; build(root); root.scrollIntoView(); }
+  if (btn.dataset.act === 'reset') { sel = DEF(); build(root); root.scrollIntoView(); }
   if (btn.dataset.act === 'share') {
     const url = location.origin + location.pathname + '?v=' + encodeURIComponent(code()) + location.hash;
     const ok = () => { if (msg) msg.textContent = t.shared; };
