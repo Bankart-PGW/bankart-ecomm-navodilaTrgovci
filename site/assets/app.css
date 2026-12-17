@@ -928,7 +928,7 @@ body.nav-open .ba-fab{display:none}
 .ab-docs{margin:0;color:var(--mute)}.ab-docs a{color:var(--link)}
 /* Vtičniki in vzorčna koda */
 .content .plugins{border:1px solid var(--note-line);background:var(--note-bg);border-radius:12px;padding:14px 18px;margin:0 0 18px}
-.content .plugins table{margin:8px 0 4px;background:#fff}
+.content .plugins table{margin:8px 0 4px;background:var(--panel)}
 .content .plg-dl{margin:12px 0 6px}
 .content a.plg-btn{display:inline-block;background:#0b2545;color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:8px}
 .content a.plg-btn:hover{background:#163a66}

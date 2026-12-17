@@ -23,6 +23,77 @@
   </li>
 </ul>
 
+<h3 id="s-3-5-1-primeri">Primeri klicev</h3>
+<p>Pri klicih <code>capture</code>, <code>void</code> in <code>refund</code> v polju <code>referenceUuid</code> pošljete UUID prvotne transakcije (predavtorizacije oziroma nakupa ali zajema). Klic <code>preauthorize</code> ima enako telo kot <code>debit</code>.</p>
+<div class="code-sample" data-title="PREAUTHORIZE – predavtorizacija">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/preauthorize</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "pre-0001",
+  "amount": "49.90",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "Naročilo 1001",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl"
+}</pre>
+</div>
+<p><code>CAPTURE</code>: znesek je lahko enak ali manjši od predavtoriziranega (delni zajem).</p>
+<div class="code-sample" data-title="CAPTURE – zajem">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/capture
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/capture</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "cap-0001",
+  "referenceUuid": "a4189ed3a0ea2546826a",
+  "amount": "49.90",
+  "currency": "EUR",
+  "callbackUrl": "https://primer.si/finalize/postback"
+}</pre>
+</div>
+<p><code>VOID</code>: sprosti rezervacijo ali preostanek po delnem zajemu.</p>
+<div class="code-sample" data-title="VOID – preklic">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/void
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/void</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "void-0001",
+  "referenceUuid": "a4189ed3a0ea2546826a",
+  "callbackUrl": "https://primer.si/finalize/postback"
+}</pre>
+</div>
+<p><code>REFUND</code>: <code>referenceUuid</code> je UUID nakupa (debit) ali zajema (capture); znesek ne sme presegati prvotnega (delno vračilo je mogoče).</p>
+<div class="code-sample" data-title="REFUND – vračilo">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/refund
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/refund</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "ref-0001",
+  "referenceUuid": "b7d24e91c3f05a68d211",
+  "amount": "9.99",
+  "currency": "EUR",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "Vračilo za naročilo 1001"
+}</pre>
+</div>
+
 <h2 id="s-3-5-2">4.3.2 Tipi podprtih transakcij z možnostjo hranjenja kartice</h2>
 <p>Ti tipi transakcij trgovcem omogočajo, da ponovno uporabijo podatke o kartici za prihodnje transakcije (tako imenovani COF oz. Card on File), ne da bi od imetnika kartice zahtevali, da ponovno vnese številko kartice in datum poteka veljavnosti. Prva transakcija (s katero se kartica shrani) se <strong>obvezno začne s strani imetnika kartice</strong>, pri čemer imetnik kartice ob vpisu podatkov izvede <strong>močno avtentikacijo</strong>.</p>
 <div class="callout warn"><p><strong>Pozor:</strong> Trgovec mora z banko <strong>najprej podpisati pogodbo</strong>, s katero mu banka sploh omogoča možnost izvedbe transakcij s shranjeno kartico. <strong>Šele ko je urejen pravno formalni del</strong>, trgovec lahko označuje, testira ter ponuja transakcije s shranjeno kartico.</p></div>

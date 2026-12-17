@@ -199,6 +199,26 @@ Object.assign(T.en, {
   }
 });
 
+/* ---------- more Flik calls ---------- */
+Object.assign(T.sl.cx, {
+  flikCb: ['Flik – rezultat plačila (callback)', 'Bankart vam rezultat plačila pošlje na <code>callbackUrl</code>; prejem potrdite z odgovorom »OK«.'],
+  flikRefS: ['Flik – strukturirana referenca plačila (neobvezno)', 'Debit klic s strukturirano referenco (npr. SI00) v <code>extraData</code>.'],
+  flikRefU: ['Flik – nestrukturirana referenca plačila (neobvezno)', 'Debit klic s prostim besedilom reference v <code>extraData</code>.'],
+  fcCb: ['Flik Connect – rezultat plačila (callback)', 'Rezultat zahtevka za plačilo prejmete na svoj callback naslov.'],
+  consI: ['Flik Express – vzpostavitev soglasja', 'Kupec potrdi soglasje za nadaljnja plačila brez potrjevanja.'],
+  consPay: ['Flik Express – plačilo na podlagi soglasja', 'Zahtevek za plačilo z ID-jem soglasja; kupcu plačila ni treba potrditi.'],
+  consCan: ['Flik Express – ukinitev soglasja', 'Prekliče obstoječe soglasje.']
+});
+Object.assign(T.en.cx, {
+  flikCb: ['Flik – payment result (callback)', 'Bankart sends the payment result to your <code>callbackUrl</code>; acknowledge it with »OK«.'],
+  flikRefS: ['Flik – structured payment reference (optional)', 'Debit call with a structured reference (e.g. SI00) in <code>extraData</code>.'],
+  flikRefU: ['Flik – unstructured payment reference (optional)', 'Debit call with free-text reference in <code>extraData</code>.'],
+  fcCb: ['Flik Connect – payment result (callback)', 'You receive the result of the request to pay at your callback address.'],
+  consI: ['Flik Express – establishing a consent', 'The customer confirms a consent for later payments without confirmation.'],
+  consPay: ['Flik Express – payment based on a consent', 'A request to pay with the consent ID; the customer does not need to confirm it.'],
+  consCan: ['Flik Express – cancelling a consent', 'Cancels an existing consent.']
+});
+
 /* ---------- add the page to every document (right after »Hiter začetek«) ---------- */
 Object.keys(DOCS).forEach(k => {
   const m = /^(card|flikc|flik)-(sl|en)$/.exec(k); if (!m) return;
@@ -342,8 +362,8 @@ function result(L, t, b){
   const add = (k, ep, doc, page, titles) => { if (!C.some(c => c.k === k)) C.push({ k, ep, doc, page, titles }); };
   if (term) {
     if (has('debit') || !sel.f.some(x => FEAT.includes(x))) add('debit', 'POST ' + GW + 'debit', 'card', '3-2', ['Primer klica: debit', 'Example call: debit']);
-    if (has('pre')) { add('pre', 'POST ' + GW + 'preauthorize', 'card', '3-5'); add('cap', 'POST ' + GW + 'capture', 'card', '3-5'); add('void', 'POST ' + GW + 'void', 'card', '3-5'); }
-    if (has('refund')) add('refund', 'POST ' + GW + 'refund', 'card', '3-5');
+    if (has('pre')) { add('pre', 'POST ' + GW + 'preauthorize', 'card', '3-5', ['PREAUTHORIZE – predavtorizacija', 'PREAUTHORIZE – pre-authorization']); add('cap', 'POST ' + GW + 'capture', 'card', '3-5', ['CAPTURE – zajem', 'CAPTURE – capture']); add('void', 'POST ' + GW + 'void', 'card', '3-5', ['VOID – preklic', 'VOID – void']); }
+    if (has('refund')) add('refund', 'POST ' + GW + 'refund', 'card', '3-5', ['REFUND – vračilo', 'REFUND – refund']);
     if (has('cof')) { add('cofReg', 'POST ' + GW + 'register', 'card', '3-5', ['CoF – INITIAL z zneskom 0 (REGISTER)', 'CoF – INITIAL – REGISTER']); add('cofI', 'POST ' + GW + 'debit', 'card', '3-5', ['CoF – INITIAL (prva) transakcija', 'CoF – INITIAL']); add('cofS', 'POST ' + GW + 'debit', 'card', '3-5', ['CoF – SUBSEQUENT (naslednja) transakcija', 'CoF – SUBSEQUENT']); }
     if (has('mit')) { add('mitI', 'POST ' + GW + 'debit', 'card', '3-5', ['MIT – INITIAL (prva) transakcija', 'MIT – INITIAL']); add('mitS', 'POST ' + GW + 'debit', 'card', '3-5', ['MIT – SUBSEQUENT (naslednja) transakcija', 'MIT – SUBSEQUENT']); }
     if (has('rec')) { add('recI', 'POST ' + GW + 'debit', 'card', '3-5', ['Recurring – INITIAL (prva) transakcija', 'Recurring – INITIAL']); add('recS', 'POST ' + GW + 'debit', 'card', '3-5', ['Recurring – SUBSEQUENT (naslednja) transakcija', 'Recurring – SUBSEQUENT']); }
@@ -352,16 +372,26 @@ function result(L, t, b){
   if (pbl && !pblOnly()) {
     const PT = ['Primer klica: Pay by Link', 'Example call: Pay by Link'];
     if (sel.t === '1' || sel.t === '2') add('pbl', 'POST ' + GW + 'debit', 'card', '7-1', PT);
-    else { add('pblPre', 'POST ' + GW + 'preauthorize', 'card', '7-1', PT); add(C.some(c => c.k === 'cap') ? 'cap' : 'capP', 'POST ' + GW + 'capture', 'card', '3-5'); }
-    if (sel.t === '9' || sel.t === '4') add('void', 'POST ' + GW + 'void', 'card', '3-5');
-    if (sel.t === '2' || sel.t === '4') add('refund', 'POST ' + GW + 'refund', 'card', '3-5');
+    else { add('pblPre', 'POST ' + GW + 'preauthorize', 'card', '7-1', ['Pay by Link – API klic (preauthorize s payByLink)', 'PBL API call – request (preauthorize)']); add(C.some(c => c.k === 'cap') ? 'cap' : 'capP', 'POST ' + GW + 'capture', 'card', '3-5', ['CAPTURE – zajem', 'CAPTURE – capture']); }
+    if (sel.t === '9' || sel.t === '4') add('void', 'POST ' + GW + 'void', 'card', '3-5', ['VOID – preklic', 'VOID – void']);
+    if (sel.t === '2' || sel.t === '4') add('refund', 'POST ' + GW + 'refund', 'card', '3-5', ['REFUND – vračilo', 'REFUND – refund']);
   }
-  if (p2em) add('flik', 'POST ' + GW + 'debit', 'flik', 'api-calls', ['Primer klica: debit (Flik)', 'Example call: debit (Flik)']);
+  if (p2em) {
+    add('flik', 'POST ' + GW + 'debit', 'flik', 'api-calls', ['Primer klica: debit (Flik)', 'Example call: debit (Flik)']);
+    add('flikCb', 'POST {callbackUrl}  (Bankart → ' + (L === 'sl' ? 'trgovec' : 'merchant') + ')', 'flik', 'api-calls', ['Rezultat plačila (callback)', 'Payment result – callback']);
+    add('flikRefS', 'POST ' + GW + 'debit', 'flik', 'api-calls', ['Strukturirana referenca – inicialni API klic', 'Structured payment reference – initial API call']);
+    add('flikRefU', 'POST ' + GW + 'debit', 'flik', 'api-calls', ['Nestrukturirana referenca – inicialni API klic', 'Unstructured payment reference – initial API call']);
+  }
   if (fc) {
     add('rtp', 'POST ' + FC + 'requests-for-payments/rtp', 'flikc', '6-1', ['Primer klica: requests-for-payments/rtp', 'Example call: requests-for-payments/rtp']);
     add('status', 'GET ' + FC + 'requests-for-payments/rtp/by-transaction-id/{transactionId}', 'flikc', '6-5', ['Primer klica: rtp/by-transaction-id', 'Example call: rtp/by-transaction-id']);
+    add('fcCb', 'POST {callbackUrl}  (Bankart → ' + (L === 'sl' ? 'trgovec' : 'merchant') + ')', 'flikc', '6-4', ['Rezultat plačila (callback)', 'Payment result (callback)']);
     if (has('fcref')) { add('fref', 'POST ' + FC + 'requests-for-payments/payout', 'flikc', '7-1', ['Primer klica: Refund', 'Example call: Refund']); add('fpay', 'POST ' + FC + 'requests-for-payments/payout', 'flikc', '7-2', ['Primer klica: Payout', 'Example call: Payout']); }
-    if (has('fcexp')) add('cons', 'POST ' + FC + 'consents', 'flikc', '9-3', ['Primer klica: consents', 'Example call: consents']);
+    if (has('fcexp')) {
+      add('consI', 'POST ' + FC + 'consents', 'flikc', '9-3', ['Vzpostavitev soglasja – inicialni API klic', 'Establishing the consent – initial API call']);
+      add('consPay', 'POST ' + FC + 'requests-for-payments/rtp', 'flikc', '9-3', ['Flik Express plačilo – inicialni API klic', 'Flik Express payment – initial API call']);
+      add('consCan', 'POST ' + FC + 'consents', 'flikc', '9-3', ['Ukinitev soglasja – inicialni API klic', 'Cancelling the consent – initial API call']);
+    }
   }
   h += `<h3 id="vd-klici">${esc(t.hCalls)}</h3>${C.length ? `<p>${esc(t.callsLead)}</p>` : ''}`;
   if (pblOnly()) h += `<p class="vd-none">${esc(t.nx.nocalls)} <span class="vd-ln">${esc(t.more)} ${link('card', L, '6-4')}.</span></p>`;

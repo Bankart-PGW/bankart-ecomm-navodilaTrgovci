@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/vodnik.css?v=17">
+<link rel="stylesheet" href="assets/app.css?v=21">
+<link rel="stylesheet" href="assets/vodnik.css?v=21">
 </head>
 <body>
 <header class="hdr">
@@ -90,6 +90,77 @@
 <p><u>PREAUTHORIZE + CAPTURE/VOID + REFUND scheme:</u></p>
 <figure><img src="img/card-en/p10-1.png" alt="Diagram of the PREAUTHORIZATION transaction followed by VOID or CAPTURE and REFUND, with examples" loading="lazy"><figcaption>Figure 10: Diagram of the PREAUTH+VOID/CAPTURE flow</figcaption></figure></li>
 </ul>
+<h3 id="s-3-5-1-primeri">Example calls</h3>
+<p>For <code>capture</code>, <code>void</code> and <code>refund</code> calls, send the UUID of the original transaction (the pre-authorization, or the purchase or capture) in <code>referenceUuid</code>. The <code>preauthorize</code> call has the same body as <code>debit</code>.</p>
+<div class="code-sample" data-title="PREAUTHORIZE – pre-authorization">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/preauthorize</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "pre-0001",
+  "amount": "49.90",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "Order 1001",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Test address 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "en"
+}</pre>
+</div>
+<p><code>CAPTURE</code>: the amount can be equal to or lower than the pre-authorized amount (partial capture).</p>
+<div class="code-sample" data-title="CAPTURE – capture">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/capture
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/capture</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "cap-0001",
+  "referenceUuid": "a4189ed3a0ea2546826a",
+  "amount": "49.90",
+  "currency": "EUR",
+  "callbackUrl": "https://primer.si/finalize/postback"
+}</pre>
+</div>
+<p><code>VOID</code>: releases the reservation or the remainder after a partial capture.</p>
+<div class="code-sample" data-title="VOID – void">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/void
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/void</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "void-0001",
+  "referenceUuid": "a4189ed3a0ea2546826a",
+  "callbackUrl": "https://primer.si/finalize/postback"
+}</pre>
+</div>
+<p><code>REFUND</code>: <code>referenceUuid</code> is the UUID of the purchase (debit) or capture; the amount cannot exceed the original one (a partial refund is possible).</p>
+<div class="code-sample" data-title="REFUND – refund">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/refund
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/refund</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "ref-0001",
+  "referenceUuid": "b7d24e91c3f05a68d211",
+  "amount": "9.99",
+  "currency": "EUR",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "description": "Refund for order 1001"
+}</pre>
+</div>
+
 <h2 id="s-3-5-2">4.3.2 Types of supported transactions with the option to store the card</h2>
 <p>These transaction types allow merchants to reuse card data for future transactions (so-called CoF, Card on File), without requiring the cardholder to re-enter the card number and expiry date. The first transaction (which stores the card) must be initiated by the cardholder, whereby the cardholder performs <strong>strong authentication</strong> when entering the data.</p><div class="callout warn"><p><strong>Important:</strong> The merchant must first <strong>sign a contract with the bank</strong>, which grants them the option of carrying out transactions with a stored card at all. <strong>Only once the legal and formal part has been arranged</strong> can the merchant mark, test, and offer transactions with a stored card.</p></div>
 <ul>
@@ -615,7 +686,7 @@ POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
-<script src="assets/vodnik.js?v=17"></script>
+<script src="assets/vodnik.js?v=21"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

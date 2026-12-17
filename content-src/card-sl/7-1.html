@@ -223,3 +223,34 @@ POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre
   }
 }</pre>
 </div>
+<p><strong>Predavtorizacija prek Pay by Link:</strong> če ima vaš terminal Pay by Link tip transakcij s predavtorizacijo (»Predavtorizacija in kasnejši zajem« ali »Predavtorizacija in zajem/storno + vračilo«, glej <a data-to="6-1" data-anchor="pbl-nacini">9.1</a>), pošljete enako telo zahteve na pot <code>preauthorize</code>. Znesek se kupcu le rezervira; kasneje ga zajamete (<code>capture</code>) ali sprostite (<code>void</code>) – primeri so v poglavju <a data-to="3-5" data-anchor="s-3-5-1-primeri">4.3</a>.</p>
+<div class="code-sample" data-title="Pay by Link – API klic (preauthorize s payByLink)">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/preauthorize
+
+# Testno okolje (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/preauthorize</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "20250425123457",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Testni naslov 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "sl",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+}</pre>
+</div>

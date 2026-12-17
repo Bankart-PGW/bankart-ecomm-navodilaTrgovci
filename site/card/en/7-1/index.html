@@ -29,8 +29,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/vodnik.css?v=17">
+<link rel="stylesheet" href="assets/app.css?v=21">
+<link rel="stylesheet" href="assets/vodnik.css?v=21">
 </head>
 <body>
 <header class="hdr">
@@ -296,6 +296,37 @@ POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre
   }
 }</pre>
 </div>
+<p><strong>Pre-authorization via Pay by Link:</strong> if your Pay by Link terminal has a transaction type with pre-authorization (»Pre-authorization and later capture« or »Pre-authorization and capture/void + refund«, see <a data-to="6-1" data-anchor="pbl-nacini" href="card/en/6-1/">9.1</a>), send the same request body to the <code>preauthorize</code> path. The amount is only reserved on the customer’s card; later you capture it (<code>capture</code>) or release it (<code>void</code>) – examples are in chapter <a data-to="3-5" data-anchor="s-3-5-1-primeri" href="card/en/3-5/">4.3</a>.</p>
+<div class="code-sample" data-title="PBL API call – request (preauthorize)">
+<pre data-label="Endpoint" data-lang="http">POST https://gateway.bankart.si/api/v3/transaction/{apiKey}/preauthorize
+
+# Test environment (sandbox):
+POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/preauthorize</pre>
+<pre data-label="Request" data-lang="json">{
+  "merchantTransactionId": "20250425123457",
+  "amount": "9.99",
+  "currency": "EUR",
+  "successUrl": "https://primer.si/en/finalize/SUCCESS=1",
+  "cancelUrl": "https://primer.si/en/finalize/CANCEL=1",
+  "errorUrl": "https://primer.si/en/finalize/ERROR=1",
+  "callbackUrl": "https://primer.si/en/finalize/postback",
+  "customer": {
+    "firstName": "Janez",
+    "lastName": "Novak",
+    "billingAddress1": "Test address 1",
+    "billingCity": "Ljubljana",
+    "billingPostcode": "1000",
+    "billingCountry": "SI",
+    "email": "janez.novak@kupec.si",
+    "ipAddress": "91.208.168.48"
+  },
+  "language": "en",
+  "payByLink": {
+    "sendByEmail": false,
+    "expirationInMinute": 120
+  }
+}</pre>
+</div>
 </article>
     <nav class="pn" id="pn" aria-label="Naslednje poglavje"></nav>
     <p class="foot" id="foot"></p>
@@ -317,7 +348,7 @@ POST https://bankart.paymentsandbox.cloud/api/v3/transaction/{apiKey}/debit</pre
 <script src="content/flikc-en.js"></script>
 <script src="content/faq-sl.js"></script>
 <script src="content/faq-en.js"></script>
-<script src="assets/vodnik.js?v=17"></script>
+<script src="assets/vodnik.js?v=21"></script>
 <script src="assets/app.js"></script>
 <script src="assets/assist.js"></script>
 </body>

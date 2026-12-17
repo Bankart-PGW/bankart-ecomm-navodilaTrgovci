@@ -110,6 +110,7 @@ function GLive([string[]]$gitArgs, $shown) {
     if (-not $last) { $last = Read-LastLine $out }
     if (-not $last) { $last = 'čakam na odgovor ...' }
     if ($sw.Elapsed.TotalSeconds -gt 15 -and $last -eq 'čakam na odgovor ...') { $last = 'čakam ... (če se je odprlo okno za prijavo v GitHub, se prijavite)' }
+    if ($sw.Elapsed.TotalSeconds -gt 90 -and $i % 40 -lt 20) { $last = 'traja dolgo – preverite, ali je okno za prijavo v GitHub skrito za drugimi okni (Alt+Tab)' }
     Live $i $sw.Elapsed.TotalSeconds $last
     $i++; Start-Sleep -Milliseconds 250
   }
@@ -128,16 +129,34 @@ try { G rev-parse --is-inside-work-tree | Out-Null } catch { Stop-Here 'Ta mapa 
 $branch = (G rev-parse --abbrev-ref HEAD | Out-String).Trim()
 if ($branch -ne 'main') { Stop-Here "Trenutna veja je '$branch'. Objava deluje samo z veje 'main' (v GitHub Desktop: Current branch -> main)." }
 Say "      veja: $branch" 'DarkGray'
+# Ostanek prekinjene objave: zaklep .git\index.lock blokira nadaljnje ukaze gita.
+$lock = Join-Path $repo '.git\index.lock'
+if ((Test-Path $lock) -and -not (Get-Process git -ErrorAction SilentlyContinue)) {
+  Say 'Najden je ostanek prekinjene objave (.git\index.lock). Git ne teče, zato ga odstranim.' 'Yellow'
+  Remove-Item $lock -Force -ErrorAction SilentlyContinue
+}
 
 # ---------------------------------------------------------------- 3. spremembe
 Step 3 'Pregled sprememb'
 Cmd 'git status'
 $changes = @(G status --porcelain)
-if ($changes.Count -eq 0) {
+# Commiti, ki so shranjeni na računalniku, niso pa še na GitHubu (npr. ker je bila prejšnja objava prekinjena med pošiljanjem).
+$ahead = 0
+try { $ahead = [int](G rev-list --count '@{u}..HEAD' | Out-String).Trim() } catch {}
+$pushOnly = $false
+if ($changes.Count -eq 0 -and $ahead -gt 0) {
+  Say "Novih sprememb ni, vendar $ahead shranjenih sprememb (commit) še ni na GitHubu – prejšnja objava je bila verjetno prekinjena med pošiljanjem." 'Yellow'
+  G log --oneline '@{u}..HEAD' | Select-Object -First 10 | ForEach-Object { Say "  $_" }
+  $ok = Read-Host 'Jih pošljem na GitHub zdaj? (D/N)'
+  if ($ok -notmatch '^[dDyY]') { Say 'Preklicano – nič ni bilo poslano.' 'Yellow'; Read-Host 'Pritisnite Enter za zapiranje' | Out-Null; exit 0 }
+  $pushOnly = $true
+}
+if ($changes.Count -eq 0 -and -not $pushOnly) {
   Say 'Ni novih sprememb za objavo. Prenašam morebitne novosti z GitHuba ...' 'Yellow'
   try { GLive @('pull', '--rebase', '--progress') | Out-Null; Say 'Mapa je posodobljena.' 'Green' } catch { Say 'Prenos ni uspel – v GitHub Desktop kliknite Fetch origin in Pull origin.' 'Yellow' }
   Read-Host 'Pritisnite Enter za zapiranje' | Out-Null; exit 0
 }
+if (-not $pushOnly) {
 Say "Spremenjene datoteke ($($changes.Count)):" 'White'
 $changes | Select-Object -First 40 | ForEach-Object { Say "  $_" }
 if ($changes.Count -gt 40) { Say "  ... in še $($changes.Count - 40)" }
@@ -177,6 +196,7 @@ try {
   GLive @('commit', '-F', $msgFile) "git commit -m `"$msg`"" | Out-Null
 } catch { Stop-Here "Commit ni uspel. Odprite GitHub Desktop in preverite, ali je nastavljeno ime in e-pošta (File -> Options -> Git).`n$($_.Exception.Message)" }
 finally { Remove-Item $msgFile -Force -ErrorAction SilentlyContinue }
+} else { Step 4 'Shranjevanje sprememb (commit) – že shranjeno, preskočeno' }
 
 # ---------------------------------------------------------------- 5. pull
 # Prevzame commite, ki jih je medtem naredil GitHub (gradnja, Apple Pay kartice).
