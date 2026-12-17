@@ -45,3 +45,5 @@
 .vd-logos{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:14px!important;margin:6px 0 4px!important}
 .vd-logos img.flik-logo{width:28px;height:28px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.brand.discover{content:url(brands/discover-white.png)}}
+/* bank logos: one fixed box for all (same as the table on the home page); the picture fits inside it */
+.content .vd-bank img.bk-logo,.content .vd-bank .bk-ini{flex:0 0 96px;width:96px;height:34px;max-width:none;object-fit:contain;object-position:center;overflow:hidden}

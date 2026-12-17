@@ -149,11 +149,11 @@ Object.assign(T.sl, {
   x: { xb: ['Gumba na kartičnem terminalu', 'Gumba Apple Pay in Google Pay sta na Bankartovi plačilni strani (HPP) skupaj s kartičnim plačilom.'],
        xs: ['Ločen terminal za vsako plačilno metodo', 'Apple Pay in Google Pay imata vsak svoj terminal in ju na blagajni prikažete kot ločena načina plačila.'] },
   gP: 'Pay by Link – način uporabe',
-  p: { only: ['Samo Pay by Link', 'Imate le terminal za Pay by Link, brez kartičnega terminala za spletno trgovino.'],
+  p: { only: ['Samo Pay by Link', 'Povezave za plačilo ustvarjate samo v portalu – brez API klicev in razvoja.'],
        plus: ['Pay by Link poleg kartičnega terminala', 'Imate kartični terminal za spletno trgovino in dodatno terminal za Pay by Link.'] },
   gT: 'Terminal Pay by Link – tip transakcij (ločen šifrant, kot je dogovorjeno z banko)',
-  pt: { 1: ['Debit', 'Takojšnja bremenitev.'], 2: ['Debit in vračilo', 'Debit; kasneje vračilo ali delno vračilo.'],
-        9: ['Predavtorizacija', 'Rezervacija zneska; kasneje zajem ali delni zajem.'], 4: ['Predavtorizacija in vračilo', 'Rezervacija; kasneje zajem, delni zajem, vračilo ali delno vračilo.'] },
+  pt: { 1: ['Debit', 'Takojšnja bremenitev.'], 2: ['Debit in vračilo (REFUND)', 'Debit; kasneje vračilo ali delno vračilo.'],
+        9: ['Predavtorizacija in kasnejši zajem (PREAUTHORIZE + CAPTURE / VOID)', 'Rezervacija zneska; kasneje zajem ali delni zajem oziroma storno.'], 4: ['Predavtorizacija in zajem/storno (CAPTURE/VOID) + vračilo (REFUND)', 'Rezervacija; kasneje zajem, delni zajem ali storno, po zajemu tudi vračilo ali delno vračilo.'] },
   cx: {
     pbl: ['Pay by Link – debit (API)', 'DEBIT klic s poljem <code>payByLink</code>; povezavo lahko ustvarite tudi v portalu brez razvoja.'],
     pblPre: ['Pay by Link – predavtorizacija (API)', 'Enak klic kot pri debitu (polje <code>payByLink</code>), le na poti <code>preauthorize</code>; povezavo lahko ustvarite tudi v portalu.'],
@@ -164,6 +164,8 @@ Object.assign(T.sl, {
     xs: 'Za vsako plačilno metodo (Apple Pay, Google Pay) potrebujete <b>ločen terminal</b> z lastnimi podatki za povezavo (API Key, Shared Secret …). Na blagajni ju prikažete kot ločena načina plačila; za prilagojeno plačilno stran pišite na <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>.',
     s2s: 'Google Pay in Apple Pay <b>še nista na voljo v povezavi server-to-server prek integratorjev</b>. Razvoj te možnosti poteka – ko bo na voljo, vas bomo obvestili.',
     xpbl: 'Apple Pay in Google Pay sta na voljo tudi na plačilni strani Pay by Link.',
+    xonly: 'Pri načinu »Samo Pay by Link« se Apple Pay in Google Pay prikažeta kot gumba na plačilni strani Pay by Link; ločena terminala za Apple Pay in Google Pay tu nista mogoča.',
+    nocalls: 'Pay by Link uporabljate samo prek portala, zato zanj API klici niso potrebni.',
     only: 'Pri načinu »Samo Pay by Link« so na voljo samo tipi transakcij Pay by Link (spodaj); shranjevanje kartice, MIT in ponavljajoča plačila niso na voljo.',
     pt: 'Tip transakcij Pay by Link je omejen na dogovorjenega z banko; ostali tipi (shranjevanje kartice, ponavljajoča plačila, MIT …) pri Pay by Link niso na voljo.',
     portal: 'Pay by Link lahko uporabljate tudi samo prek portala – brez razvoja.'
@@ -174,11 +176,11 @@ Object.assign(T.en, {
   x: { xb: ['Buttons on the card terminal', 'The Apple Pay and Google Pay buttons are on Bankart’s payment page (HPP) together with card payment.'],
        xs: ['A separate terminal for each payment method', 'Apple Pay and Google Pay each have their own terminal and are shown at checkout as separate payment options.'] },
   gP: 'Pay by Link – way of use',
-  p: { only: ['Pay by Link only', 'You only have a Pay by Link terminal, without a card terminal for the web store.'],
+  p: { only: ['Pay by Link only', 'You create payment links in the portal only – no API calls or development.'],
        plus: ['Pay by Link alongside the card terminal', 'You have a card terminal for the web store and an additional Pay by Link terminal.'] },
   gT: 'Pay by Link terminal – transaction type (separate set, as agreed with the bank)',
-  pt: { 1: ['Debit', 'Immediate charge.'], 2: ['Debit and refund', 'Debit; later a refund or partial refund.'],
-        9: ['Pre-authorization', 'Amount reserved; later a capture or partial capture.'], 4: ['Pre-authorization and refund', 'Reservation; later a capture, partial capture, refund or partial refund.'] },
+  pt: { 1: ['Debit', 'Immediate charge.'], 2: ['Debit and refund (REFUND)', 'Debit; later a refund or partial refund.'],
+        9: ['Pre-authorization and later capture (PREAUTHORIZE + CAPTURE / VOID)', 'Amount reserved; later a capture or partial capture, or a void.'], 4: ['Pre-authorization and capture/void (CAPTURE/VOID) + refund (REFUND)', 'Reservation; later a capture, partial capture or void, and after capture a refund or partial refund.'] },
   cx: {
     pbl: ['Pay by Link – debit (API)', 'DEBIT call with the <code>payByLink</code> field; links can also be created in the portal without development.'],
     pblPre: ['Pay by Link – pre-authorization (API)', 'The same call as for debit (<code>payByLink</code> field), on the <code>preauthorize</code> path; links can also be created in the portal.'],
@@ -189,6 +191,8 @@ Object.assign(T.en, {
     xs: 'Each payment method (Apple Pay, Google Pay) needs a <b>separate terminal</b> with its own connection data (API Key, Shared Secret …). Show them at checkout as separate payment options; for the customised payment page write to <a href="mailto:customer.support@bankart.si">customer.support@bankart.si</a>.',
     s2s: 'Google Pay and Apple Pay are <b>not yet available in a server-to-server connection via integrators</b>. This option is being developed – we will let you know when it becomes available.',
     xpbl: 'Apple Pay and Google Pay are also available on the Pay by Link payment page.',
+    xonly: 'With »Pay by Link only«, Apple Pay and Google Pay are shown as buttons on the Pay by Link payment page; separate Apple Pay and Google Pay terminals are not possible here.',
+    nocalls: 'You use Pay by Link via the portal only, so no API calls are needed for it.',
     only: 'With »Pay by Link only«, only the Pay by Link transaction types (below) are available; card storage, MIT and recurring payments are not.',
     pt: 'The Pay by Link transaction type is limited to the one agreed with the bank; other types (card storage, recurring payments, MIT …) are not available with Pay by Link.',
     portal: 'Pay by Link can also be used via the portal only – no development needed.'
@@ -228,11 +232,12 @@ load();
 /* ---------- helpers ---------- */
 const bank = () => VB.find(b => b.k === sel.b);
 const isNlb = b => /\bNLB\b/.test(b.n);
+const NO_PBL = ['spk'];   // banks that do not offer Pay by Link (Sparkasse Pay)
 function offers(b){ // what the bank offers (table on the home page) + instalments at NLB banks
   if (!b) return [];
   const o = [...b.o], cards = o.some(x => CARD.includes(x));
-  if (isNlb(b) && cards) o.splice(o.indexOf('xpay') >= 0 ? o.indexOf('xpay') + 1 : o.length, 0, 'inst');
-  if (cards) o.splice(o.findIndex(x => !CARD.includes(x) && !['xpay', 'inst'].includes(x)) >= 0 ? o.findIndex(x => !CARD.includes(x) && !['xpay', 'inst'].includes(x)) : o.length, 0, 'pbl');
+  if (isNlb(b) && cards && !pblOnly()) o.splice(o.indexOf('xpay') >= 0 ? o.indexOf('xpay') + 1 : o.length, 0, 'inst');
+  if (cards && !NO_PBL.includes(b.k)) o.splice(o.findIndex(x => !CARD.includes(x) && !['xpay', 'inst'].includes(x)) >= 0 ? o.findIndex(x => !CARD.includes(x) && !['xpay', 'inst'].includes(x)) : o.length, 0, 'pbl');
   return o;
 }
 function clean(){ // keep only what is still possible
@@ -241,7 +246,7 @@ function clean(){ // keep only what is still possible
 const has = x => sel.o.includes(x) || (sel.f.includes(x) && (FEAT.includes(x) ? cardTerm() : sel.o.includes('fc')));
 const hasCard = () => sel.o.some(x => CARD.includes(x) || x === 'xpay' || x === 'inst' || x === 'pbl');   // card documentation applies
 const pblOnly = () => sel.o.includes('pbl') && sel.p === 'only';
-const cardTerm = () => sel.o.some(x => CARD.includes(x) || x === 'xpay' || x === 'inst');  // card terminal (cards, Apple/Google Pay, instalments) – its own transaction set
+const cardTerm = () => sel.o.some(x => CARD.includes(x) || x === 'xpay' || x === 'inst') && !pblOnly();  // with »Pay by Link only« there is no card terminal: cards and Apple/Google Pay use the PBL transaction set  // card terminal (cards, Apple/Google Pay, instalments) – its own transaction set
 function meta(doc, L, id){
   const d = DOCS[doc + '-' + L]; let r = null;
   (d?.meta?.chapters || []).forEach(ch => ch.pages.forEach(p => { if (p.id === id) r = p; }));
@@ -293,7 +298,7 @@ function build(root){
     h += `<div class="callout warn"><p>${t.warn}${b.m ? `: <a href="mailto:${esc(b.m)}">${esc(b.m)}</a>` : ''}.</p>${b.note ? `<p>${esc(b.note)}</p>` : ''}</div>`;
     h += `<fieldset class="vd-grp"><legend>${esc(t.gPay)}</legend>${av.map(x => chk(x, t.o[x], t.od[x], sel.o.includes(x))).join('')}</fieldset>`;
     const rad = (name, val, cur, [label, desc]) => `<label class="vd-opt${val === cur ? ' on' : ''}"><input type="radio" name="${name}" value="${val}"${val === cur ? ' checked' : ''}><span><b>${esc(label)}</b><small>${esc(desc)}</small></span></label>`;
-    if (sel.o.includes('xpay') && cardTerm()) h += `<fieldset class="vd-grp vd-sub"><legend>${esc(t.gX)}</legend>${['xb', 'xs'].map(v => rad('vd-x', v, sel.x, t.x[v])).join('')}</fieldset>`;
+    if (sel.o.includes('xpay') && cardTerm() && !pblOnly()) h += `<fieldset class="vd-grp vd-sub"><legend>${esc(t.gX)}</legend>${['xb', 'xs'].map(v => rad('vd-x', v, sel.x, t.x[v])).join('')}</fieldset>`;
     if (cardTerm()) h += `<fieldset class="vd-grp"><legend>${esc(t.gTrx)}</legend>${FEAT.map(x => chk(x, t.f[x], t.fd[x], sel.f.includes(x))).join('')}</fieldset>`;
     if (sel.o.includes('pbl')) {
       h += `<fieldset class="vd-grp vd-sub"><legend>${esc(t.gP)}</legend>${['plus', 'only'].map(v => rad('vd-p', v, sel.p, t.p[v])).join('')}</fieldset>`;
@@ -316,7 +321,7 @@ function build(root){
 
 function result(L, t, b){
   const card = hasCard(), term = cardTerm(), pbl = sel.o.includes('pbl'), p2em = sel.o.includes('p2em'), fc = sel.o.includes('fc');
-  let h = `<div class="vd-sum"><span class="vd-lbl">${esc(t.chosen)}:</span> <span class="vd-chip">${esc(b.n)}</span>${sel.o.map(x => `<span class="vd-chip">${esc(t.o[x])}</span>`).join('')}${sel.o.includes('xpay') && term ? `<span class="vd-chip soft">${esc(t.x[sel.x][0])}</span>` : ''}${pbl ? `<span class="vd-chip soft">${esc(t.p[sel.p][0])}</span><span class="vd-chip soft">PBL: ${esc(t.pt[sel.t][0])}</span>` : ''}${sel.f.filter(has).map(x => `<span class="vd-chip soft">${esc(t.f[x])}</span>`).join('')}</div>`;
+  let h = `<div class="vd-sum"><span class="vd-lbl">${esc(t.chosen)}:</span> <span class="vd-chip">${esc(b.n)}</span>${sel.o.map(x => `<span class="vd-chip">${esc(t.o[x])}</span>`).join('')}${sel.o.includes('xpay') && term && !pblOnly() ? `<span class="vd-chip soft">${esc(t.x[sel.x][0])}</span>` : ''}${pbl ? `<span class="vd-chip soft">${esc(t.p[sel.p][0])}</span><span class="vd-chip soft">PBL: ${esc(t.pt[sel.t][0])}</span>` : ''}${sel.f.filter(has).map(x => `<span class="vd-chip soft">${esc(t.f[x])}</span>`).join('')}</div>`;
   h += `<div class="vd-act"><button type="button" class="vd-btn" data-act="share">${esc(t.share)}</button><button type="button" class="vd-btn" data-act="print">${esc(t.print)}</button><button type="button" class="vd-btn ghost" data-act="reset">${esc(t.reset)}</button><span class="vd-msg" aria-live="polite"></span></div>`;
 
   // steps
@@ -344,10 +349,11 @@ function result(L, t, b){
     if (has('rec')) { add('recI', 'POST ' + GW + 'debit', 'card', '3-5', ['Recurring – INITIAL (prva) transakcija', 'Recurring – INITIAL']); add('recS', 'POST ' + GW + 'debit', 'card', '3-5', ['Recurring – SUBSEQUENT (naslednja) transakcija', 'Recurring – SUBSEQUENT']); }
     if (has('inst')) add('inst', 'POST ' + GW + 'debit', 'card', '3-7', ['Plačilo na obroke – število obrokov v userField1', 'Instalments – number of instalments in userField1']);
   }
-  if (pbl) {
+  if (pbl && !pblOnly()) {
     const PT = ['Primer klica: Pay by Link', 'Example call: Pay by Link'];
     if (sel.t === '1' || sel.t === '2') add('pbl', 'POST ' + GW + 'debit', 'card', '7-1', PT);
     else { add('pblPre', 'POST ' + GW + 'preauthorize', 'card', '7-1', PT); add(C.some(c => c.k === 'cap') ? 'cap' : 'capP', 'POST ' + GW + 'capture', 'card', '3-5'); }
+    if (sel.t === '9' || sel.t === '4') add('void', 'POST ' + GW + 'void', 'card', '3-5');
     if (sel.t === '2' || sel.t === '4') add('refund', 'POST ' + GW + 'refund', 'card', '3-5');
   }
   if (p2em) add('flik', 'POST ' + GW + 'debit', 'flik', 'api-calls', ['Primer klica: debit (Flik)', 'Example call: debit (Flik)']);
@@ -357,7 +363,8 @@ function result(L, t, b){
     if (has('fcref')) { add('fref', 'POST ' + FC + 'requests-for-payments/payout', 'flikc', '7-1', ['Primer klica: Refund', 'Example call: Refund']); add('fpay', 'POST ' + FC + 'requests-for-payments/payout', 'flikc', '7-2', ['Primer klica: Payout', 'Example call: Payout']); }
     if (has('fcexp')) add('cons', 'POST ' + FC + 'consents', 'flikc', '9-3', ['Primer klica: consents', 'Example call: consents']);
   }
-  h += `<h3 id="vd-klici">${esc(t.hCalls)}</h3><p>${esc(t.callsLead)}</p>`;
+  h += `<h3 id="vd-klici">${esc(t.hCalls)}</h3>${C.length ? `<p>${esc(t.callsLead)}</p>` : ''}`;
+  if (pblOnly()) h += `<p class="vd-none">${esc(t.nx.nocalls)} <span class="vd-ln">${esc(t.more)} ${link('card', L, '6-4')}.</span></p>`;
   h += C.map(c => {
     const [name, why] = t.cx[c.k] || t.c[c.k];
     const s = c.titles ? sample(c.doc, L, c.page, c.titles) : '';
@@ -381,16 +388,17 @@ function result(L, t, b){
   // notes
   const no = [];
   if (has('xpay')) {
-    if (term) no.push(`${t.nx[sel.x]} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-6')}.</span>`);
-    if (pbl) no.push(t.nx.xpbl);
+    if (pblOnly()) no.push(t.nx.xonly);
+    else if (term) no.push(`${t.nx[sel.x]} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-6')}.</span>`);
+    if (pbl && !pblOnly()) no.push(t.nx.xpbl);
     no.push(t.nx.s2s);
   }
-  if (has('inst')) no.push(`${t.n.inst} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-7')}.</span>`);
+  if (has('inst') && !pblOnly()) no.push(`${t.n.inst} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-7')}.</span>`);
   if (has('cof') || has('mit') || has('rec')) no.push(`${t.n.cof} <span class="vd-ln">${esc(t.more)} ${link('card', L, '3-5')}.</span>`);
   if (has('pre')) no.push(t.n.pre);
   if (pbl) {
     no.push(`${t.nx.pt} <span class="vd-ln">${esc(t.more)} ${link('card', L, '6-1')}.</span>`);
-    no.push(`${t.nx.portal} <span class="vd-ln">${esc(t.more)} ${links(L, [['card', '6-4'], ['card', '7-1']])}.</span>`);
+    if (!pblOnly()) no.push(`${t.nx.portal} <span class="vd-ln">${esc(t.more)} ${links(L, [['card', '6-4'], ['card', '7-1']])}.</span>`);
   }
   if (fc) no.push(t.n.fc);
   if (p2em && fc) no.push(t.n.both);
