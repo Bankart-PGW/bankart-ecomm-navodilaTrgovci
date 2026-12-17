@@ -21,7 +21,7 @@ const FC = 'https://api.bankart.si/psd2/hub/v1/fc/';
 const T = {
   sl: {
     title: 'Moja integracija',
-    lead: 'Izberite svojo banko in storitve, ki jih imate v pogodbi z banko. Pokazali vam bomo korake, API klice, teste in opozorila, ki veljajo za vas – ostalih poglavij ne potrebujete.',
+    lead: 'Izberite svojo banko in storitve, ki jih imate v pogodbi z banko. Pokazali vam bomo korake, API klice, teste in opozorila, ki veljajo za vas. Vodnik je izhodišče: za podrobnosti, kot so testne kartice, prehod v produkcijo in pregled spletnega vmesnika (GUI), so vam na voljo ostala poglavja navodil.',
     s1: '1. Izberite banko', si: 'Banke v Sloveniji', ex: 'Banke izven Slovenije',
     s2: '2. Kaj imate v pogodbi z banko',
     warn: '<strong>Izberite samo storitve, ki so zapisane v vaši pogodbi z banko.</strong> Na voljo so le storitve, ki jih izbrana banka ponuja. Če niste prepričani, kaj vsebuje vaša pogodba, preverite pri banki',
@@ -80,7 +80,7 @@ const T = {
   },
   en: {
     title: 'My integration',
-    lead: 'Choose your bank and the services in your contract with the bank. We will show you the steps, API calls, tests and notes that apply to you – you do not need the other chapters.',
+    lead: 'Choose your bank and the services in your contract with the bank. We will show you the steps, API calls, tests and notes that apply to you. The guide is a starting point: for details such as test cards, going live and an overview of the web interface (GUI), see the other chapters of the documentation.',
     s1: '1. Choose your bank', si: 'Banks in Slovenia', ex: 'Banks outside Slovenia',
     s2: '2. What is in your contract with the bank',
     warn: '<strong>Select only the services written in your contract with the bank.</strong> Only services offered by the selected bank are available. If you are not sure what your contract includes, check with your bank',
